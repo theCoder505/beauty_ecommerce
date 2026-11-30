@@ -409,55 +409,30 @@
     </section>
 
     {{-- ═══════════════════════════════════════════════════════════════════
-     4. ADVERTISEMENT BANNER 1 (Limited Time Offer - Up to 30% OFF)
+     4. ADVERTISEMENT 1 (Before Best Sellers)
      ═══════════════════════════════════════════════════════════════════ --}}
-    <section id="offers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-        <div class="relative overflow-hidden rounded-3xl shadow-xl text-white p-6 sm:p-10 lg:p-12"
-            style="background: linear-gradient(105deg, #fa7e8c 0%, #ee4680 30%, #e1276f 65%, #c2185b 100%);">
-
-            {{-- Glowing floral SVG overlays --}}
-            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
-                <svg class="absolute -right-10 top-0 w-80 h-full text-white/10" viewBox="0 0 400 400"
-                    fill="currentColor">
-                    <path d="M400,100 Q450,250 250,300 Q150,350 280,150 Z" />
-                </svg>
-                <div class="absolute -bottom-10 -left-10 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+    @php
+        $ad1Image = !empty($settings['home_ad_1_image']) ? asset('storage/' . $settings['home_ad_1_image']) : asset('images/landing/promo-banner-full.jpg');
+        $ad1Url = $settings['home_ad_1_url'] ?? route('shop.index');
+        $ad1Active = ($settings['home_ad_1_active'] ?? '1') === '1';
+    @endphp
+    @if ($ad1Active && $ad1Image)
+    <section id="offers" class="w-full my-6 sm:my-10 overflow-hidden">
+        @if (!empty($ad1Url))
+            <a href="{{ $ad1Url }}" class="block w-full group focus:outline-none" title="Advertisement">
+                <img src="{{ $ad1Image }}"
+                    alt="Advertisement"
+                    class="w-full h-auto block object-cover group-hover:opacity-95 transition-opacity duration-300">
+            </a>
+        @else
+            <div class="w-full">
+                <img src="{{ $ad1Image }}"
+                    alt="Advertisement"
+                    class="w-full h-auto block object-cover">
             </div>
-
-            <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                {{-- Left: Beauty Bottles Cluster --}}
-                <div class="md:col-span-5 flex justify-center md:justify-start">
-                    <div
-                        class="relative w-full max-w-70 sm:max-w-[320px] rounded-2xl overflow-hidden shadow-lg border-2 border-white/30 bg-white/10 backdrop-blur-sm p-1">
-                        <img src="{{ asset('images/landing/promo-bottles.jpg') }}" alt="Special Beauty Sale"
-                            class="w-full h-auto object-cover rounded-xl select-none">
-                    </div>
-                </div>
-
-                {{-- Right: Promotional Text & CTA Button --}}
-                <div class="md:col-span-7 text-center md:text-left space-y-3 sm:space-y-4">
-                    <div
-                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs font-semibold">
-                        <span>✨</span>
-                        <span>Limited Time Offer</span>
-                    </div>
-                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                        Up to 30% OFF
-                    </h3>
-                    <p class="text-pink-50 text-sm sm:text-base font-medium max-w-md mx-auto md:mx-0">
-                        On Top Beauty &amp; Wellness Brands
-                    </p>
-                    <div class="pt-2">
-                        <a href="{{ route('shop.index') }}"
-                            class="inline-flex items-center gap-2 bg-white text-[#e1276f] hover:text-[#c2185b] hover:bg-pink-50 active:scale-95 font-bold px-7 py-3.5 rounded-full shadow-lg hover:-translate-y-0.5 transition-all text-sm group">
-                            <span>Shop the Sale</span>
-                            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endif
     </section>
+    @endif
 
     {{-- ═══════════════════════════════════════════════════════════════════
      5. BEST SELLERS SECTION (Matching Screenshot)
@@ -633,55 +608,30 @@
     </section>
 
     {{-- ═══════════════════════════════════════════════════════════════════
-     6. ADVERTISEMENT BANNER 2 (In-between Ad like the image)
+     6. ADVERTISEMENT 2 (After Best Sellers)
      ═══════════════════════════════════════════════════════════════════ --}}
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div class="relative overflow-hidden rounded-3xl shadow-xl text-white p-6 sm:p-10 lg:p-12"
-            style="background: linear-gradient(105deg, #fa7e8c 0%, #ee4680 30%, #e1276f 65%, #c2185b 100%);">
-
-            {{-- Glowing floral SVG overlays --}}
-            <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
-                <svg class="absolute -right-10 top-0 w-80 h-full text-white/10" viewBox="0 0 400 400"
-                    fill="currentColor">
-                    <path d="M400,100 Q450,250 250,300 Q150,350 280,150 Z" />
-                </svg>
-                <div class="absolute -bottom-10 -left-10 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+    @php
+        $ad2Image = !empty($settings['home_ad_2_image']) ? asset('storage/' . $settings['home_ad_2_image']) : asset('images/landing/promo-banner-full.jpg');
+        $ad2Url = $settings['home_ad_2_url'] ?? (route('shop.index') . '?sale=1');
+        $ad2Active = ($settings['home_ad_2_active'] ?? '1') === '1';
+    @endphp
+    @if ($ad2Active && $ad2Image)
+    <section class="w-full my-6 sm:my-10 overflow-hidden">
+        @if (!empty($ad2Url))
+            <a href="{{ $ad2Url }}" class="block w-full group focus:outline-none" title="Advertisement">
+                <img src="{{ $ad2Image }}"
+                    alt="Advertisement"
+                    class="w-full h-auto block object-cover group-hover:opacity-95 transition-opacity duration-300">
+            </a>
+        @else
+            <div class="w-full">
+                <img src="{{ $ad2Image }}"
+                    alt="Advertisement"
+                    class="w-full h-auto block object-cover">
             </div>
-
-            <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                {{-- Left: Beauty Product Imagery --}}
-                <div class="md:col-span-5 flex justify-center md:justify-start">
-                    <div
-                        class="relative w-full max-w-70 sm:max-w-[320px] rounded-2xl overflow-hidden shadow-lg border-2 border-white/30 bg-white/10 backdrop-blur-sm p-1">
-                        <img src="{{ asset('images/landing/promo-bottles.jpg') }}" alt="Flash Beauty Deals"
-                            class="w-full h-auto object-cover rounded-xl select-none">
-                    </div>
-                </div>
-
-                {{-- Right: Promotional Copy & CTA --}}
-                <div class="md:col-span-7 text-center md:text-left space-y-3 sm:space-y-4">
-                    <div
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs font-semibold">
-                        <span>✦</span>
-                        <span>Exclusive Seasonal Drop</span>
-                    </div>
-                    <h3 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
-                        Flat 25% OFF
-                    </h3>
-                    <p class="text-pink-50 text-sm sm:text-base font-medium max-w-md mx-auto md:mx-0">
-                        On All Organic Skincare, Hydrating Serums &amp; Luxury Lip Care
-                    </p>
-                    <div class="pt-2">
-                        <a href="{{ route('shop.index') }}?sale=1"
-                            class="inline-flex items-center gap-2 bg-white text-[#e1276f] hover:text-[#c2185b] hover:bg-pink-50 active:scale-95 font-bold px-7 py-3.5 rounded-full shadow-lg hover:-translate-y-0.5 transition-all text-sm group">
-                            <span>Explore Deals</span>
-                            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endif
     </section>
+    @endif
 
     {{-- ═══════════════════════════════════════════════════════════════════
      7. REST OF THE PRODUCTS (Latest 24 Products + View All Link)
@@ -805,6 +755,32 @@
             </div>
         @endif
     </section>
+
+    {{-- ═══════════════════════════════════════════════════════════════════
+     7.5 ADVERTISEMENT 3 (After Explore Our Collection)
+     ═══════════════════════════════════════════════════════════════════ --}}
+    @php
+        $ad3Image = !empty($settings['home_ad_3_image']) ? asset('storage/' . $settings['home_ad_3_image']) : asset('images/landing/promo-banner-full.jpg');
+        $ad3Url = $settings['home_ad_3_url'] ?? route('shop.index');
+        $ad3Active = ($settings['home_ad_3_active'] ?? '1') === '1';
+    @endphp
+    @if ($ad3Active && $ad3Image)
+    <section class="w-full my-6 sm:my-10 overflow-hidden">
+        @if (!empty($ad3Url))
+            <a href="{{ $ad3Url }}" class="block w-full group focus:outline-none" title="Advertisement">
+                <img src="{{ $ad3Image }}"
+                    alt="Advertisement"
+                    class="w-full h-auto block object-cover group-hover:opacity-95 transition-opacity duration-300">
+            </a>
+        @else
+            <div class="w-full">
+                <img src="{{ $ad3Image }}"
+                    alt="Advertisement"
+                    class="w-full h-auto block object-cover">
+            </div>
+        @endif
+    </section>
+    @endif
 
     {{-- ═══════════════════════════════════════════════════════════════════
      8. LATEST BLOGS SECTION (Latest 16 Posts)

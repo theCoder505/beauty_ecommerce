@@ -9,9 +9,15 @@
         <div class="lg:col-span-1">
             <a href="{{ route('home') }}"
                 class="inline-flex items-center gap-2.5 font-sans font-bold text-2xl text-white">
-                <img src="{{ asset('storage/' . $settings['site_logo']) }}"
-                    alt="{{ $siteName }}"
-                    class="max-h-12 w-auto max-w-42.5 sm:max-w-55 object-contain transition-transform">
+                @if (!empty($settings['site_logo']))
+                    <img src="{{ asset('storage/' . $settings['site_logo']) }}"
+                        alt="{{ $siteName }}"
+                        class="max-h-12 w-auto max-w-42.5 sm:max-w-55 object-contain transition-transform">
+                @else
+                    <span class="tracking-tight text-white flex items-center gap-1.5 font-bold">
+                        <span class="text-pink-400">✦</span> {{ $siteName }}
+                    </span>
+                @endif
             </a>
             <p class="mt-4 text-sm text-pink-100/70 leading-relaxed">Discover premium health &amp; beauty products for
                 healthy skin, hair &amp; body. Radiate confidence every day.</p>

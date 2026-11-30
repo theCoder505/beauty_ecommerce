@@ -29,6 +29,10 @@ Route::middleware('admin')->group(function () {
     Route::resource('hero-slides', Admin\HeroSlideController::class);
     Route::post('/hero-slides/{hero_slide}/toggle', [Admin\HeroSlideController::class, 'toggle'])->name('hero-slides.toggle');
 
+    // Homepage Advertisements
+    Route::get('advertisements', [Admin\AdvertisementController::class, 'index'])->name('advertisements.index');
+    Route::post('advertisements', [Admin\AdvertisementController::class, 'update'])->name('advertisements.update');
+
     // Categories
     Route::resource('categories', Admin\CategoryController::class);
 
