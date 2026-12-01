@@ -11,8 +11,7 @@
     $isDashboardRoute = request()->routeIs('user.*', 'notifications.*', 'wishlist.*');
 @endphp
 
-<header
-    class="{{ $isHome ? 'bg-transparent text-white' : 'bg-linear-to-r from-[#fa7e8c] via-[#e1276f] to-[#7d0b48] shadow-md backdrop-blur-md text-white' }} sticky top-0 z-50 transition-all duration-300"
+<div
     x-data="{
         mobileOpen: false,
         mobileSearchOpen: false,
@@ -60,10 +59,12 @@
                 this.updateActiveSection();
             @endif
         }
-    }"
+    }">
+<header
+    class="{{ $isHome ? 'bg-transparent text-white' : 'bg-linear-to-r from-[#fa7e8c] via-[#e1276f] to-[#7d0b48] shadow-md text-white' }} sticky top-0 z-40 transition-colors duration-300"
     @if ($isHome)
         :class="(scrolled || mobileOpen || mobileSearchOpen)
-            ? 'bg-linear-to-r from-[#fa7e8c] via-[#e1276f] to-[#7d0b48] shadow-md backdrop-blur-md'
+            ? 'bg-linear-to-r from-[#fa7e8c] via-[#e1276f] to-[#7d0b48] shadow-md'
             : 'bg-transparent shadow-none'"
     @endif>
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center h-16 sm:h-20 gap-2 sm:gap-4 lg:gap-6 justify-between">
@@ -377,15 +378,17 @@
                 </span>
             </a>
 
-            {{-- Mobile hamburger button --}}
-            <button @click="mobileOpen = !mobileOpen; mobileSearchOpen = false"
-                class="md:hidden p-1.5 rounded-full transition text-white hover:bg-white/15"
-                aria-label="Toggle navigation">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                        d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-            </button>
+            {{-- Mobile hamburger button (shown on dashboard routes where dashboard bottom menu takes bottom-0) --}}
+            @if ($isDashboardRoute)
+                <button @click="mobileOpen = !mobileOpen; mobileSearchOpen = false"
+                    class="md:hidden p-1.5 rounded-full transition text-white hover:bg-white/15"
+                    aria-label="Toggle navigation">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            @endif
         </div>
     </div>
 
@@ -407,24 +410,27 @@
         </form>
     </div>
 
-    {{-- Mobile nav dropdown --}}
-    <div x-show="mobileOpen" x-cloak x-transition
-        class="md:hidden bg-white text-gray-900 border-t border-pink-100 px-5 py-4 space-y-1.5 shadow-lg">
-        <a href="{{ route('home') }}" @click="mobileOpen = false"
-            class="block py-2 px-3 rounded-xl {{ $isHome ? 'bg-pink-50 font-semibold text-[#e1276f]' : 'text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]' }}">Home</a>
-        <a href="{{ $isHome ? '#categories' : route('home') . '#categories' }}" @click="mobileOpen = false"
-            class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Categories</a>
-        <a href="{{ route('shop.index') }}" @click="mobileOpen = false"
-            class="block py-2 px-3 rounded-xl {{ $isShop ? 'bg-pink-50 font-semibold text-[#e1276f]' : 'text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]' }}">Shop</a>
-        <a href="{{ $isHome ? '#offers' : route('home') . '#offers' }}" @click="mobileOpen = false"
-            class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Offers</a>
-        <a href="{{ route('contact') }}" @click="mobileOpen = false"
-            class="block py-2 px-3 rounded-xl {{ $isContact ? 'bg-pink-50 font-semibold text-[#e1276f]' : 'text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]' }}">Contact</a>
-        <a href="{{ route('blog.index') }}" @click="mobileOpen = false"
-            class="block py-2 px-3 rounded-xl {{ $isBlog ? 'bg-pink-50 font-semibold text-[#e1276f]' : 'text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]' }}">Blog</a>
-    </div>
+    @if ($isDashboardRoute)
+        {{-- Mobile nav dropdown for dashboard routes --}}
+        <div x-show="mobileOpen" x-cloak x-transition
+            class="md:hidden bg-white text-gray-900 border-t border-pink-100 px-5 py-4 space-y-1.5 shadow-lg">
+            <a href="{{ route('home') }}" @click="mobileOpen = false"
+                class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Home</a>
+            <a href="{{ route('home') . '#categories' }}" @click="mobileOpen = false"
+                class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Categories</a>
+            <a href="{{ route('shop.index') }}" @click="mobileOpen = false"
+                class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Shop</a>
+            <a href="{{ route('home') . '#offers' }}" @click="mobileOpen = false"
+                class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Offers</a>
+            <a href="{{ route('contact') }}" @click="mobileOpen = false"
+                class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Contact</a>
+            <a href="{{ route('blog.index') }}" @click="mobileOpen = false"
+                class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Blog</a>
+        </div>
+    @endif
+</header>
 
-    {{-- Storefront Mobile App Bottom Navigation Menu (for non-dashboard pages on mobile) --}}
+    {{-- Storefront Mobile App Bottom Navigation Menu (fixed bottom-0 outside sticky header on mobile) --}}
     @if (!$isDashboardRoute)
         {{-- Backdrop & Upward Sheet for "More" Tab --}}
         <div x-show="mobileMoreOpen" x-cloak @click="mobileMoreOpen = false"
@@ -468,7 +474,7 @@
         </div>
 
         <nav aria-label="Mobile navigation bar"
-            class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-pink-100 shadow-[0_-6px_24px_rgba(225,39,111,0.12)] print:hidden">
+            class="fixed bottom-0 left-0 right-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-pink-100 shadow-[0_-6px_24px_rgba(225,39,111,0.12)] pb-[env(safe-area-inset-bottom)] print:hidden">
             <div class="grid grid-cols-5 h-16 items-center text-[10px] font-semibold">
                 <a href="{{ route('home') }}"
                     @if ($isHome)
@@ -531,4 +537,4 @@
             </div>
         </nav>
     @endif
-</header>
+</div>

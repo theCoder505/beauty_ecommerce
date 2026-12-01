@@ -5,7 +5,7 @@
     <button type="button" onclick="resetShopFilters()" class="mt-4 inline-block text-[#e1276f] dark:text-pink-400 hover:underline text-sm font-semibold">Clear all filters</button>
 </div>
 @else
-<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5" id="shop-products-grid">
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3" id="shop-products-grid">
     @foreach($products as $product)
     @include('users.partials.product-card', ['product' => $product, 'currency' => $currency])
     @endforeach

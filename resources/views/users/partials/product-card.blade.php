@@ -2,7 +2,7 @@
     $currency = app(\App\Services\SettingService::class)->get('currency_symbol', '৳');
     $isWishlisted = auth()->check() ? app(\App\Services\WishlistService::class)->isWishlisted($product->id) : false;
 @endphp
-<div data-product-id="{{ $product->id }}" id="product-card-{{ $product->id }}" class="product-card group bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-pink-500/10 border border-pink-100 dark:border-gray-700 transition duration-300 flex flex-col">
+<div data-product-id="{{ $product->id }}" id="product-card-{{ $product->id }}" class="product-card group bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-pink-500/10 border border-pink-100 dark:border-gray-700 transition duration-300 flex flex-col">
     {{-- Image --}}
     <div class="relative overflow-hidden aspect-square bg-[#fff8fa] dark:bg-gray-700 border-b border-pink-50">
         <a href="{{ route('products.show', $product->slug) }}">
@@ -74,9 +74,9 @@
                 onclick="addToCartAjax({{ $product->id }}, 1, this)"
                 class="bg-[#ff1475] text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-[#e00062] transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1 shadow-md shadow-pink-900/10"
                 aria-label="Add {{ $product->name }} to cart">
-                <span class="font-bold text-sm leading-none">+</span>
+                <span class="hidden lg:block font-bold text-sm leading-none">+</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                <span>Cart</span>
+                <span class="hidden lg:block ">Cart</span>
             </button>
             @else
             <button

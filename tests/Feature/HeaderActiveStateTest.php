@@ -21,6 +21,14 @@ class HeaderActiveStateTest extends TestCase
         $res->assertSee('-mt-16 sm:-mt-20 pt-16 sm:pt-20', false);
         $res->assertSee(':class="(scrolled || mobileOpen || mobileSearchOpen)', false);
         $res->assertSee('aria-label="Mobile navigation bar"', false);
+        $res->assertSee('fixed bottom-0 left-0 right-0 inset-x-0 z-50 md:hidden', false);
+
+        // Mobile bottom bar must sit outside </header> so sticky header styles never trap position: fixed
+        $content = $res->getContent();
+        $this->assertGreaterThan(
+            strpos($content, '</header>'),
+            strpos($content, 'aria-label="Mobile navigation bar"')
+        );
     }
 
     public function test_shop_page_shows_active_in_header(): void
@@ -29,8 +37,8 @@ class HeaderActiveStateTest extends TestCase
         $res->assertOk();
         $res->assertSee('Shop</span>', false);
         $res->assertSee('bg-white rounded-full', false);
-        // Other pages use the scrolled homepage pink gradient header
-        $res->assertSee('bg-linear-to-r from-[#fa7e8c] via-[#e1276f] to-[#7d0b48] shadow-md backdrop-blur-md text-white', false);
+        // Other pages use the scrolled homepage pink gradient header without backdrop-filter containing blocks
+        $res->assertSee('bg-linear-to-r from-[#fa7e8c] via-[#e1276f] to-[#7d0b48] shadow-md text-white', false);
         $res->assertDontSee(':class="(scrolled || mobileOpen || mobileSearchOpen)', false);
     }
 

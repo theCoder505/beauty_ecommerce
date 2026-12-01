@@ -109,7 +109,7 @@
 
     {{-- Fixed Bottom App Menu Bar --}}
     <nav aria-label="User dashboard mobile menu"
-        class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-pink-100 dark:border-gray-800 shadow-[0_-6px_24px_rgba(225,39,111,0.12)] print:hidden">
+        class="fixed bottom-0 left-0 right-0 inset-x-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-t border-pink-100 dark:border-gray-800 shadow-[0_-6px_24px_rgba(225,39,111,0.12)] pb-[env(safe-area-inset-bottom)] print:hidden">
         <div class="grid grid-cols-5 h-16 items-center text-[10px] font-semibold">
             <a href="{{ route('user.dashboard') }}"
                 class="flex flex-col items-center justify-center gap-1 py-1 transition {{ $isDashboardActive ? 'text-[#e1276f]' : 'text-gray-500 dark:text-gray-400' }}">

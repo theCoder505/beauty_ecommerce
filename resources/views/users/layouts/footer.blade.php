@@ -126,7 +126,7 @@
                 <p class="font-semibold text-white">Subscribe to our newsletter</p>
                 <p class="text-sm text-pink-100/70">Get beauty tips, exclusive offers &amp; new arrivals.</p>
             </div>
-            <form action="{{ route('newsletter.subscribe') }}" method="POST" class="flex gap-2 w-full md:w-auto">
+            <form action="{{ route('newsletter.subscribe') }}" method="POST" class="grid lg:flex gap-2 w-full md:w-auto">
                 @csrf
                 <input type="email" name="email" placeholder="Your email address" required
                     class="flex-1 md:w-64 px-4 py-2.5 rounded-full bg-white/10 border border-white/20 text-sm text-white placeholder-pink-200/50 focus:outline-none focus:ring-2 focus:ring-pink-500">
@@ -141,11 +141,11 @@
         <div
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-pink-200/60">
             <p>&copy; {{ date('Y') }} {{ $siteName ?: 'GlowCare' }}. All rights reserved.</p>
-            <div class="flex items-center gap-4 flex-wrap">
+            <div class="flex items-center gap-4 flex-wrap w-full lg:w-auto">
                 <a href="{{ route('terms') }}" class="hover:text-pink-300 transition">Terms & Conditions</a>
-                <span>·</span>
+                <span class="hidden lg:block">·</span>
                 <a href="{{ route('privacy') }}" class="hover:text-pink-300 transition">Privacy Policy</a>
-                <span>·</span>
+                <span class="hidden lg:block">·</span>
                 <a href="{{ route('sitemap') }}" class="hover:text-pink-300 transition">Sitemap</a>
             </div>
         </div>
