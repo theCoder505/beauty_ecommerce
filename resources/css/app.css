@@ -33,6 +33,19 @@
 /* Smooth scroll */
 html { scroll-behavior: smooth; }
 
+/* Homepage Advertisement Parallax */
+.ad-parallax-bg {
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+@supports (-webkit-touch-callout: none) {
+    .ad-parallax-bg {
+        background-attachment: scroll;
+    }
+}
+
 /* Dark mode base */
 .dark body {
     background-color: #0f0f0f;

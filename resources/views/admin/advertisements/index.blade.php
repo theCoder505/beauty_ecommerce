@@ -54,6 +54,7 @@
                     'location' => 'Positioned right between "Shop by Category" and "Best Sellers" (scroll target for Header Offers link).',
                     'image_key' => 'home_ad_1_image',
                     'url_key' => 'home_ad_1_url',
+                    'text_key' => 'home_ad_1_text',
                     'active_key' => 'home_ad_1_active',
                     'remove_key' => 'remove_home_ad_1_image',
                 ],
@@ -63,6 +64,7 @@
                     'location' => 'Positioned right between "Best Sellers" and "Explore Our Collection".',
                     'image_key' => 'home_ad_2_image',
                     'url_key' => 'home_ad_2_url',
+                    'text_key' => 'home_ad_2_text',
                     'active_key' => 'home_ad_2_active',
                     'remove_key' => 'remove_home_ad_2_image',
                 ],
@@ -72,6 +74,7 @@
                     'location' => 'Positioned right after "Explore Our Collection" (before "Beauty Insights & Tips").',
                     'image_key' => 'home_ad_3_image',
                     'url_key' => 'home_ad_3_url',
+                    'text_key' => 'home_ad_3_text',
                     'active_key' => 'home_ad_3_active',
                     'remove_key' => 'remove_home_ad_3_image',
                 ],
@@ -82,6 +85,7 @@
         @php
             $hasCustomImage = !empty($settings[$slot['image_key']]);
             $currentUrl = $settings[$slot['url_key']] ?? '';
+            $currentText = array_key_exists($slot['text_key'], $settings) ? $settings[$slot['text_key']] : 'Our Special Deals';
             $isActive = ($settings[$slot['active_key']] ?? '1') === '1';
         @endphp
         <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 space-y-5 shadow-sm">
@@ -116,7 +120,14 @@
                                 <img src="{{ asset('storage/' . $settings[$slot['image_key']]) }}"
                                     alt="{{ $slot['title'] }}"
                                     id="preview-img-{{ $idx }}"
-                                    class="w-full h-auto max-h-56 object-cover rounded-xl block">
+                                    class="w-full h-44 sm:h-52 object-cover rounded-xl block">
+                                <div class="absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none">
+                                    <div id="preview-bar-{{ $idx }}" class="w-full bg-[#e1276f]/75 border-y border-pink-200/35 py-3 px-4 text-center {{ trim((string) old($slot['text_key'], $currentText)) === '' ? 'hidden' : '' }}">
+                                        <span id="preview-text-{{ $idx }}" class="block text-base sm:text-xl font-extrabold tracking-wide text-white drop-shadow">
+                                            {{ old($slot['text_key'], $currentText) }}
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="mt-2.5 flex items-center justify-between text-xs text-gray-500">
                                 <span class="font-medium text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
@@ -132,7 +143,14 @@
                                 <img src="{{ asset('images/landing/promo-banner-full.jpg') }}"
                                     alt="Default Banner"
                                     id="preview-img-{{ $idx }}"
-                                    class="w-full h-auto max-h-56 object-cover rounded-xl block opacity-85">
+                                    class="w-full h-44 sm:h-52 object-cover rounded-xl block opacity-90">
+                                <div class="absolute inset-0 bg-black/50 flex items-center justify-center pointer-events-none">
+                                    <div id="preview-bar-{{ $idx }}" class="w-full bg-[#e1276f]/75 border-y border-pink-200/35 py-3 px-4 text-center {{ trim((string) old($slot['text_key'], $currentText)) === '' ? 'hidden' : '' }}">
+                                        <span id="preview-text-{{ $idx }}" class="block text-base sm:text-xl font-extrabold tracking-wide text-white drop-shadow">
+                                            {{ old($slot['text_key'], $currentText) }}
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                             <p class="mt-2 text-xs text-gray-400">
                                 ℹ️ Currently displaying default promo banner. Upload a custom banner below to replace it.
@@ -153,7 +171,23 @@
                         onchange="const f = this.files[0]; if(f){ document.getElementById('preview-img-{{ $idx }}').src = URL.createObjectURL(f); }"
                         class="block w-full text-xs text-gray-600 dark:text-gray-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-pink-50 dark:file:bg-pink-950/60 file:text-pink-700 dark:file:text-pink-300 hover:file:bg-pink-100 cursor-pointer border border-gray-200 dark:border-gray-700 rounded-xl bg-white dark:bg-gray-800">
                     <p class="text-[11px] text-gray-400 mt-1">
-                        Supported: JPG, JPEG, PNG, WEBP, AVIF, SVG, GIF (Max 5MB). The banner takes full screen width and automatically scales height proportionally.
+                        Supported: JPG, JPEG, PNG, WEBP, AVIF, SVG, GIF (Max 5MB). Displays as a full-width parallax banner capped at 100vh minus header height.
+                    </p>
+                </div>
+
+                {{-- Overlay Bar Text Input --}}
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">
+                        Pink Bar Custom Text
+                    </label>
+                    <input type="text"
+                        name="{{ $slot['text_key'] }}"
+                        value="{{ old($slot['text_key'], $currentText) }}"
+                        placeholder="e.g. Our Special Deals"
+                        oninput="const val = this.value; document.getElementById('preview-text-{{ $idx }}').textContent = val; document.getElementById('preview-bar-{{ $idx }}').classList.toggle('hidden', val.trim() === '');"
+                        class="w-full px-4 py-2.5 text-xs rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-pink-500 focus:border-transparent transition">
+                    <p class="text-[11px] text-gray-400 mt-1">
+                        Text displayed inside the transparent pink bar over the shaded parallax image. Leave empty to hide the bar.
                     </p>
                 </div>
 

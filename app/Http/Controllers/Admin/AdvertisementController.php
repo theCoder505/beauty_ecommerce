@@ -24,16 +24,20 @@ class AdvertisementController extends Controller
         $request->validate([
             'home_ad_1_image' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,svg,webp,avif', 'max:5120'],
             'home_ad_1_url'   => ['nullable', 'string', 'max:500'],
+            'home_ad_1_text'  => ['nullable', 'string', 'max:255'],
             'home_ad_2_image' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,svg,webp,avif', 'max:5120'],
             'home_ad_2_url'   => ['nullable', 'string', 'max:500'],
+            'home_ad_2_text'  => ['nullable', 'string', 'max:255'],
             'home_ad_3_image' => ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,svg,webp,avif', 'max:5120'],
             'home_ad_3_url'   => ['nullable', 'string', 'max:500'],
+            'home_ad_3_text'  => ['nullable', 'string', 'max:255'],
         ]);
 
         for ($i = 1; $i <= 3; $i++) {
             $imageKey = "home_ad_{$i}_image";
             $removeKey = "remove_home_ad_{$i}_image";
             $urlKey = "home_ad_{$i}_url";
+            $textKey = "home_ad_{$i}_text";
             $activeKey = "home_ad_{$i}_active";
 
             // Handle image upload
@@ -51,6 +55,11 @@ class AdvertisementController extends Controller
             // Handle URL
             if ($request->has($urlKey)) {
                 $this->settingService->set($urlKey, (string) $request->input($urlKey, ''), false, 'advertisements');
+            }
+
+            // Handle Custom Overlay Text
+            if ($request->has($textKey)) {
+                $this->settingService->set($textKey, (string) $request->input($textKey, ''), false, 'advertisements');
             }
 
             // Handle Active state

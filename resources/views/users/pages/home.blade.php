@@ -411,28 +411,12 @@
     {{-- ═══════════════════════════════════════════════════════════════════
      4. ADVERTISEMENT 1 (Before Best Sellers)
      ═══════════════════════════════════════════════════════════════════ --}}
-    @php
-        $ad1Image = !empty($settings['home_ad_1_image']) ? asset('storage/' . $settings['home_ad_1_image']) : asset('images/landing/promo-banner-full.jpg');
-        $ad1Url = $settings['home_ad_1_url'] ?? route('shop.index');
-        $ad1Active = ($settings['home_ad_1_active'] ?? '1') === '1';
-    @endphp
-    @if ($ad1Active && $ad1Image)
-    <section id="offers" class="w-full my-6 sm:my-10 overflow-hidden">
-        @if (!empty($ad1Url))
-            <a href="{{ $ad1Url }}" class="block w-full group focus:outline-none" title="Advertisement">
-                <img src="{{ $ad1Image }}"
-                    alt="Advertisement"
-                    class="w-full h-screen block object-cover group-hover:opacity-95 transition-opacity duration-300">
-            </a>
-        @else
-            <div class="w-full">
-                <img src="{{ $ad1Image }}"
-                    alt="Advertisement"
-                    class="w-full h-auto block object-cover">
-            </div>
-        @endif
-    </section>
-    @endif
+    @include('users.partials.home-advertisement', [
+        'slot' => 1,
+        'sectionId' => 'offers',
+        'defaultUrl' => route('shop.index'),
+        'defaultText' => 'Our Special Deals',
+    ])
 
     {{-- ═══════════════════════════════════════════════════════════════════
      5. BEST SELLERS SECTION (Matching Screenshot)
@@ -610,28 +594,11 @@
     {{-- ═══════════════════════════════════════════════════════════════════
      6. ADVERTISEMENT 2 (After Best Sellers)
      ═══════════════════════════════════════════════════════════════════ --}}
-    @php
-        $ad2Image = !empty($settings['home_ad_2_image']) ? asset('storage/' . $settings['home_ad_2_image']) : asset('images/landing/promo-banner-full.jpg');
-        $ad2Url = $settings['home_ad_2_url'] ?? (route('shop.index') . '?sale=1');
-        $ad2Active = ($settings['home_ad_2_active'] ?? '1') === '1';
-    @endphp
-    @if ($ad2Active && $ad2Image)
-    <section class="w-full my-6 sm:my-10 overflow-hidden">
-        @if (!empty($ad2Url))
-            <a href="{{ $ad2Url }}" class="block w-full group focus:outline-none" title="Advertisement">
-                <img src="{{ $ad2Image }}"
-                    alt="Advertisement"
-                    class="w-full h-auto block object-cover group-hover:opacity-95 transition-opacity duration-300">
-            </a>
-        @else
-            <div class="w-full">
-                <img src="{{ $ad2Image }}"
-                    alt="Advertisement"
-                    class="w-full h-auto block object-cover">
-            </div>
-        @endif
-    </section>
-    @endif
+    @include('users.partials.home-advertisement', [
+        'slot' => 2,
+        'defaultUrl' => route('shop.index') . '?sale=1',
+        'defaultText' => 'Our Special Deals',
+    ])
 
     {{-- ═══════════════════════════════════════════════════════════════════
      7. REST OF THE PRODUCTS (Latest 24 Products + View All Link)
@@ -759,28 +726,11 @@
     {{-- ═══════════════════════════════════════════════════════════════════
      7.5 ADVERTISEMENT 3 (After Explore Our Collection)
      ═══════════════════════════════════════════════════════════════════ --}}
-    @php
-        $ad3Image = !empty($settings['home_ad_3_image']) ? asset('storage/' . $settings['home_ad_3_image']) : asset('images/landing/promo-banner-full.jpg');
-        $ad3Url = $settings['home_ad_3_url'] ?? route('shop.index');
-        $ad3Active = ($settings['home_ad_3_active'] ?? '1') === '1';
-    @endphp
-    @if ($ad3Active && $ad3Image)
-    <section class="w-full my-6 sm:my-10 overflow-hidden">
-        @if (!empty($ad3Url))
-            <a href="{{ $ad3Url }}" class="block w-full group focus:outline-none" title="Advertisement">
-                <img src="{{ $ad3Image }}"
-                    alt="Advertisement"
-                    class="w-full h-auto block object-cover group-hover:opacity-95 transition-opacity duration-300">
-            </a>
-        @else
-            <div class="w-full">
-                <img src="{{ $ad3Image }}"
-                    alt="Advertisement"
-                    class="w-full h-auto block object-cover">
-            </div>
-        @endif
-    </section>
-    @endif
+    @include('users.partials.home-advertisement', [
+        'slot' => 3,
+        'defaultUrl' => route('shop.index'),
+        'defaultText' => 'Our Special Deals',
+    ])
 
     {{-- ═══════════════════════════════════════════════════════════════════
      8. LATEST BLOGS SECTION (Latest 16 Posts)

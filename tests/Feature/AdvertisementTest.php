@@ -52,12 +52,15 @@ class AdvertisementTest extends TestCase
         $response = $this->actingAs($admin, 'admin')->post(route('admin.advertisements.update'), [
             'home_ad_1_image' => $img1,
             'home_ad_1_url'   => '/shop?category=skincare',
+            'home_ad_1_text'  => 'Our Special Deals',
             'home_ad_1_active'=> '1',
             'home_ad_2_image' => $img2,
             'home_ad_2_url'   => '/shop?sale=1',
+            'home_ad_2_text'  => 'Flash Beauty Sale',
             'home_ad_2_active'=> '1',
             'home_ad_3_image' => $img3,
             'home_ad_3_url'   => 'https://example.com/promo',
+            'home_ad_3_text'  => 'Glow Collection Promo',
             'home_ad_3_active'=> '1',
         ]);
 
@@ -78,7 +81,7 @@ class AdvertisementTest extends TestCase
         Storage::disk('public')->assertExists($ad2->value);
         Storage::disk('public')->assertExists($ad3->value);
 
-        // Verify storefront renders the 3 image advertisements with links
+        // Verify storefront renders the 3 parallax image advertisements, custom bar text, height bounds, and links
         $homeResponse = $this->get(route('home'));
         $homeResponse->assertStatus(200);
         $homeResponse->assertSee('storage/' . $ad1->value);
@@ -87,6 +90,21 @@ class AdvertisementTest extends TestCase
         $homeResponse->assertSee('/shop?category=skincare');
         $homeResponse->assertSee('/shop?sale=1');
         $homeResponse->assertSee('https://example.com/promo');
+        $homeResponse->assertSee('Our Special Deals');
+        $homeResponse->assertSee('Flash Beauty Sale');
+        $homeResponse->assertSee('Glow Collection Promo');
+        $homeResponse->assertSee('ad-parallax-bg');
+        $homeResponse->assertSee('max-h-[calc(100vh-4rem)]', false);
+        $homeResponse->assertSee('sm:max-h-[calc(100vh-5rem)]', false);
+    }
+
+    public function test_homepage_advertisements_show_default_text_when_unset(): void
+    {
+        $homeResponse = $this->get(route('home'));
+        $homeResponse->assertStatus(200);
+        $homeResponse->assertSee('Our Special Deals');
+        $homeResponse->assertSee('ad-parallax-bg');
+        $homeResponse->assertSee('bg-black/50');
     }
 
     public function test_admin_can_remove_custom_advertisement_image(): void
