@@ -422,7 +422,7 @@
             <a href="{{ $ad1Url }}" class="block w-full group focus:outline-none" title="Advertisement">
                 <img src="{{ $ad1Image }}"
                     alt="Advertisement"
-                    class="w-full h-auto block object-cover group-hover:opacity-95 transition-opacity duration-300">
+                    class="w-full h-screen block object-cover group-hover:opacity-95 transition-opacity duration-300">
             </a>
         @else
             <div class="w-full">
