@@ -2,22 +2,22 @@
     $currency = app(\App\Services\SettingService::class)->get('currency_symbol', '৳');
     $isWishlisted = auth()->check() ? app(\App\Services\WishlistService::class)->isWishlisted($product->id) : false;
 @endphp
-<div data-product-id="{{ $product->id }}" id="product-card-{{ $product->id }}" class="product-card group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-cream-200 dark:border-gray-700 transition duration-300 flex flex-col">
+<div data-product-id="{{ $product->id }}" id="product-card-{{ $product->id }}" class="product-card group bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl hover:shadow-pink-500/10 border border-pink-100 dark:border-gray-700 transition duration-300 flex flex-col">
     {{-- Image --}}
-    <div class="relative overflow-hidden aspect-square bg-cream-100 dark:bg-gray-700">
+    <div class="relative overflow-hidden aspect-square bg-[#fff8fa] dark:bg-gray-700 border-b border-pink-50">
         <a href="{{ route('products.show', $product->slug) }}">
             <img src="{{ $product->thumbnail_url }}" alt="{{ $product->name }}"
                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
         </a>
         {{-- Sale badge --}}
         @if($product->is_on_sale)
-        <span class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded-lg">
+        <span class="absolute top-3 left-3 bg-[#ff1475] text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow-xs">
             -{{ $product->discount_percent }}%
         </span>
         @endif
         {{-- Featured badge --}}
         @if($product->is_featured)
-        <span class="absolute top-3 right-3 bg-brand-700 text-white text-[10px] font-bold px-2 py-1 rounded-lg">
+        <span class="absolute top-3 right-3 bg-[#e1276f] text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow-xs">
             Featured
         </span>
         @endif
@@ -25,7 +25,7 @@
         <button
             type="button"
             onclick="event.stopPropagation(); toggleWishlist({{ $product->id }}, this)"
-            class="absolute bottom-3 right-3 bg-white/90 dark:bg-gray-800/90 backdrop-blur p-2 rounded-full shadow-md transition duration-200 {{ $isWishlisted ? 'text-red-500 opacity-100' : 'text-gray-400 hover:text-red-500 opacity-90 sm:opacity-0 sm:group-hover:opacity-100' }}"
+            class="absolute bottom-3 right-3 bg-white/90 dark:bg-gray-800/90 backdrop-blur p-2 rounded-full shadow-md transition duration-200 {{ $isWishlisted ? 'text-[#e1276f] opacity-100' : 'text-gray-400 hover:text-[#e1276f] opacity-90 sm:opacity-0 sm:group-hover:opacity-100' }}"
             title="{{ $isWishlisted ? 'Remove from wishlist' : 'Add to wishlist' }}"
             aria-label="Wishlist">
             <svg class="w-4 h-4 {{ $isWishlisted ? 'fill-current' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -36,9 +36,9 @@
 
     {{-- Info --}}
     <div class="p-4 flex flex-col flex-1">
-        <p class="text-xs text-gray-400 mb-1">{{ $product->category->name ?? '' }}</p>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-[#e1276f] mb-1">{{ $product->category->name ?? '' }}</p>
         <h3 class="font-semibold text-sm text-gray-900 dark:text-gray-100 leading-tight line-clamp-2 mb-2">
-            <a href="{{ route('products.show', $product->slug) }}" class="hover:text-brand-700 dark:hover:text-brand-400 transition">{{ $product->name }}</a>
+            <a href="{{ route('products.show', $product->slug) }}" class="hover:text-[#e1276f] dark:hover:text-pink-400 transition">{{ $product->name }}</a>
         </h3>
 
         {{-- Description for List View --}}
@@ -62,9 +62,9 @@
         {{-- Price + Cart (AJAX) --}}
         <div class="flex items-center justify-between mt-auto pt-2">
             <div>
-                <span class="font-bold text-brand-700 dark:text-brand-400 text-base">{{ $currency }}{{ number_format($product->current_price) }}</span>
+                <span class="font-bold text-gray-900 dark:text-pink-400 text-base">{{ $currency }}{{ number_format($product->current_price) }}</span>
                 @if($product->is_on_sale)
-                <span class="text-xs text-red-500 font-medium line-through ml-1">{{ $currency }}{{ number_format($product->price) }}</span>
+                <span class="text-xs text-gray-400 font-medium line-through ml-1">{{ $currency }}{{ number_format($product->price) }}</span>
                 @endif
             </div>
 
@@ -72,7 +72,7 @@
             <button
                 type="button"
                 onclick="addToCartAjax({{ $product->id }}, 1, this)"
-                class="bg-brand-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg hover:bg-brand-800 transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1 shadow-sm"
+                class="bg-[#ff1475] text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-[#e00062] transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1 shadow-md shadow-pink-900/10"
                 aria-label="Add {{ $product->name }} to cart">
                 <span class="font-bold text-sm leading-none">+</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>

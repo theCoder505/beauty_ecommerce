@@ -6,7 +6,7 @@
     <main class="flex-1 min-w-0 max-w-lg" x-data="{ otpSent: false, cooldown: 0, showPass: false }">
         <h1 class="font-serif text-2xl font-bold text-gray-900 dark:text-white mb-6">Change Password</h1>
         
-        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-cream-200 dark:border-gray-700 shadow-sm">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-pink-100 dark:border-gray-700 shadow-sm">
             
             {{-- Step 1: Input New Password --}}
             <div x-show="!otpSent" class="space-y-5">
@@ -14,7 +14,7 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">New Password</label>
                     <div class="relative">
                         <input :type="showPass ? 'text' : 'password'" id="user-new-password" required placeholder="Minimum 8 characters"
-                            class="w-full pl-4 pr-11 py-3 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+                            class="w-full pl-4 pr-11 py-3 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-pink-400">
                         <button type="button" @click="showPass = !showPass" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                         </button>
@@ -24,11 +24,11 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Confirm New Password</label>
                     <input :type="showPass ? 'text' : 'password'" id="user-new-password-confirmation" required placeholder="Repeat new password"
-                        class="w-full px-4 py-3 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+                        class="w-full px-4 py-3 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-pink-400">
                 </div>
 
                 <button type="button" @click="sendPasswordOtpAjax($data)" id="btn-send-pass-otp"
-                    class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
+                    class="w-full bg-[#ff1475] hover:bg-[#e00062] text-white font-bold py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
                     <span>Send Verification Code to Email</span>
                 </button>
             </div>
@@ -43,17 +43,17 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 text-center">Enter 6-Digit OTP</label>
                     <input type="text" id="user-pass-otp" maxlength="6" required placeholder="• • • • • •"
-                        class="w-full px-4 py-4 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-center text-2xl font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-brand-600 text-gray-900 dark:text-white">
+                        class="w-full px-4 py-4 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-center text-2xl font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-pink-400 text-gray-900 dark:text-white">
                 </div>
 
                 <button type="button" @click="verifyPasswordOtpAjax($data)" id="btn-verify-pass-otp"
-                    class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
+                    class="w-full bg-[#ff1475] hover:bg-[#e00062] text-white font-bold py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
                     <span>Verify & Update Password</span>
                 </button>
 
                 <div class="text-center pt-2">
                     <button type="button" @click="resendUserOtpAjax('password', $data)" :disabled="cooldown > 0" id="btn-resend-pass-otp"
-                        class="text-sm font-semibold text-brand-700 dark:text-brand-400 hover:underline disabled:opacity-50 transition">
+                        class="text-sm font-semibold text-[#e1276f] dark:text-pink-400 hover:underline disabled:opacity-50 transition">
                         <span x-text="cooldown > 0 ? 'Resend code in ' + cooldown + 's' : 'Resend Verification Code'"></span>
                     </button>
                 </div>
@@ -148,7 +148,7 @@
                     icon: 'success',
                     title: 'Password Changed!',
                     text: body.message,
-                    confirmButtonColor: '#15803d'
+                    confirmButtonColor: '#e1276f'
                 });
                 alpineData.otpSent = false;
                 document.getElementById('user-new-password').value = '';

@@ -9,9 +9,9 @@
         @else
         <div class="space-y-4">
             @foreach($orders as $order)
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-cream-200 dark:border-gray-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-pink-100 dark:border-gray-700 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div>
-                    <p class="font-mono text-xs text-brand-700 font-bold">{{ $order->order_number }}</p>
+                    <p class="font-mono text-xs text-[#e1276f] font-bold">{{ $order->order_number }}</p>
                     <p class="text-sm text-gray-600 dark:text-gray-400 mt-0.5">{{ $order->created_at->format('M j, Y H:i') }}</p>
                     @if($order->items && $order->items->isNotEmpty())
                         <div class="mt-2 text-xs text-gray-600 dark:text-gray-300 space-y-1">
@@ -20,7 +20,7 @@
                                     <span class="font-medium text-gray-800 dark:text-gray-200">{{ $item->product_name }}</span>
                                     <span class="text-gray-400">&times;{{ $item->quantity }}</span>
                                     @if(!empty($item->options_summary))
-                                        <span class="inline-flex items-center text-[10px] font-semibold bg-brand-50 dark:bg-teal-950 text-brand-700 dark:text-brand-300 px-1.5 py-0.2 rounded border border-brand-200 dark:border-brand-900/50">
+                                        <span class="inline-flex items-center text-[10px] font-semibold bg-pink-50 dark:bg-pink-950 text-[#e1276f] dark:text-pink-300 px-1.5 py-0.2 rounded border border-pink-200 dark:border-pink-900/50">
                                             {{ $item->options_summary }}
                                         </span>
                                     @endif
@@ -35,7 +35,7 @@
                 <div class="flex items-center gap-4">
                     <span class="font-bold text-gray-900 dark:text-white">{{ $currency }}{{ number_format($order->total) }}</span>
                     <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-{{ $order->status_color }}-100 dark:bg-{{ $order->status_color }}-900/30 text-{{ $order->status_color }}-700">{{ $order->status_label }}</span>
-                    <a href="{{ route('user.orders.show', $order) }}" class="text-sm text-brand-700 hover:underline font-semibold">View →</a>
+                    <a href="{{ route('user.orders.show', $order) }}" class="text-sm text-[#e1276f] hover:underline font-semibold">View →</a>
                 </div>
             </div>
             @endforeach

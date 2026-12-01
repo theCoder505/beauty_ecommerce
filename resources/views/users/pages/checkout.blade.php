@@ -50,8 +50,8 @@
     })">
         {{-- Header --}}
         <div class="mb-8">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 dark:bg-gray-800/90 dark:text-brand-300 border border-brand-200/60 dark:border-brand-800/50 mb-3">
-                <span class="w-1.5 h-1.5 rounded-full bg-brand-600 animate-pulse"></span>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-pink-50 text-[#e1276f] dark:bg-gray-800/90 dark:text-pink-300 border border-pink-200/60 dark:border-pink-800/50 mb-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#e1276f] animate-pulse"></span>
                 <span>Final Step • Fast & Secure Checkout</span>
             </div>
             <h1 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">Checkout</h1>
@@ -105,13 +105,13 @@
                     <div class="bg-white dark:bg-gray-800/90 rounded-2xl p-6 sm:p-7 border border-stone-200/90 dark:border-gray-700 shadow-sm">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-stone-100 dark:border-gray-700/80">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-7 h-7 rounded-full bg-brand-700 text-white font-bold text-xs flex items-center justify-center shadow-xs">1</span>
+                                <span class="w-7 h-7 rounded-full bg-[#ff1475] text-white font-bold text-xs flex items-center justify-center shadow-xs">1</span>
                                 <div>
                                     <h2 class="font-serif text-lg font-bold text-gray-900 dark:text-white">Delivery Address</h2>
                                     <p class="text-[11px] text-gray-500 dark:text-gray-400">Select where you want your order delivered</p>
                                 </div>
                             </div>
-                            <a href="{{ route('user.profile') }}" target="_blank" class="text-xs font-semibold text-brand-700 dark:text-brand-400 hover:underline flex items-center gap-1 self-start sm:self-auto py-1 px-2.5 rounded-lg bg-stone-50 dark:bg-gray-700/60 hover:bg-stone-100 transition">
+                            <a href="{{ route('user.profile') }}" target="_blank" class="text-xs font-semibold text-[#e1276f] dark:text-pink-400 hover:underline flex items-center gap-1 self-start sm:self-auto py-1 px-2.5 rounded-lg bg-stone-50 dark:bg-gray-700/60 hover:bg-stone-100 transition">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                                 </svg>
@@ -129,7 +129,7 @@
                                             class="relative p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer flex flex-col justify-between"
                                             :class="selectedAddressId === {{ $addr->id }} ?
                                                 'active-checkout-card shadow-sm' :
-                                                'inactive-checkout-card hover:border-brand-400 dark:hover:border-gray-500'">
+                                                'inactive-checkout-card hover:border-pink-400 dark:hover:border-gray-500'">
 
                                             <div class="flex items-start justify-between gap-2 mb-2.5">
                                                 <div class="flex items-center gap-2">
@@ -138,7 +138,7 @@
                                                            value="{{ $addr->id }}"
                                                            :checked="selectedAddressId === {{ $addr->id }}"
                                                            @change="selectedAddressId = {{ $addr->id }}"
-                                                           class="text-brand-700 focus:ring-brand-700 h-4 w-4">
+                                                           class="text-[#e1276f] focus:ring-pink-400 h-4 w-4">
                                                     <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md {{ strtolower($addr->label) === 'home' ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300' : 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300' }}">
                                                         {{ $addr->label }}
                                                     </span>
@@ -168,10 +168,10 @@
                                             </div>
 
                                             {{-- Active Deliver-here indicator --}}
-                                            <div class="mt-3 pt-2 border-t border-brand-200/70 dark:border-gray-700/80 flex items-center justify-between text-[11px]">
-                                                <span :class="selectedAddressId === {{ $addr->id }} ? 'text-brand-800 dark:text-brand-300 font-bold flex items-center gap-1' : 'text-gray-400'">
+                                            <div class="mt-3 pt-2 border-t border-pink-200/70 dark:border-gray-700/80 flex items-center justify-between text-[11px]">
+                                                <span :class="selectedAddressId === {{ $addr->id }} ? 'text-[#c2185b] dark:text-pink-300 font-bold flex items-center gap-1' : 'text-gray-400'">
                                                     <span x-show="selectedAddressId === {{ $addr->id }}" class="flex items-center gap-1">
-                                                        <svg class="w-3.5 h-3.5 text-brand-700 dark:text-brand-400" fill="currentColor" viewBox="0 0 20 20">
+                                                        <svg class="w-3.5 h-3.5 text-[#e1276f] dark:text-pink-400" fill="currentColor" viewBox="0 0 20 20">
                                                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
                                                         </svg>
                                                         <span>Selected to Receive</span>
@@ -197,7 +197,7 @@
                                     You don't have any saved delivery address in your account. Please add your delivery address with Google Maps in your profile to complete this purchase.
                                 </p>
                                 <a href="{{ route('user.profile') }}" target="_blank"
-                                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs shadow-md transition">
+                                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#ff1475] hover:bg-[#e00062] text-white font-bold text-xs shadow-md transition">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                                     </svg>
@@ -211,13 +211,13 @@
                     <div class="bg-white dark:bg-gray-800/90 rounded-2xl p-6 sm:p-7 border border-stone-200/90 dark:border-gray-700 shadow-sm">
                         <div class="flex items-center justify-between pb-4 mb-5 border-b border-stone-100 dark:border-gray-700/80">
                             <div class="flex items-center gap-2.5">
-                                <span class="w-7 h-7 rounded-full bg-brand-700 text-white font-bold text-xs flex items-center justify-center shadow-xs">2</span>
+                                <span class="w-7 h-7 rounded-full bg-[#ff1475] text-white font-bold text-xs flex items-center justify-center shadow-xs">2</span>
                                 <div>
                                     <h2 class="font-serif text-lg font-bold text-gray-900 dark:text-white">Delivery Zone & Charge</h2>
                                     <p class="text-[11px] text-gray-500 dark:text-gray-400">Select your destination area</p>
                                 </div>
                             </div>
-                            <span class="text-xs font-semibold text-brand-700 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/30 px-2.5 py-1 rounded-md border border-brand-200/50 dark:border-brand-800/50">
+                            <span class="text-xs font-semibold text-[#e1276f] dark:text-pink-400 bg-pink-50 dark:bg-pink-900/30 px-2.5 py-1 rounded-md border border-pink-200/50 dark:border-pink-800/50">
                                 Required *
                             </span>
                         </div>
@@ -229,20 +229,20 @@
                                          class="p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer flex items-center justify-between"
                                          :class="selectedDeliveryId === charge.id ?
                                              'active-checkout-card shadow-sm' :
-                                             'inactive-checkout-card hover:border-brand-400 dark:hover:border-gray-500'">
+                                             'inactive-checkout-card hover:border-pink-400 dark:hover:border-gray-500'">
                                         <div class="flex items-center gap-3">
                                             <input type="radio"
                                                    name="delivery_selection"
                                                    :value="charge.id"
                                                    :checked="selectedDeliveryId === charge.id"
-                                                   class="text-brand-700 focus:ring-brand-700 h-4 w-4">
+                                                   class="text-[#e1276f] focus:ring-pink-400 h-4 w-4">
                                             <div>
                                                 <p class="font-bold text-sm text-gray-900 dark:text-white" x-text="charge.title"></p>
                                                 <p class="text-[11px] text-gray-600 dark:text-gray-300">Doorstep express courier</p>
                                             </div>
                                         </div>
                                         <div class="text-right">
-                                            <span class="font-serif font-bold text-base text-brand-800 dark:text-brand-300"
+                                            <span class="font-serif font-bold text-base text-[#c2185b] dark:text-pink-300"
                                                   x-text="currency + Number(charge.amount).toFixed(0)"></span>
                                         </div>
                                     </div>
@@ -254,7 +254,7 @@
                     {{-- 3. Payment Method Selection --}}
                     <div class="bg-white dark:bg-gray-800/90 rounded-2xl p-6 sm:p-7 border border-stone-200/90 dark:border-gray-700 shadow-sm">
                         <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-stone-100 dark:border-gray-700/80">
-                            <span class="w-7 h-7 rounded-full bg-brand-700 text-white font-bold text-xs flex items-center justify-center shadow-xs">3</span>
+                            <span class="w-7 h-7 rounded-full bg-[#ff1475] text-white font-bold text-xs flex items-center justify-center shadow-xs">3</span>
                             <div>
                                 <h2 class="font-serif text-lg font-bold text-gray-900 dark:text-white">Payment Method</h2>
                                 <p class="text-[11px] text-gray-500 dark:text-gray-400">Choose your preferred payment gateway</p>
@@ -267,8 +267,8 @@
                                 <label class="flex items-start gap-4 cursor-pointer p-4 rounded-2xl border-2 transition-all duration-200"
                                     :class="paymentMethod === 'cod' ?
                                         'active-checkout-card shadow-sm' :
-                                        'inactive-checkout-card hover:border-brand-400 dark:hover:border-gray-500'">
-                                    <input type="radio" value="cod" x-model="paymentMethod" class="mt-1 text-brand-700 focus:ring-brand-700 h-4 w-4">
+                                        'inactive-checkout-card hover:border-pink-400 dark:hover:border-gray-500'">
+                                    <input type="radio" value="cod" x-model="paymentMethod" class="mt-1 text-[#e1276f] focus:ring-pink-400 h-4 w-4">
                                     <div class="flex-1">
                                         <div class="flex items-center justify-between">
                                             <p class="font-bold text-sm text-gray-900 dark:text-white">Cash on Delivery (COD)</p>
@@ -284,8 +284,8 @@
                                 <label class="flex items-start gap-4 cursor-pointer p-4 rounded-2xl border-2 transition-all duration-200"
                                     :class="paymentMethod === 'manual' ?
                                         'active-checkout-card shadow-sm' :
-                                        'inactive-checkout-card hover:border-brand-400 dark:hover:border-gray-500'">
-                                    <input type="radio" value="manual" x-model="paymentMethod" class="mt-1 text-brand-700 focus:ring-brand-700 h-4 w-4">
+                                        'inactive-checkout-card hover:border-pink-400 dark:hover:border-gray-500'">
+                                    <input type="radio" value="manual" x-model="paymentMethod" class="mt-1 text-[#e1276f] focus:ring-pink-400 h-4 w-4">
                                     <div class="flex-1">
                                         <div class="flex items-center justify-between">
                                             <p class="font-bold text-sm text-gray-900 dark:text-white">Mobile Banking / Bank Transfer (bKash / Nagad / Rocket)</p>
@@ -323,8 +323,8 @@
                                 <label class="flex items-start gap-4 cursor-pointer p-4 rounded-2xl border-2 transition-all duration-200"
                                     :class="paymentMethod === 'stripe' ?
                                         'active-checkout-card shadow-sm' :
-                                        'inactive-checkout-card hover:border-brand-400 dark:hover:border-gray-500'">
-                                    <input type="radio" value="stripe" x-model="paymentMethod" class="mt-1 text-brand-700 focus:ring-brand-700 h-4 w-4">
+                                        'inactive-checkout-card hover:border-pink-400 dark:hover:border-gray-500'">
+                                    <input type="radio" value="stripe" x-model="paymentMethod" class="mt-1 text-[#e1276f] focus:ring-pink-400 h-4 w-4">
                                     <div class="flex-1">
                                         <div class="flex items-center justify-between">
                                             <p class="font-bold text-sm text-gray-900 dark:text-white">Credit / Debit Card (Stripe)</p>
@@ -378,7 +378,7 @@
                         @if (!empty($isBuyNow) && !empty($cartCount) && $cartCount > 0)
                             <div class="mb-4 p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40 text-xs text-gray-600 dark:text-gray-300 flex items-center justify-between gap-2">
                                 <span>Purchasing this item only. ({{ $cartCount }} other in cart)</span>
-                                <a href="{{ route('checkout.index') }}" class="text-brand-700 dark:text-brand-400 font-bold hover:underline shrink-0">Checkout All →</a>
+                                <a href="{{ route('checkout.index') }}" class="text-[#e1276f] dark:text-pink-400 font-bold hover:underline shrink-0">Checkout All →</a>
                             </div>
                         @endif
 
@@ -392,7 +392,7 @@
                                             {{ $item->product->name }}
                                         </p>
                                         @if(!empty($item->options_summary))
-                                            <p class="text-[10px] font-semibold text-brand-700 dark:text-brand-400">
+                                            <p class="text-[10px] font-semibold text-[#e1276f] dark:text-pink-400">
                                                 {{ $item->options_summary }}
                                             </p>
                                         @endif
@@ -426,7 +426,7 @@
                                         <button type="button"
                                                 @click="applyCoupon()"
                                                 :disabled="!promoCodeInput.trim() || isApplyingCoupon"
-                                                class="px-4 py-2 bg-brand-700 hover:bg-brand-800 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition shadow-xs shrink-0 flex items-center gap-1.5">
+                                                class="px-4 py-2 bg-[#ff1475] hover:bg-[#e00062] disabled:opacity-50 text-white font-bold text-xs rounded-xl transition shadow-xs shrink-0 flex items-center gap-1.5">
                                             <span x-show="isApplyingCoupon" class="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                                             <span x-text="isApplyingCoupon ? 'Checking…' : 'Apply'"></span>
                                         </button>
@@ -483,7 +483,7 @@
 
                             <div class="border-t border-stone-200/90 dark:border-gray-700 pt-3 flex justify-between items-baseline font-bold text-base text-gray-900 dark:text-white">
                                 <span>Total Payable</span>
-                                <span class="font-serif text-xl text-brand-700 dark:text-brand-400"
+                                <span class="font-serif text-xl text-[#e1276f] dark:text-pink-400"
                                       x-text="currency + Number(totalPayable).toLocaleString()">
                                 </span>
                             </div>
@@ -493,7 +493,7 @@
                         <button type="submit"
                                 id="place-order-button"
                                 :disabled="isSubmitting || !selectedAddressId"
-                                class="mt-6 w-full bg-brand-700 hover:bg-brand-800 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3.5 px-4 rounded-xl transition shadow-lg shadow-brand-700/25 active:scale-[0.99] flex items-center justify-center gap-2 text-sm">
+                                class="mt-6 w-full bg-[#ff1475] hover:bg-[#e00062] disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3.5 px-4 rounded-xl transition shadow-lg shadow-pink-900/20 active:scale-[0.99] flex items-center justify-center gap-2 text-sm">
                             <svg x-show="isSubmitting" class="w-4 h-4 animate-spin text-white" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
@@ -536,8 +536,8 @@
 
             .custom-form-input:focus {
                 outline: none;
-                border-color: #15803d;
-                box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.2);
+                border-color: #e1276f;
+                box-shadow: 0 0 0 3px rgba(225, 39, 111, 0.2);
             }
 
             .custom-form-input:hover:not(:focus) {
@@ -550,16 +550,16 @@
 
             /* Prominent Active Checkout Cards */
             .active-checkout-card {
-                border-color: #15803d !important;
-                background-color: #dcfce7 !important;
-                box-shadow: 0 4px 14px -1px rgba(21, 128, 61, 0.25), 0 0 0 2.5px rgba(21, 128, 61, 0.45) !important;
+                border-color: #e1276f !important;
+                background-color: #fff2f6 !important;
+                box-shadow: 0 4px 14px -1px rgba(225, 39, 111, 0.25), 0 0 0 2.5px rgba(225, 39, 111, 0.45) !important;
                 transform: translateY(-1px);
             }
 
             .dark .active-checkout-card {
-                border-color: #4ade80 !important;
-                background-color: rgba(20, 83, 45, 0.75) !important;
-                box-shadow: 0 4px 18px -1px rgba(0, 0, 0, 0.6), 0 0 0 2.5px rgba(74, 222, 128, 0.5) !important;
+                border-color: #f472b6 !important;
+                background-color: rgba(131, 24, 67, 0.45) !important;
+                box-shadow: 0 4px 18px -1px rgba(0, 0, 0, 0.6), 0 0 0 2.5px rgba(244, 114, 182, 0.5) !important;
                 transform: translateY(-1px);
             }
 

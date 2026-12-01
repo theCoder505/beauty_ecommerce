@@ -10,11 +10,11 @@
 <div class="max-w-7xl mx-auto px-4 py-10">
     {{-- Breadcrumb --}}
     <nav class="flex items-center gap-2 text-sm text-gray-500 mb-8">
-        <a href="{{ route('home') }}" class="hover:text-brand-700 transition">Home</a>
+        <a href="{{ route('home') }}" class="hover:text-[#e1276f] transition">Home</a>
         <span>/</span>
-        <a href="{{ route('shop.index') }}" class="hover:text-brand-700 transition">Shop</a>
+        <a href="{{ route('shop.index') }}" class="hover:text-[#e1276f] transition">Shop</a>
         <span>/</span>
-        <a href="{{ route('shop.category', $product->category->slug) }}" class="hover:text-brand-700 transition">{{ $product->category->name }}</a>
+        <a href="{{ route('shop.category', $product->category->slug) }}" class="hover:text-[#e1276f] transition">{{ $product->category->name }}</a>
         <span>/</span>
         <span class="text-gray-900 dark:text-white font-medium truncate max-w-xs">{{ $product->name }}</span>
     </nav>
@@ -23,7 +23,7 @@
         {{-- Gallery with Right-Side Zoom Preview (Amazon/E-commerce style) --}}
         <div x-data="productGallery('{{ $product->thumbnail_url }}')" class="relative">
             {{-- Main Image with Zoom Lens --}}
-            <div class="aspect-square rounded-2xl overflow-hidden bg-cream-100 dark:bg-gray-800 shadow-lg mb-4 relative cursor-crosshair select-none border border-cream-200 dark:border-gray-700"
+            <div class="aspect-square rounded-2xl overflow-hidden bg-pink-50 dark:bg-gray-800 shadow-lg mb-4 relative cursor-crosshair select-none border border-pink-100 dark:border-gray-700"
                  @mouseenter="zoomed = true"
                  @mouseleave="zoomed = false"
                  @mousemove="onMouseMove($event)">
@@ -34,14 +34,14 @@
                 {{-- Movable Zoom Lens over image on desktop --}}
                 <div x-show="zoomed"
                      x-cloak
-                     class="hidden lg:block absolute w-[140px] h-[140px] bg-brand-500/20 border-2 border-brand-500/70 rounded-xl pointer-events-none shadow-md backdrop-blur-[1px]"
+                     class="hidden lg:block absolute w-[140px] h-[140px] bg-pink-500/20 border-2 border-pink-500/70 rounded-xl pointer-events-none shadow-md backdrop-blur-[1px]"
                      :style="'left: ' + lensX + 'px; top: ' + lensY + 'px;' + (zoomed ? '' : ' display: none;')">
                 </div>
 
                 {{-- Hover zoom badge --}}
                 <div x-show="!zoomed" x-transition.opacity
                      class="absolute bottom-3 right-3 bg-black/60 backdrop-blur-md text-white text-xs px-3 py-1.5 rounded-full flex items-center gap-1.5 pointer-events-none shadow-md">
-                    <svg class="w-3.5 h-3.5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-3.5 h-3.5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
                     </svg>
                     <span class="font-medium">Hover to zoom</span>
@@ -57,12 +57,12 @@
                  x-transition:leave="transition ease-in duration-100"
                  x-transition:leave-start="opacity-100 scale-100"
                  x-transition:leave-end="opacity-0 scale-95"
-                 class="hidden lg:block absolute left-[calc(100%+3rem)] top-0 w-full aspect-square z-40 rounded-2xl shadow-2xl border-2 border-cream-300 dark:border-gray-700 bg-white dark:bg-gray-900 pointer-events-none overflow-hidden">
+                 class="hidden lg:block absolute left-[calc(100%+3rem)] top-0 w-full aspect-square z-40 rounded-2xl shadow-2xl border-2 border-pink-200 dark:border-gray-700 bg-white dark:bg-gray-900 pointer-events-none overflow-hidden">
                 <div class="w-full h-full"
                      :style="'background-image: url(' + active + '); background-repeat: no-repeat; background-size: 300% 300%; background-position: ' + bgX + '% ' + bgY + '%;'">
                 </div>
                 <div class="absolute top-3 left-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1 rounded-full uppercase tracking-wider flex items-center gap-1.5 shadow">
-                    <span class="text-brand-400">✦</span> 3x Zoom View
+                    <span class="text-pink-400">✦</span> 3x Zoom View
                 </div>
             </div>
 
@@ -70,14 +70,14 @@
             <div class="flex gap-3 overflow-x-auto pb-2 custom-scrollbar">
                 <button type="button"
                         @click="selectImage('{{ $product->thumbnail_url }}')"
-                        :class="active === '{{ $product->thumbnail_url }}' ? 'border-brand-700 ring-2 ring-brand-700/30' : 'border-transparent hover:border-brand-700'"
+                        :class="active === '{{ $product->thumbnail_url }}' ? 'border-[#e1276f] ring-2 ring-[#e1276f]/30' : 'border-transparent hover:border-[#e1276f]'"
                         class="shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition">
                     <img src="{{ $product->thumbnail_url }}" class="w-full h-full object-cover">
                 </button>
                 @foreach($product->images as $img)
                 <button type="button"
                         @click="selectImage('{{ $img->image_url }}')"
-                        :class="active === '{{ $img->image_url }}' ? 'border-brand-700 ring-2 ring-brand-700/30' : 'border-transparent hover:border-brand-700'"
+                        :class="active === '{{ $img->image_url }}' ? 'border-[#e1276f] ring-2 ring-[#e1276f]/30' : 'border-transparent hover:border-[#e1276f]'"
                         class="shrink-0 w-16 h-16 rounded-xl overflow-hidden border-2 transition">
                     <img src="{{ $img->image_url }}" class="w-full h-full object-cover">
                 </button>
@@ -90,7 +90,7 @@
         <div class="space-y-6">
             <div class="flex items-start justify-between gap-4">
                 <div>
-                    <span class="text-xs font-semibold uppercase tracking-widest text-brand-700 dark:text-brand-400">{{ $product->category->name }}</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-[#e1276f] dark:text-pink-400">{{ $product->category->name }}</span>
                     <h1 class="font-serif text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mt-2 leading-tight">{{ $product->name }}</h1>
                     <p class="text-sm text-gray-400 mt-1">SKU: {{ $product->sku }}</p>
                 </div>
@@ -98,7 +98,7 @@
                 <button
                     type="button"
                     onclick="event.stopPropagation(); toggleWishlist({{ $product->id }}, this)"
-                    class="p-3 rounded-2xl border border-cream-300 dark:border-gray-700 hover:border-red-300 dark:hover:border-red-900/40 bg-white dark:bg-gray-800 shadow-sm transition {{ $isWl ? 'text-red-500' : 'text-gray-400 hover:text-red-500' }}"
+                    class="p-3 rounded-2xl border border-pink-200 dark:border-gray-700 hover:border-red-300 dark:hover:border-red-900/40 bg-white dark:bg-gray-800 shadow-sm transition {{ $isWl ? 'text-red-500' : 'text-gray-400 hover:text-red-500' }}"
                     title="{{ $isWl ? 'Remove from wishlist' : 'Add to wishlist' }}"
                     aria-label="Wishlist">
                     <svg class="w-6 h-6 {{ $isWl ? 'fill-current' : '' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -122,7 +122,7 @@
 
             {{-- Price --}}
             <div class="flex items-baseline gap-3">
-                <span class="font-serif text-4xl font-bold text-brand-700 dark:text-brand-400">{{ $currency }}{{ number_format($product->current_price) }}</span>
+                <span class="font-serif text-4xl font-bold text-[#e1276f] dark:text-pink-400">{{ $currency }}{{ number_format($product->current_price) }}</span>
                 @if($product->is_on_sale)
                 <span class="text-xl text-red-500 font-medium line-through">{{ $currency }}{{ number_format($product->price) }}</span>
                 <span class="bg-red-100 text-red-600 text-sm font-bold px-3 py-1 rounded-lg">Save {{ $product->discount_percent }}%</span>
@@ -154,14 +154,14 @@
 
                 {{-- VARIANT SELECTORS --}}
                 @if($hasSizes || $hasColors || $hasShades)
-                <div class="space-y-4 pt-1 border-t border-cream-200 dark:border-gray-800">
+                <div class="space-y-4 pt-1 border-t border-pink-100 dark:border-gray-800">
                     {{-- SIZES SELECTOR --}}
                     @if($hasSizes)
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
                                 Size:
-                                <span class="text-brand-700 dark:text-brand-400 normal-case font-semibold ml-1"
+                                <span class="text-[#e1276f] dark:text-pink-400 normal-case font-semibold ml-1"
                                       x-text="selectedSize ? selectedSize : 'Select a size'"></span>
                             </label>
                             <span class="text-[11px] text-red-500 font-medium">* Required</span>
@@ -171,7 +171,7 @@
                                 @if($size->is_available)
                                     <button type="button"
                                             @click="selectedSize = '{{ $size->name }}'; sizeError = false"
-                                            :class="selectedSize === '{{ $size->name }}' ? 'bg-brand-700 text-white border-brand-700 shadow-sm ring-2 ring-brand-500/30' : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border-cream-300 dark:border-gray-700 hover:border-brand-500'"
+                                            :class="selectedSize === '{{ $size->name }}' ? 'bg-[#ff1475] text-white border-[#e1276f] shadow-sm ring-2 ring-pink-500/30' : 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 border-pink-200 dark:border-gray-700 hover:border-[#e1276f]'"
                                             class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition active:scale-95">
                                         {{ $size->name }}
                                     </button>
@@ -195,7 +195,7 @@
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
                                 Color:
-                                <span class="text-brand-700 dark:text-brand-400 normal-case font-semibold ml-1"
+                                <span class="text-[#e1276f] dark:text-pink-400 normal-case font-semibold ml-1"
                                       x-text="selectedColor ? selectedColor : 'Select a color'"></span>
                             </label>
                             <span class="text-[11px] text-red-500 font-medium">* Required</span>
@@ -205,7 +205,7 @@
                                 @if($color->is_available)
                                     <button type="button"
                                             @click="selectedColor = '{{ $color->name }}'; colorError = false"
-                                            :class="selectedColor === '{{ $color->name }}' ? 'ring-2 ring-brand-700 dark:ring-brand-400 border-brand-700 bg-brand-50/50 dark:bg-teal-950 shadow-xs scale-105' : 'border-cream-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-brand-500'"
+                                            :class="selectedColor === '{{ $color->name }}' ? 'ring-2 ring-[#e1276f] dark:ring-pink-400 border-[#e1276f] bg-pink-50/50 dark:bg-pink-950 shadow-xs scale-105' : 'border-pink-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-[#e1276f]'"
                                             class="flex items-center gap-2 px-3 py-1.5 rounded-xl border transition active:scale-95 text-xs font-medium text-gray-900 dark:text-gray-100">
                                         <span class="w-4 h-4 rounded-full border border-black/10 shrink-0 shadow-xs" style="background-color: {{ $color->code ?? '#e11d48' }};"></span>
                                         <span>{{ $color->name }}</span>
@@ -231,7 +231,7 @@
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
                                 Shade:
-                                <span class="text-brand-700 dark:text-brand-400 normal-case font-semibold ml-1"
+                                <span class="text-[#e1276f] dark:text-pink-400 normal-case font-semibold ml-1"
                                       x-text="selectedShade ? selectedShade : 'Select a shade'"></span>
                             </label>
                             <span class="text-[11px] text-red-500 font-medium">* Required</span>
@@ -241,7 +241,7 @@
                                 @if($shade->is_available)
                                     <button type="button"
                                             @click="selectedShade = '{{ $shade->name }}'; shadeError = false"
-                                            :class="selectedShade === '{{ $shade->name }}' ? 'ring-2 ring-brand-700 dark:ring-brand-400 border-brand-700 bg-brand-50/50 dark:bg-teal-950 shadow-xs scale-105' : 'border-cream-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-brand-500'"
+                                            :class="selectedShade === '{{ $shade->name }}' ? 'ring-2 ring-[#e1276f] dark:ring-pink-400 border-[#e1276f] bg-pink-50/50 dark:bg-pink-950 shadow-xs scale-105' : 'border-pink-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-[#e1276f]'"
                                             class="flex items-center gap-2 px-3 py-1.5 rounded-xl border transition active:scale-95 text-xs font-medium text-gray-900 dark:text-gray-100">
                                         <span class="w-4 h-4 rounded-full border border-black/10 shrink-0 shadow-xs" style="background-color: {{ $shade->code ?? '#d4a373' }};"></span>
                                         <span>{{ $shade->name }}</span>
@@ -265,7 +265,7 @@
 
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                     {{-- Quantity Stepper Div with + - --}}
-                    <div class="inline-flex items-center justify-between sm:justify-start bg-cream-100 dark:bg-gray-800 border border-cream-300 dark:border-gray-700 rounded-2xl p-1 shadow-sm select-none shrink-0">
+                    <div class="inline-flex items-center justify-between sm:justify-start bg-pink-50 dark:bg-gray-800 border border-pink-200 dark:border-gray-700 rounded-2xl p-1 shadow-sm select-none shrink-0">
                         <button type="button"
                                 @click="decrease()"
                                 :disabled="qty <= 1 || loading || buyLoading"
@@ -293,7 +293,7 @@
                     <button type="button"
                             @click="addToCart()"
                             :disabled="loading || buyLoading || maxStock <= 0"
-                            class="flex-1 min-w-[150px] bg-brand-700 hover:bg-brand-800 text-white font-bold py-3.5 px-5 rounded-2xl transition shadow-lg shadow-brand-700/25 flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed active:scale-[0.99]">
+                            class="flex-1 min-w-[150px] bg-[#ff1475] hover:bg-[#e00062] text-white font-bold py-3.5 px-5 rounded-2xl transition shadow-lg shadow-pink-900/20 flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed active:scale-[0.99]">
                         <svg x-show="loading" class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" x-cloak>
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -309,7 +309,7 @@
                     <button type="button"
                             @click="buyNow()"
                             :disabled="loading || buyLoading || maxStock <= 0"
-                            class="flex-1 min-w-[150px] bg-warm-900 hover:bg-black dark:bg-amber-600 dark:hover:bg-amber-700 text-white font-bold py-3.5 px-5 rounded-2xl transition shadow-lg shadow-warm-900/20 dark:shadow-amber-600/20 flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed active:scale-[0.99]">
+                            class="flex-1 min-w-[150px] bg-[#1f191d] hover:bg-black dark:bg-amber-600 dark:hover:bg-amber-700 text-white font-bold py-3.5 px-5 rounded-2xl transition shadow-lg shadow-gray-900/20 dark:shadow-amber-600/20 flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed active:scale-[0.99]">
                         <svg x-show="buyLoading" class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" x-cloak>
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -328,7 +328,7 @@
             @endif
 
             {{-- Social Share --}}
-            <div class="border-t border-cream-200 dark:border-gray-700 pt-5">
+            <div class="border-t border-pink-100 dark:border-gray-700 pt-5">
                 <p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Share this product:</p>
                 <div class="flex gap-3">
                     <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($productUrl) }}" target="_blank" class="bg-blue-600 text-white p-2 rounded-lg hover:bg-blue-700 transition" aria-label="Share on Facebook">
@@ -380,7 +380,7 @@
         @else
         <div class="space-y-5">
             @foreach($product->approvedReviews as $review)
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-cream-200 dark:border-gray-700">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-pink-100 dark:border-gray-700">
                 <div class="flex items-start justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <img src="{{ $review->user->avatar_url }}" class="w-10 h-10 rounded-full object-cover">
@@ -409,7 +409,7 @@
                             body: {{ json_encode($review->body ?? '') }},
                             images: {{ json_encode($review->images->map(fn($i) => ['id' => $i->id, 'url' => $i->image_url])->values()) }}
                         }, {{ $loop->index }})"
-                        class="group relative rounded-xl overflow-hidden border border-cream-200 dark:border-gray-700 hover:ring-2 hover:ring-brand-500 transition-all focus:outline-none"
+                        class="group relative rounded-xl overflow-hidden border border-pink-100 dark:border-gray-700 hover:ring-2 hover:ring-pink-500 transition-all focus:outline-none"
                         title="Click to view image and review">
                         <img src="{{ $img->image_url }}" alt="Customer review photo" class="w-16 h-16 rounded-xl object-cover group-hover:scale-105 transition-transform duration-200">
                         <span class="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-center justify-center">
@@ -509,10 +509,10 @@
                 </div>
 
                 {{-- Bottom: Review Info Stage --}}
-                <div class="p-5 sm:p-6 bg-white dark:bg-gray-800 border-t border-cream-200 dark:border-gray-700 overflow-y-auto">
+                <div class="p-5 sm:p-6 bg-white dark:bg-gray-800 border-t border-pink-100 dark:border-gray-700 overflow-y-auto">
                     <div class="flex items-start justify-between gap-4 flex-wrap">
                         <div class="flex items-center gap-3">
-                            <img :src="activeReview?.userAvatar" class="w-11 h-11 rounded-full object-cover border border-cream-200 dark:border-gray-700 shadow-sm">
+                            <img :src="activeReview?.userAvatar" class="w-11 h-11 rounded-full object-cover border border-pink-100 dark:border-gray-700 shadow-sm">
                             <div>
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <p class="font-semibold text-sm sm:text-base text-gray-900 dark:text-white" x-text="activeReview?.userName"></p>
@@ -543,12 +543,12 @@
 
                     {{-- Thumbnail Strip if Multiple Images --}}
                     <template x-if="activeReview?.images && activeReview.images.length > 1">
-                        <div class="mt-4 pt-3.5 border-t border-cream-200 dark:border-gray-700 flex items-center gap-2 overflow-x-auto pb-1">
+                        <div class="mt-4 pt-3.5 border-t border-pink-100 dark:border-gray-700 flex items-center gap-2 overflow-x-auto pb-1">
                             <template x-for="(imgItem, imgIdx) in activeReview.images" :key="imgIdx">
                                 <button type="button" 
                                         @click="selectImage(imgIdx)"
                                         class="relative rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 w-14 h-14"
-                                        :class="activeIndex === imgIdx ? 'border-brand-600 ring-2 ring-brand-500/30' : 'border-transparent opacity-60 hover:opacity-100'">
+                                        :class="activeIndex === imgIdx ? 'border-pink-600 ring-2 ring-pink-500/30' : 'border-transparent opacity-60 hover:opacity-100'">
                                     <img :src="imgItem.url" class="w-full h-full object-cover">
                                 </button>
                             </template>
@@ -659,9 +659,9 @@ window.productCart = function(config) {
                     icon: 'warning',
                     title: 'Please Select Options',
                     text: 'Please select ' + missing.join(', ') + ' before proceeding.',
-                    confirmButtonColor: '#15803d',
+                    confirmButtonColor: '#e1276f',
                     customClass: {
-                        popup: 'rounded-2xl border border-cream-200 dark:border-gray-700 shadow-2xl',
+                        popup: 'rounded-2xl border border-pink-100 dark:border-gray-700 shadow-2xl',
                         confirmButton: 'px-5 py-2.5 rounded-xl font-semibold text-sm'
                     }
                 });
@@ -705,16 +705,16 @@ window.productCart = function(config) {
                     Swal.fire({
                         icon: 'success',
                         title: 'Added to Cart!',
-                        html: '<p class="text-sm text-gray-600 dark:text-gray-300"><strong>' + this.qty + 'x</strong> &ldquo;' + config.productName + '&rdquo;' + (optSummary ? ' <br><span class="text-xs text-brand-700 font-medium">(' + optSummary + ')</span>' : '') + ' has been added to your shopping bag.</p>',
+                        html: '<p class="text-sm text-gray-600 dark:text-gray-300"><strong>' + this.qty + 'x</strong> &ldquo;' + config.productName + '&rdquo;' + (optSummary ? ' <br><span class="text-xs text-[#e1276f] font-medium">(' + optSummary + ')</span>' : '') + ' has been added to your shopping bag.</p>',
                         showCancelButton: true,
                         confirmButtonText: 'View Cart',
                         cancelButtonText: 'Continue Shopping',
-                        confirmButtonColor: '#15803d',
+                        confirmButtonColor: '#e1276f',
                         cancelButtonColor: '#6b7280',
                         background: document.documentElement.classList.contains('dark') ? '#1f2937' : '#ffffff',
                         color: document.documentElement.classList.contains('dark') ? '#f3f4f6' : '#111827',
                         customClass: {
-                            popup: 'rounded-2xl border border-cream-200 dark:border-gray-700 shadow-2xl',
+                            popup: 'rounded-2xl border border-pink-100 dark:border-gray-700 shadow-2xl',
                             confirmButton: 'px-5 py-2.5 rounded-xl font-semibold text-sm',
                             cancelButton: 'px-5 py-2.5 rounded-xl font-semibold text-sm'
                         }
@@ -729,7 +729,7 @@ window.productCart = function(config) {
                         icon: 'error',
                         title: 'Unable to Add',
                         text: msg,
-                        confirmButtonColor: '#15803d'
+                        confirmButtonColor: '#e1276f'
                     });
                 }
             } catch (err) {
@@ -738,7 +738,7 @@ window.productCart = function(config) {
                     icon: 'error',
                     title: 'Network Error',
                     text: 'Could not connect to server. Please try again.',
-                    confirmButtonColor: '#15803d'
+                    confirmButtonColor: '#e1276f'
                 });
             } finally {
                 this.loading = false;

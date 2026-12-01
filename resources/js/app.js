@@ -196,12 +196,12 @@ window.toggleWishlist = async function(productId, buttonEl = null) {
                     showCancelButton: true,
                     confirmButtonText: 'Sign In',
                     cancelButtonText: 'Cancel',
-                    confirmButtonColor: '#15803d',
+                    confirmButtonColor: '#e1276f',
                     cancelButtonColor: '#6b7280',
                     background: document.documentElement.classList.contains('dark') ? '#1f2937' : '#ffffff',
                     color: document.documentElement.classList.contains('dark') ? '#f3f4f6' : '#111827',
                     customClass: {
-                        popup: 'rounded-2xl border border-cream-200 dark:border-gray-700 shadow-2xl',
+                        popup: 'rounded-2xl border border-pink-100 dark:border-gray-700 shadow-2xl',
                         confirmButton: 'px-5 py-2.5 rounded-xl font-semibold text-sm',
                         cancelButton: 'px-5 py-2.5 rounded-xl font-semibold text-sm'
                     }
@@ -332,7 +332,7 @@ window.alert = function (message) {
     return Swal.fire({
         text: message,
         icon: 'info',
-        confirmButtonColor: '#15803d',
+        confirmButtonColor: document.body.classList.contains('admin-body') ? '#15803d' : '#e1276f',
         background: isDark ? '#111827' : '#ffffff',
         color: isDark ? '#f3f4f6' : '#111827',
         customClass: {

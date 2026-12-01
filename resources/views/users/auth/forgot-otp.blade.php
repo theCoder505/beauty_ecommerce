@@ -6,21 +6,21 @@
             <h1 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Verify OTP</h1>
             <p class="text-gray-500 mt-2 text-sm">Enter the 6-digit verification code sent to your email to continue.</p>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-cream-200 dark:border-gray-700">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-pink-100 dark:border-gray-700">
             <form id="forgot-otp-form" class="space-y-5" onsubmit="event.preventDefault(); verifyForgotOtpAjax();">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 text-center">6-Digit OTP</label>
                     <input type="text" id="forgot-otp" name="otp" maxlength="6" required autofocus placeholder="• • • • • •"
-                        class="w-full px-4 py-4 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-center text-2xl font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-brand-600 text-gray-900 dark:text-white">
+                        class="w-full px-4 py-4 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-center text-2xl font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-pink-400 text-gray-900 dark:text-white">
                 </div>
-                <button type="submit" id="btn-verify-forgot-otp" class="w-full bg-brand-700 text-white font-bold py-3.5 rounded-xl hover:bg-brand-800 transition flex items-center justify-center gap-2 shadow-sm">
+                <button type="submit" id="btn-verify-forgot-otp" class="w-full bg-[#ff1475] text-white font-bold py-3.5 rounded-xl hover:bg-[#e00062] transition flex items-center justify-center gap-2 shadow-sm">
                     <span>Verify Code</span>
                 </button>
             </form>
 
             <div class="mt-5 text-center">
                 <button type="button" @click="resendForgotOtpAjax($data)" :disabled="cooldown > 0" id="btn-resend-forgot-otp"
-                    class="text-sm font-semibold text-brand-700 dark:text-brand-400 hover:underline disabled:opacity-50 transition">
+                    class="text-sm font-semibold text-[#e1276f] dark:text-pink-400 hover:underline disabled:opacity-50 transition">
                     <span x-text="cooldown > 0 ? 'Resend OTP in ' + cooldown + 's' : 'Resend OTP'"></span>
                 </button>
             </div>

@@ -6,7 +6,7 @@
     <main class="flex-1 min-w-0 max-w-lg" x-data="{ otpSent: false, cooldown: 0 }">
         <h1 class="font-serif text-2xl font-bold text-gray-900 dark:text-white mb-6">Change Email</h1>
 
-        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-cream-200 dark:border-gray-700 shadow-sm">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-pink-100 dark:border-gray-700 shadow-sm">
             <p class="text-xs text-gray-500 mb-5">Current email: <strong class="text-gray-800 dark:text-gray-200" id="user-current-email-text">{{ auth()->user()->email }}</strong></p>
 
             {{-- Step 1: Input New Email --}}
@@ -14,10 +14,10 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">New Email Address</label>
                     <input type="email" id="user-new-email" required placeholder="new.email@example.com"
-                        class="w-full px-4 py-3 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 text-gray-900 dark:text-white">
+                        class="w-full px-4 py-3 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400 text-gray-900 dark:text-white">
                 </div>
                 <button type="button" @click="sendEmailOtpAjax($data)" id="btn-send-email-otp"
-                    class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
+                    class="w-full bg-[#ff1475] hover:bg-[#e00062] text-white font-bold py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
                     <span>Send Verification Code</span>
                 </button>
             </div>
@@ -32,17 +32,17 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 text-center">Enter 6-Digit OTP</label>
                     <input type="text" id="user-email-otp" maxlength="6" required placeholder="• • • • • •"
-                        class="w-full px-4 py-4 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-center text-2xl font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-brand-600 text-gray-900 dark:text-white">
+                        class="w-full px-4 py-4 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-center text-2xl font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-pink-400 text-gray-900 dark:text-white">
                 </div>
 
                 <button type="button" @click="verifyEmailOtpAjax($data)" id="btn-verify-email-otp"
-                    class="w-full bg-brand-700 hover:bg-brand-800 text-white font-bold py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
+                    class="w-full bg-[#ff1475] hover:bg-[#e00062] text-white font-bold py-3.5 rounded-xl transition shadow-sm flex items-center justify-center gap-2">
                     <span>Verify & Update Email</span>
                 </button>
 
                 <div class="text-center pt-2">
                     <button type="button" @click="resendUserOtpAjax('email', $data)" :disabled="cooldown > 0" id="btn-resend-email-otp"
-                        class="text-sm font-semibold text-brand-700 dark:text-brand-400 hover:underline disabled:opacity-50 transition">
+                        class="text-sm font-semibold text-[#e1276f] dark:text-pink-400 hover:underline disabled:opacity-50 transition">
                         <span x-text="cooldown > 0 ? 'Resend code in ' + cooldown + 's' : 'Resend Verification Code'"></span>
                     </button>
                 </div>
@@ -128,7 +128,7 @@
                     icon: 'success',
                     title: 'Email Updated!',
                     text: body.message,
-                    confirmButtonColor: '#15803d'
+                    confirmButtonColor: '#e1276f'
                 });
                 alpineData.otpSent = false;
                 document.getElementById('user-current-email-text').textContent = body.email;

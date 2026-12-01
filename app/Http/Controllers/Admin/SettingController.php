@@ -47,7 +47,7 @@ class SettingController extends Controller
         // Handle Hero Section Right-Side Image Upload
         if ($request->hasFile('hero_image')) {
             $request->validate([
-                'hero_image' => ['file', 'mimes:jpeg,png,jpg,gif,svg,webp,avif', 'max:5120'],
+                'hero_image' => ['file', 'mimes:jpeg,png,jpg,gif,svg,webp,avif', 'max:10240'],
             ]);
             $heroPath = $request->file('hero_image')->store('settings', 'public');
             $this->settingService->set('hero_image', $heroPath, false, 'general');
@@ -58,7 +58,7 @@ class SettingController extends Controller
         // Handle Contact Section & Page Background Image Upload
         if ($request->hasFile('contact_bg_image')) {
             $request->validate([
-                'contact_bg_image' => ['file', 'mimes:jpeg,png,jpg,gif,svg,webp,avif', 'max:5120'],
+                'contact_bg_image' => ['file', 'mimes:jpeg,png,jpg,gif,svg,webp,avif', 'max:10240'],
             ]);
             $contactBgPath = $request->file('contact_bg_image')->store('settings', 'public');
             $this->settingService->set('contact_bg_image', $contactBgPath, false, 'general');

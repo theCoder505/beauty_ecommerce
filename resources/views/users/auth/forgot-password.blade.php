@@ -6,18 +6,18 @@
             <h1 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Forgot Password</h1>
             <p class="text-gray-500 mt-2 text-sm">Enter your email and we'll send an OTP to reset your password.</p>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-cream-200 dark:border-gray-700">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-pink-100 dark:border-gray-700">
             <form id="forgot-form" class="space-y-5" onsubmit="event.preventDefault(); sendForgotOtpAjax();">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Email Address</label>
                     <input type="email" id="forgot-email" name="email" value="{{ old('email') }}" required autofocus placeholder="your.email@example.com"
-                        class="w-full px-4 py-3 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600 text-gray-900 dark:text-white">
+                        class="w-full px-4 py-3 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400 text-gray-900 dark:text-white">
                 </div>
-                <button type="submit" id="btn-forgot" class="w-full bg-brand-700 text-white font-bold py-3.5 rounded-xl hover:bg-brand-800 transition flex items-center justify-center gap-2 shadow-sm">
+                <button type="submit" id="btn-forgot" class="w-full bg-[#ff1475] text-white font-bold py-3.5 rounded-xl hover:bg-[#e00062] transition flex items-center justify-center gap-2 shadow-sm">
                     <span>Send Verification Code</span>
                 </button>
             </form>
-            <p class="text-center text-sm text-gray-500 mt-5"><a href="{{ route('login') }}" class="text-brand-700 dark:text-brand-400 font-semibold hover:underline">← Back to login</a></p>
+            <p class="text-center text-sm text-gray-500 mt-5"><a href="{{ route('login') }}" class="text-[#e1276f] dark:text-pink-400 font-semibold hover:underline">← Back to login</a></p>
         </div>
     </div>
 </div>

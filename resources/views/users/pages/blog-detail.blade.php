@@ -3,12 +3,12 @@
 <div class="max-w-4xl mx-auto px-4 py-10">
     {{-- Header --}}
     <nav class="flex items-center gap-2 text-sm text-gray-500 mb-6">
-        <a href="{{ route('home') }}" class="hover:text-teal-700 dark:hover:text-teal-400">Home</a><span>/</span>
-        <a href="{{ route('blog.index') }}" class="hover:text-teal-700 dark:hover:text-teal-400">Blog</a><span>/</span>
+        <a href="{{ route('home') }}" class="hover:text-[#e1276f] dark:hover:text-pink-400">Home</a><span>/</span>
+        <a href="{{ route('blog.index') }}" class="hover:text-[#e1276f] dark:hover:text-pink-400">Blog</a><span>/</span>
         <span class="text-gray-900 dark:text-white truncate max-w-xs">{{ $post->title }}</span>
     </nav>
     @if($post->category)
-        <span class="text-xs font-semibold text-teal-700 dark:text-teal-400 uppercase tracking-widest">{{ $post->category->name }}</span>
+        <span class="text-xs font-semibold text-[#e1276f] dark:text-pink-400 uppercase tracking-widest">{{ $post->category->name }}</span>
     @endif
     <h1 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-2 leading-tight">{{ $post->title }}</h1>
     <div class="flex items-center gap-4 mt-4 text-sm text-gray-500">
@@ -17,7 +17,7 @@
     </div>
 
     @if($post->cover_image)
-    <div class="mt-8 rounded-2xl overflow-hidden aspect-2/1 bg-cream-100 dark:bg-gray-800 shadow-xs">
+    <div class="mt-8 rounded-2xl overflow-hidden aspect-2/1 bg-pink-50 dark:bg-gray-800 shadow-xs">
         <img src="{{ $post->cover_image_url }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
     </div>
     @endif
@@ -28,7 +28,7 @@
     </div>
 
     {{-- Actions & Post Likes --}}
-    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-cream-200 dark:border-gray-800 pt-6">
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-pink-100 dark:border-gray-800 pt-6">
         <div class="flex items-center gap-4">
             @auth
             <button id="post-like-btn"
@@ -42,7 +42,7 @@
                 })
                 .then(r => r.json())
                 .then(d => { liked = d.liked; count = d.count })"
-                :class="liked ? 'text-rose-500 bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900' : 'text-gray-600 dark:text-gray-400 bg-cream-50 dark:bg-gray-800 border-cream-200 dark:border-gray-700'"
+                :class="liked ? 'text-rose-500 bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900' : 'text-gray-600 dark:text-gray-400 bg-pink-50 dark:bg-gray-800 border-pink-100 dark:border-gray-700'"
                 class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border font-medium text-sm hover:border-rose-400 transition shadow-xs">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
@@ -52,7 +52,7 @@
             @else
             <button type="button"
                 onclick="promptGuestLogin('Sign in to like this post.')"
-                class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cream-200 dark:border-gray-700 bg-cream-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-rose-500 transition shadow-xs text-sm">
+                class="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-pink-100 dark:border-gray-700 bg-pink-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 hover:text-rose-500 transition shadow-xs text-sm">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
                 </svg>
@@ -60,7 +60,7 @@
             </button>
             @endauth
 
-            <a href="#comments-section" class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-teal-700 dark:hover:text-teal-300 transition">
+            <a href="#comments-section" class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-[#e1276f] dark:hover:text-pink-300 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                 </svg>
@@ -87,15 +87,15 @@
     {{-- Comments Section (Full-screen height viewport & right-oriented send input) --}}
     <div id="comments-section" class="mt-10">
         {{-- Single Viewport Card Container (Full-screen height & pinned bottom input) --}}
-        <div class="rounded-2xl border border-cream-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xs overflow-hidden flex flex-col h-screen max-h-[calc(100vh-100px)]">
+        <div class="rounded-2xl border border-pink-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xs overflow-hidden flex flex-col h-screen max-h-[calc(100vh-100px)]">
             {{-- Sleek Minimal Header --}}
-            <div class="bg-cream-50/70 dark:bg-gray-900/90 px-4 py-2.5 border-b border-cream-200 dark:border-gray-800 flex items-center justify-between shrink-0">
+            <div class="bg-pink-50/70 dark:bg-gray-900/90 px-4 py-2.5 border-b border-pink-100 dark:border-gray-800 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-2">
-                    <svg class="w-4 h-4 text-teal-700 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-4 h-4 text-[#e1276f] dark:text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                     </svg>
                     <h3 class="font-serif font-bold text-sm sm:text-base text-gray-900 dark:text-white">Comments</h3>
-                    <span id="comments-count-pill" class="px-1.5 py-0.2 text-[11px] font-semibold rounded-full bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                    <span id="comments-count-pill" class="px-1.5 py-0.2 text-[11px] font-semibold rounded-full bg-pink-100 dark:bg-pink-950 text-[#c2185b] dark:text-pink-300 border border-pink-200 dark:border-pink-800">
                         {{ $totalCommentsCount ?? $post->approvedComments->count() }}
                     </span>
                 </div>
@@ -124,15 +124,15 @@
             </div>
 
             {{-- Fixed / Pinned Bottom Input Bar (Send Icon Right-Oriented) --}}
-            <div class="border-t border-cream-200 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm p-2 sm:p-2.5 shrink-0 z-10">
+            <div class="border-t border-pink-100 dark:border-gray-800 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm p-2 sm:p-2.5 shrink-0 z-10">
                 @auth
                     {{-- Replying To Notification Banner --}}
-                    <div id="reply-banner" class="hidden items-center justify-between text-[11px] bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 px-2.5 py-1 rounded-lg mb-1.5 border border-teal-200 dark:border-teal-900">
+                    <div id="reply-banner" class="hidden items-center justify-between text-[11px] bg-pink-50 dark:bg-pink-950/60 text-[#c2185b] dark:text-pink-300 px-2.5 py-1 rounded-lg mb-1.5 border border-pink-200 dark:border-pink-900">
                         <div class="flex items-center gap-1.5 truncate">
-                            <svg class="w-3 h-3 text-teal-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-3 h-3 text-[#e1276f] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
                             </svg>
-                            <span class="truncate">Replying to <strong id="reply-to-name" class="font-semibold text-teal-950 dark:text-teal-200"></strong></span>
+                            <span class="truncate">Replying to <strong id="reply-to-name" class="font-semibold text-pink-950 dark:text-pink-200"></strong></span>
                         </div>
                         <button type="button" onclick="cancelReplyTarget()" class="text-[11px] font-semibold text-gray-500 hover:text-red-500 dark:text-gray-400 dark:hover:text-red-400 transition ml-2">
                             ✕ Cancel
@@ -142,7 +142,7 @@
                     {{-- Comment / Reply Form with Right-Oriented Send Button --}}
                     <form id="comment-form" onsubmit="handleCommentSubmit(event)" class="flex items-center gap-2">
                         <input type="hidden" id="comment-parent-id" name="parent_id" value="">
-                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover shrink-0 ring-1 ring-cream-300 dark:ring-gray-700">
+                        <img src="{{ auth()->user()->avatar_url }}" alt="{{ auth()->user()->name }}" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover shrink-0 ring-1 ring-pink-200 dark:ring-gray-700">
                         
                         <div class="flex-1 relative flex items-center">
                             <input type="text"
@@ -152,12 +152,12 @@
                                    autocomplete="off"
                                    required
                                    maxlength="1000"
-                                   class="w-full bg-cream-100/90 dark:bg-gray-800 border-0 rounded-full pl-3.5 pr-9 sm:pr-10 py-1.5 sm:py-2 text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-teal-600 focus:bg-white dark:focus:bg-gray-900 transition">
+                                   class="w-full bg-pink-50/90 dark:bg-gray-800 border-0 rounded-full pl-3.5 pr-9 sm:pr-10 py-1.5 sm:py-2 text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-pink-400 focus:bg-white dark:focus:bg-gray-900 transition">
 
                             {{-- Right-Oriented Send Icon Button inside input --}}
                             <button type="submit"
                                     id="comment-submit-btn"
-                                    class="absolute right-1 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-teal-700 hover:bg-teal-800 active:scale-90 text-white flex items-center justify-center shrink-0 transition shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
+                                    class="absolute right-1 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#ff1475] hover:bg-[#e00062] active:scale-90 text-white flex items-center justify-center shrink-0 transition shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
                                     title="Send comment">
                                 <svg id="comment-submit-icon" class="w-3 h-3 sm:w-3.5 sm:h-3.5 translate-x-0.5 rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
@@ -171,14 +171,14 @@
                     </form>
                 @else
                     {{-- Guest Notice --}}
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 bg-cream-100/80 dark:bg-gray-800/80 rounded-xl px-3 py-2 border border-cream-200 dark:border-gray-700">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 bg-pink-50/80 dark:bg-gray-800/80 rounded-xl px-3 py-2 border border-pink-100 dark:border-gray-700">
                         <div class="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-300 text-center sm:text-left">
-                            <svg class="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-3.5 h-3.5 text-[#e1276f] dark:text-pink-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                             </svg>
                             <span>Only signed-in members can like or comment. Join the discussion!</span>
                         </div>
-                        <a href="{{ route('login') }}" class="w-full sm:w-auto text-center text-xs font-semibold px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white transition shadow-xs">
+                        <a href="{{ route('login') }}" class="w-full sm:w-auto text-center text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#ff1475] hover:bg-[#e00062] text-white transition shadow-xs">
                             Sign In
                         </a>
                     </div>
@@ -189,19 +189,19 @@
 
     {{-- Related Posts --}}
     @if(isset($related) && $related->isNotEmpty())
-    <div class="mt-14 pt-8 border-t border-cream-200 dark:border-gray-800">
+    <div class="mt-14 pt-8 border-t border-pink-100 dark:border-gray-800">
         <h3 class="font-serif text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-5">Related Articles</h3>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
             @foreach($related as $relPost)
-            <a href="{{ route('blog.show', $relPost->slug) }}" class="group block rounded-2xl overflow-hidden bg-white dark:bg-gray-900 border border-cream-200 dark:border-gray-800 hover:border-teal-500/50 transition shadow-xs">
+            <a href="{{ route('blog.show', $relPost->slug) }}" class="group block rounded-2xl overflow-hidden bg-white dark:bg-gray-900 border border-pink-100 dark:border-gray-800 hover:border-[#e1276f]/50 transition shadow-xs">
                 @if($relPost->cover_image)
-                <div class="aspect-16/10 overflow-hidden bg-cream-100 dark:bg-gray-800">
+                <div class="aspect-16/10 overflow-hidden bg-pink-50 dark:bg-gray-800">
                     <img src="{{ $relPost->cover_image_url }}" alt="{{ $relPost->title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                 </div>
                 @endif
                 <div class="p-3.5">
                     <p class="text-xs text-gray-400">{{ $relPost->published_at?->format('M j, Y') }}</p>
-                    <h4 class="font-serif font-semibold text-xs sm:text-sm text-gray-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-400 transition mt-1 line-clamp-2">{{ $relPost->title }}</h4>
+                    <h4 class="font-serif font-semibold text-xs sm:text-sm text-gray-900 dark:text-white group-hover:text-[#e1276f] dark:group-hover:text-pink-400 transition mt-1 line-clamp-2">{{ $relPost->title }}</h4>
                 </div>
             </a>
             @endforeach
@@ -350,7 +350,7 @@
                             const bodyWrapper = parentEl.querySelector('.flex-1');
                             repliesContainer = document.createElement('div');
                             repliesContainer.id = `replies-container-${data.parent_id}`;
-                            repliesContainer.className = 'replies-wrapper mt-3 pl-3 sm:pl-4 border-l-2 border-cream-200 dark:border-gray-800 ml-2.5 sm:ml-3 space-y-3';
+                            repliesContainer.className = 'replies-wrapper mt-3 pl-3 sm:pl-4 border-l-2 border-pink-100 dark:border-gray-800 ml-2.5 sm:ml-3 space-y-3';
                             bodyWrapper.appendChild(repliesContainer);
                         }
                     }
@@ -363,9 +363,9 @@
 
                     setTimeout(() => {
                         newCommentElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        newCommentElement.classList.add('bg-teal-50/50', 'dark:bg-teal-950/20', 'rounded-xl', 'transition');
+                        newCommentElement.classList.add('bg-pink-50/50', 'dark:bg-pink-950/20', 'rounded-xl', 'transition');
                         setTimeout(() => {
-                            newCommentElement.classList.remove('bg-teal-50/50', 'dark:bg-teal-950/20');
+                            newCommentElement.classList.remove('bg-pink-50/50', 'dark:bg-pink-950/20');
                         }, 2000);
                     }, 100);
                 } else {
@@ -382,9 +382,9 @@
                     }
 
                     setTimeout(() => {
-                        newCommentElement.classList.add('bg-teal-50/50', 'dark:bg-teal-950/20', 'rounded-xl', 'transition');
+                        newCommentElement.classList.add('bg-pink-50/50', 'dark:bg-pink-950/20', 'rounded-xl', 'transition');
                         setTimeout(() => {
-                            newCommentElement.classList.remove('bg-teal-50/50', 'dark:bg-teal-950/20');
+                            newCommentElement.classList.remove('bg-pink-50/50', 'dark:bg-pink-950/20');
                         }, 2000);
                     }, 100);
                 }
@@ -425,7 +425,7 @@
         const solidIcon = btnElement.querySelector('.like-icon-solid');
 
         if (liked) {
-            btnElement.classList.add('is-liked', 'text-teal-600', 'dark:text-teal-400');
+            btnElement.classList.add('is-liked', 'text-[#e1276f]', 'dark:text-pink-400');
             btnElement.classList.remove('text-gray-400', 'text-gray-500', 'dark:text-gray-400', 'dark:text-gray-500');
             if (outlineIcon) outlineIcon.classList.add('hidden');
             if (solidIcon) {
@@ -434,7 +434,7 @@
                 setTimeout(() => solidIcon.classList.remove('scale-125'), 180);
             }
         } else {
-            btnElement.classList.remove('is-liked', 'text-teal-600', 'dark:text-teal-400');
+            btnElement.classList.remove('is-liked', 'text-[#e1276f]', 'dark:text-pink-400');
             btnElement.classList.add('text-gray-400', 'dark:text-gray-500');
             if (outlineIcon) outlineIcon.classList.remove('hidden');
             if (solidIcon) solidIcon.classList.add('hidden');

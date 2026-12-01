@@ -2,18 +2,18 @@
 @section('title', 'Terms & Conditions — ' . ($siteName ?? 'GlowHaus'))
 
 @section('content')
-<div class="min-h-screen bg-cream-50/50 dark:bg-gray-950 py-12">
+<div class="min-h-screen bg-pink-50/50 dark:bg-gray-950 py-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
         {{-- Breadcrumb --}}
         <nav class="flex items-center gap-2 text-xs text-gray-500 mb-6">
-            <a href="{{ route('home') }}" class="hover:text-brand-700 transition">Home</a>
+            <a href="{{ route('home') }}" class="hover:text-[#e1276f] transition">Home</a>
             <span>/</span>
             <span class="text-gray-800 dark:text-gray-200 font-semibold">Terms & Conditions</span>
         </nav>
 
         {{-- Header Card --}}
-        <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 sm:p-12 border border-cream-200 dark:border-gray-800 shadow-sm mb-8 text-center relative overflow-hidden">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-50 dark:bg-teal-950 text-brand-700 dark:text-brand-400 mb-4 shadow-xs">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 sm:p-12 border border-pink-100 dark:border-gray-800 shadow-sm mb-8 text-center relative overflow-hidden">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-pink-50 dark:bg-pink-950 text-[#e1276f] dark:text-pink-400 mb-4 shadow-xs">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <h1 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">Terms & Conditions</h1>
@@ -21,7 +21,7 @@
         </div>
 
         {{-- Content Card --}}
-        <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 sm:p-12 border border-cream-200 dark:border-gray-800 shadow-sm leading-relaxed text-gray-700 dark:text-gray-300">
+        <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 sm:p-12 border border-pink-100 dark:border-gray-800 shadow-sm leading-relaxed text-gray-700 dark:text-gray-300">
             @if(!empty($content))
                 <div class="rich-content prose dark:prose-invert max-w-none text-base leading-relaxed">
                     @if(strip_tags($content) !== $content)
@@ -66,7 +66,7 @@
 
                     <section>
                         <h2 class="font-serif text-xl font-bold text-gray-900 dark:text-white mb-3">7. Contact & Inquiries</h2>
-                        <p>For questions or assistance regarding these terms, please contact our concierge team via our <a href="{{ route('contact') }}" class="text-brand-700 dark:text-brand-400 font-semibold hover:underline">Contact Page</a>.</p>
+                        <p>For questions or assistance regarding these terms, please contact our concierge team via our <a href="{{ route('contact') }}" class="text-[#e1276f] dark:text-pink-400 font-semibold hover:underline">Contact Page</a>.</p>
                     </section>
                 </div>
             @endif

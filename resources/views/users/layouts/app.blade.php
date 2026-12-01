@@ -140,7 +140,7 @@
             id="scroll-to-top-btn"
             aria-label="Scroll to top"
             title="Scroll to top"
-            class="group w-11 h-11 rounded-full bg-linear-to-r from-[#ff1475] to-[#e1276f] hover:from-[#e00062] hover:to-[#c2185b] text-white shadow-lg shadow-pink-900/30 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center ring-2 ring-white/40 focus:outline-none focus:ring-4 focus:ring-pink-400/50 cursor-pointer">
+            class="group w-11 h-11 rounded-full bg-linear-to-r from-[#ff1475] to-[#e1276f] hover:from-[#e00062] hover:to-[#c2185b] text-white shadow-lg shadow-pink-900/30 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center ring-2 ring-white/0 focus:outline-none focus:ring-4 focus:ring-pink-400/50 cursor-pointer">
             <svg class="w-5 h-5 transition-transform duration-200 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"/>
             </svg>

@@ -10,12 +10,12 @@
     data-id="{{ $comment->id }}">
     {{-- User Avatar --}}
     <img src="{{ $comment->user->avatar_url }}" alt="{{ $comment->user->name }}"
-        class="{{ $isReply ? 'w-6 h-6' : 'w-7 h-7 sm:w-8 sm:h-8' }} rounded-full object-cover shrink-0 ring-1 ring-cream-300 dark:ring-gray-700 mt-0.5">
+        class="{{ $isReply ? 'w-6 h-6' : 'w-7 h-7 sm:w-8 sm:h-8' }} rounded-full object-cover shrink-0 ring-1 ring-pink-200 dark:ring-gray-700 mt-0.5">
 
     <div class="flex-1 min-w-0">
         {{-- Facebook-style compact bubble --}}
         <div
-            class="relative inline-block max-w-[94%] sm:max-w-[88%] bg-cream-100/90 dark:bg-gray-800/90 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 shadow-2xs border border-cream-200/50 dark:border-gray-700/50">
+            class="relative inline-block max-w-[94%] sm:max-w-[88%] bg-pink-50/90 dark:bg-gray-800/90 text-gray-900 dark:text-gray-100 rounded-lg px-3 py-2 shadow-2xs border border-pink-100/50 dark:border-gray-700/50">
             <span class="font-bold text-xs text-gray-900 dark:text-white block leading-tight">
                 {{ $comment->user->name }}
             </span>
@@ -30,7 +30,7 @@
             class="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400 mt-1.5 pl-1 leading-none select-none">
             @auth
                 <button type="button" onclick="handleCommentLike({{ $comment->id }}, this)"
-                    class="comment-like-btn {{ $likedByAuth ? 'is-liked text-teal-600 dark:text-teal-400' : 'text-gray-400 dark:text-gray-500' }} hover:text-teal-600 dark:hover:text-teal-400 inline-flex items-center gap-1 transition-colors py-0.5"
+                    class="comment-like-btn {{ $likedByAuth ? 'is-liked text-[#e1276f] dark:text-pink-400' : 'text-gray-400 dark:text-gray-500' }} hover:text-[#e1276f] dark:hover:text-pink-400 inline-flex items-center gap-1 transition-colors py-0.5"
                     title="Like" aria-label="Like">
                     <svg class="like-icon-outline w-3.5 h-3.5 {{ $likedByAuth ? 'hidden' : 'block' }}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
@@ -43,7 +43,7 @@
 
                 <button type="button"
                     onclick="setReplyTarget({{ $comment->parent_id ?: $comment->id }}, '{{ addslashes($comment->user->name) }}')"
-                    class="comment-reply-btn hover:text-teal-600 dark:hover:text-teal-400 text-gray-400 dark:text-gray-500 inline-flex items-center transition-colors py-0.5"
+                    class="comment-reply-btn hover:text-[#e1276f] dark:hover:text-pink-400 text-gray-400 dark:text-gray-500 inline-flex items-center transition-colors py-0.5"
                     title="Reply to {{ $comment->user->name }}" aria-label="Reply">
                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
@@ -61,7 +61,7 @@
                 @endif
             @else
                 <button type="button" onclick="promptGuestLogin('Sign in to like comments.')"
-                    class="comment-like-btn hover:text-teal-600 dark:hover:text-teal-400 text-gray-400 dark:text-gray-500 inline-flex items-center gap-1 transition-colors py-0.5"
+                    class="comment-like-btn hover:text-[#e1276f] dark:hover:text-pink-400 text-gray-400 dark:text-gray-500 inline-flex items-center gap-1 transition-colors py-0.5"
                     title="Like" aria-label="Like">
                     <svg class="like-icon-outline w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
@@ -70,7 +70,7 @@
                 </button>
 
                 <button type="button" onclick="promptGuestLogin('Sign in to reply to comments.')"
-                    class="comment-reply-btn hover:text-teal-600 dark:hover:text-teal-400 text-gray-400 dark:text-gray-500 inline-flex items-center transition-colors py-0.5"
+                    class="comment-reply-btn hover:text-[#e1276f] dark:hover:text-pink-400 text-gray-400 dark:text-gray-500 inline-flex items-center transition-colors py-0.5"
                     title="Reply" aria-label="Reply">
                     <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
@@ -85,7 +85,7 @@
 
         {{-- Nested Replies (If top-level comment) --}}
         @if (!$isReply)
-            <div class="replies-wrapper mt-3 pl-3 sm:pl-4 border-l-2 border-cream-200 dark:border-gray-800 ml-2.5 sm:ml-3 space-y-3"
+            <div class="replies-wrapper mt-3 pl-3 sm:pl-4 border-l-2 border-pink-100 dark:border-gray-800 ml-2.5 sm:ml-3 space-y-3"
                 id="replies-container-{{ $comment->id }}">
                 @if (isset($comment->replies) && $comment->replies->isNotEmpty())
                     @foreach ($comment->replies as $reply)

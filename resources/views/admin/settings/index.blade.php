@@ -102,7 +102,7 @@
                             <input type="file" name="hero_image" accept=".jpeg,.jpg,.png,.webp,.svg,.gif,.avif,image/jpeg,image/png,image/webp,image/svg+xml,image/gif,image/avif" data-preview="#hero-preview"
                                    onchange="document.getElementById('hero-placeholder').classList.add('hidden')"
                                    class="block w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/30 dark:file:text-brand-300">
-                            <p class="text-[11px] text-gray-400 mt-1">Supported: JPEG, JPG, PNG, WEBP, AVIF, SVG, GIF (Max 5MB)</p>
+                            <p class="text-[11px] text-gray-400 mt-1">Supported: JPEG, JPG, PNG, WEBP, AVIF, SVG, GIF (Max 10MB)</p>
                             @if(!empty($settings['hero_image']->value))
                             <label class="inline-flex items-center gap-1.5 mt-2 cursor-pointer">
                                 <input type="checkbox" name="remove_hero_image" value="1" class="rounded text-red-600 focus:ring-red-500 text-xs">
@@ -127,7 +127,7 @@
                             <input type="file" name="contact_bg_image" accept=".jpeg,.jpg,.png,.webp,.svg,.gif,.avif,image/jpeg,image/png,image/webp,image/svg+xml,image/gif,image/avif" data-preview="#contact-bg-preview"
                                    onchange="document.getElementById('contact-bg-placeholder').classList.add('hidden')"
                                    class="block w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/30 dark:file:text-brand-300">
-                            <p class="text-[11px] text-gray-400 mt-1">Supported: JPEG, JPG, PNG, WEBP, AVIF, SVG, GIF (Max 5MB)</p>
+                            <p class="text-[11px] text-gray-400 mt-1">Supported: JPEG, JPG, PNG, WEBP, AVIF, SVG, GIF (Max 10MB)</p>
                             @if(!empty($settings['contact_bg_image']->value))
                             <label class="inline-flex items-center gap-1.5 mt-2 cursor-pointer">
                                 <input type="checkbox" name="remove_contact_bg_image" value="1" class="rounded text-red-600 focus:ring-red-500 text-xs">

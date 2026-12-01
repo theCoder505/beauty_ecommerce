@@ -53,11 +53,11 @@
         {{-- Nav (desktop) - Matching Image Navigation --}}
         <nav class="hidden md:flex items-center gap-5 lg:gap-7 text-xs sm:text-sm font-medium">
             <a href="{{ route('home') }}"
-                class="relative py-1 transition {{ $isHome ? ($isHome ? 'text-white font-semibold' : 'text-[#e1276f] font-semibold') : 'text-gray-700 hover:text-[#e1276f]' }}">
+                class="relative py-1 transition {{ $isHome ? 'text-white font-semibold' : 'text-gray-700 hover:text-[#e1276f]' }}">
                 <span>Home</span>
                 @if ($isHome)
                     <span
-                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-brand-700 dark:bg-brand-400 rounded-full"></span>
+                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-white rounded-full"></span>
                 @endif
             </a>
             <a href="{{ $isHome ? '#categories' : route('home') . '#categories' }}"
@@ -65,11 +65,11 @@
                 <span>Categories</span>
             </a>
             <a href="{{ route('shop.index') }}"
-                class="relative py-1 transition {{ $isShop ? 'text-white font-semibold' : ($isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-[#e1276f]') }}">
+                class="relative py-1 transition {{ $isShop ? 'text-[#e1276f] font-semibold' : ($isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-[#e1276f]') }}">
                 <span>Shop</span>
                 @if ($isShop)
                     <span
-                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-brand-700 dark:bg-brand-400 rounded-full"></span>
+                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-[#e1276f] rounded-full"></span>
                 @endif
             </a>
             <a href="{{ $isHome ? '#offers' : route('home') . '#offers' }}"
@@ -77,19 +77,19 @@
                 <span>Offers</span>
             </a>
             <a href="{{ route('contact') }}"
-                class="relative py-1 transition {{ $isContact ? 'text-white font-semibold' : ($isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-[#e1276f]') }}">
+                class="relative py-1 transition {{ $isContact ? 'text-[#e1276f] font-semibold' : ($isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-[#e1276f]') }}">
                 <span>Contact</span>
                 @if ($isContact)
                     <span
-                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-brand-700 dark:bg-brand-400 rounded-full"></span>
+                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-[#e1276f] rounded-full"></span>
                 @endif
             </a>
             <a href="{{ route('blog.index') }}"
-                class="relative py-1 transition {{ $isBlog ? 'text-white font-semibold' : ($isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-[#e1276f]') }}">
+                class="relative py-1 transition {{ $isBlog ? 'text-[#e1276f] font-semibold' : ($isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-[#e1276f]') }}">
                 <span>Blog</span>
                 @if ($isBlog)
                     <span
-                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-brand-700 dark:bg-brand-400 rounded-full"></span>
+                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-[#e1276f] rounded-full"></span>
                 @endif
             </a>
         </nav>
@@ -184,32 +184,32 @@
                     }
                 }" x-init="fetchNotifications()">
                     <button @click="open = !open" type="button"
-                        class="relative p-1.5 sm:p-2 rounded-full transition {{ $isNotificationPage ? 'text-brand-700 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60 ring-1 ring-brand-500/20' : ($isHome ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-cream-200') }}"
-                        :class="open ? 'ring-1 ring-white/40' : ''" aria-label="Notifications">
+                        class="relative p-1.5 sm:p-2 rounded-full transition {{ $isNotificationPage ? 'text-[#e1276f] bg-pink-50 ring-1 ring-pink-300/60' : ($isHome ? 'text-white hover:bg-white/10' : 'text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]') }}"
+                        :class="open ? 'ring-1 ring-pink-300/60' : ''" aria-label="Notifications">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                         </svg>
                         <span x-show="unreadCount > 0" x-text="unreadCount > 99 ? '99+' : unreadCount"
-                            class="absolute -top-1 -right-1 bg-brand-700 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full min-w-4 text-center leading-tight {{ $headerUserUnread > 0 ? '' : 'hidden' }}">{{ $headerUserUnread > 99 ? '99+' : ($headerUserUnread > 0 ? $headerUserUnread : '') }}</span>
+                            class="absolute -top-1 -right-1 bg-[#ff1475] text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full min-w-4 text-center leading-tight {{ $headerUserUnread > 0 ? '' : 'hidden' }}">{{ $headerUserUnread > 99 ? '99+' : ($headerUserUnread > 0 ? $headerUserUnread : '') }}</span>
                     </button>
 
                     {{-- Dropdown Panel --}}
                     <div x-show="open" @click.away="open = false" x-cloak x-transition
-                        class="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-gray-200 rounded-2xl shadow-2xl z-50 overflow-hidden text-gray-900">
-                        <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between bg-cream-50/50">
+                        class="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-pink-100 rounded-2xl shadow-2xl z-50 overflow-hidden text-gray-900">
+                        <div class="px-4 py-3 border-b border-pink-100 flex items-center justify-between bg-[#fff8fa]">
                             <div class="flex items-center gap-2">
                                 <span class="font-semibold text-sm text-gray-900">Notifications</span>
                                 <span x-show="unreadCount > 0" x-text="unreadCount + ' new'"
-                                    class="text-[10px] font-semibold bg-brand-100 text-brand-800 px-2 py-0.5 rounded-full"></span>
+                                    class="text-[10px] font-semibold bg-pink-100 text-[#c2185b] px-2 py-0.5 rounded-full"></span>
                             </div>
                             <button x-show="unreadCount > 0" @click="markAllRead()" type="button"
-                                class="text-xs text-brand-700 hover:text-brand-800 font-medium transition">
+                                class="text-xs text-[#e1276f] hover:text-[#c2185b] font-medium transition">
                                 Mark all read
                             </button>
                         </div>
 
-                        <div class="max-h-80 overflow-y-auto divide-y divide-gray-100">
+                        <div class="max-h-80 overflow-y-auto divide-y divide-pink-50">
                             <template x-if="notifications.length === 0">
                                 <div class="py-8 text-center text-gray-400 text-xs">
                                     No notifications yet
@@ -217,10 +217,10 @@
                             </template>
                             <template x-for="notif in notifications" :key="notif.id">
                                 <div @click="clickNotification(notif)"
-                                    class="p-3.5 hover:bg-cream-50 cursor-pointer transition flex items-start gap-3"
-                                    :class="!notif.read ? 'bg-brand-50/40' : ''">
+                                    class="p-3.5 hover:bg-[#fff8fa] cursor-pointer transition flex items-start gap-3"
+                                    :class="!notif.read ? 'bg-pink-50/50' : ''">
                                     <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-xs"
-                                        :class="!notif.read ? 'bg-brand-700 text-white' : 'bg-gray-100 text-gray-500'">
+                                        :class="!notif.read ? 'bg-[#e1276f] text-white' : 'bg-pink-50 text-gray-500'">
                                         <template x-if="notif.type.includes('order')">
                                             <span>📦</span>
                                         </template>
@@ -245,14 +245,14 @@
                                         <p class="text-xs text-gray-600 mt-0.5 line-clamp-2" x-text="notif.message"></p>
                                     </div>
                                     <span x-show="!notif.read"
-                                        class="w-2 h-2 rounded-full bg-brand-600 shrink-0 mt-1.5"></span>
+                                        class="w-2 h-2 rounded-full bg-[#ff1475] shrink-0 mt-1.5"></span>
                                 </div>
                             </template>
                         </div>
 
-                        <div class="p-2.5 border-t border-gray-100 text-center bg-cream-50/50">
+                        <div class="p-2.5 border-t border-pink-100 text-center bg-[#fff8fa]">
                             <a href="{{ route('notifications.index') }}"
-                                class="text-xs font-semibold text-brand-700 hover:text-brand-800 block transition">
+                                class="text-xs font-semibold text-[#e1276f] hover:text-[#c2185b] block transition">
                                 View All Notifications →
                             </a>
                         </div>

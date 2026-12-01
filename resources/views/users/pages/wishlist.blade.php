@@ -12,13 +12,13 @@
         </div>
 
         {{-- Empty State --}}
-        <div id="wishlist-empty-state" class="{{ $items->isEmpty() ? '' : 'hidden' }} py-16 text-center border-2 border-dashed border-cream-200 dark:border-gray-800 rounded-3xl p-8 bg-cream-50/50 dark:bg-gray-800/20">
-            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cream-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 flex items-center justify-center">
-                <svg class="w-8 h-8 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <div id="wishlist-empty-state" class="{{ $items->isEmpty() ? '' : 'hidden' }} py-16 text-center border-2 border-dashed border-pink-100 dark:border-gray-800 rounded-3xl p-8 bg-pink-50/50 dark:bg-gray-800/20">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-pink-50 dark:bg-gray-800 text-gray-400 dark:text-gray-500 flex items-center justify-center">
+                <svg class="w-8 h-8 text-[#e1276f] dark:text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
             </div>
             <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white mb-1">Your wishlist is empty</h3>
             <p class="text-gray-500 text-xs mb-6 max-w-sm mx-auto">Explore our luxury skincare and fragrances to curate your personal collection.</p>
-            <a href="{{ route('shop.index') }}" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold shadow-md transition">
+            <a href="{{ route('shop.index') }}" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#ff1475] hover:bg-[#e00062] text-white text-xs font-bold shadow-md transition">
                 <span>Browse Products</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </a>

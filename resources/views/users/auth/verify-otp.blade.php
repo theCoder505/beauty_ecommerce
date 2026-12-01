@@ -3,27 +3,27 @@
 <div class="min-h-screen flex items-center justify-center py-12 px-4" x-data="{ cooldown: 0 }">
     <div class="w-full max-w-md">
         <div class="text-center mb-8">
-            <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                <svg class="w-8 h-8 text-brand-700 dark:text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <div class="w-16 h-16 bg-pink-100 dark:bg-pink-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-[#e1276f] dark:text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
             </div>
             <h1 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Verify Your Email</h1>
             <p class="text-gray-500 mt-2 text-sm">We've sent a 6-digit OTP to your email address. Enter it below to complete registration.</p>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-cream-200 dark:border-gray-700">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-pink-100 dark:border-gray-700">
             <form id="verify-otp-form" class="space-y-5" onsubmit="event.preventDefault(); verifyOtpAjax();">
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5 text-center">6-Digit OTP</label>
                     <input type="text" id="reg-otp" name="otp" maxlength="6" required placeholder="• • • • • •" autofocus
-                        class="w-full px-4 py-4 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-center text-2xl font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-brand-600 text-gray-900 dark:text-white">
+                        class="w-full px-4 py-4 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-center text-2xl font-bold tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-pink-400 text-gray-900 dark:text-white">
                 </div>
-                <button type="submit" id="btn-verify-otp" class="w-full bg-brand-700 text-white font-bold py-3.5 rounded-xl hover:bg-brand-800 transition shadow-sm flex items-center justify-center gap-2">
+                <button type="submit" id="btn-verify-otp" class="w-full bg-[#ff1475] text-white font-bold py-3.5 rounded-xl hover:bg-[#e00062] transition shadow-sm flex items-center justify-center gap-2">
                     <span>Verify & Create Account</span>
                 </button>
             </form>
 
             <div class="mt-5 text-center">
                 <button type="button" @click="resendOtpAjax($data)" :disabled="cooldown > 0" id="btn-resend-otp"
-                    class="text-sm font-semibold text-brand-700 dark:text-brand-400 hover:underline disabled:opacity-50 transition">
+                    class="text-sm font-semibold text-[#e1276f] dark:text-pink-400 hover:underline disabled:opacity-50 transition">
                     <span x-text="cooldown > 0 ? 'Resend OTP in ' + cooldown + 's' : 'Resend OTP'"></span>
                 </button>
             </div>

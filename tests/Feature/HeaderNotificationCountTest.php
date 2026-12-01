@@ -51,7 +51,7 @@ class HeaderNotificationCountTest extends TestCase
 
         // Sidebar should contain badge with '1'
         $response->assertSee('Notifications');
-        $response->assertSee('bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-300', false);
+        $response->assertSee('bg-pink-100 text-[#c2185b] dark:bg-pink-900/50 dark:text-pink-300', false);
 
         // Header notification bell should initialize unreadCount: 1 and render 1 in the badge span
         $response->assertSee('unreadCount: 1', false);
@@ -128,7 +128,7 @@ class HeaderNotificationCountTest extends TestCase
         $response->assertStatus(200);
 
         // Header notification bell icon should have active classes
-        $response->assertSee('text-brand-700 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60 ring-1 ring-brand-500/20', false);
+        $response->assertSee('text-[#e1276f] bg-pink-50 ring-1 ring-pink-300/60', false);
     }
 
     public function test_admin_notification_bell_is_active_when_on_admin_notification_page(): void

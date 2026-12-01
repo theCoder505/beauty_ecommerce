@@ -6,7 +6,7 @@
             <h1 class="font-serif text-3xl font-bold text-gray-900 dark:text-white">Welcome Back</h1>
             <p class="text-gray-500 mt-2 text-sm">Sign in to your GlowHaus account</p>
         </div>
-        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-cream-200 dark:border-gray-700">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border border-pink-100 dark:border-gray-700">
             @if($errors->any())
             <div class="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl px-4 py-3 mb-5 text-sm">
                 @foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach
@@ -17,16 +17,16 @@
                 <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Email Address</label>
                     <input type="email" name="email" value="{{ old('email') }}" required autofocus
-                        class="w-full px-4 py-3 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-brand-600">
+                        class="w-full px-4 py-3 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
-                        <a href="{{ route('password.request') }}" class="text-xs text-brand-700 dark:text-brand-400 hover:underline">Forgot password?</a>
+                        <a href="{{ route('password.request') }}" class="text-xs text-[#e1276f] dark:text-pink-400 hover:underline">Forgot password?</a>
                     </div>
                     <div class="relative" x-data="{ show: false }">
                         <input :type="show ? 'text' : 'password'" type="password" name="password" required
-                            class="w-full pl-4 pr-11 py-3 rounded-xl border border-cream-200 dark:border-gray-600 bg-cream-50 dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-600">
+                            class="w-full pl-4 pr-11 py-3 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-pink-400">
                         <button type="button" @click="show = !show"
                             class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 transition focus:outline-none"
                             :aria-label="show ? 'Hide password' : 'Show password'"
@@ -47,7 +47,7 @@
                 </div>
                 <button type="submit"
                     :disabled="loading"
-                    class="w-full bg-brand-700 text-white font-bold py-3.5 rounded-xl hover:bg-brand-800 transition shadow-lg shadow-brand-700/25 flex items-center justify-center gap-2.5 disabled:opacity-75 disabled:cursor-not-allowed">
+                    class="w-full bg-[#ff1475] text-white font-bold py-3.5 rounded-xl hover:bg-[#e00062] transition shadow-lg shadow-pink-900/20 flex items-center justify-center gap-2.5 disabled:opacity-75 disabled:cursor-not-allowed">
                     <svg x-show="loading" class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" x-cloak>
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -55,13 +55,13 @@
                     <span x-text="loading ? 'Signing In…' : 'Sign In'">Sign In</span>
                 </button>
             </form>
-            <div class="relative my-6"><div class="border-t border-cream-200 dark:border-gray-700"></div><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-gray-800 px-3 text-xs text-gray-400">or</span></div>
+            <div class="relative my-6"><div class="border-t border-pink-100 dark:border-gray-700"></div><span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white dark:bg-gray-800 px-3 text-xs text-gray-400">or</span></div>
             <div x-data="{ googleLoading: false }">
                 <a href="{{ route('auth.google') }}"
                    @click="googleLoading = true"
                    :class="{ 'opacity-75 pointer-events-none': googleLoading }"
-                   class="flex items-center justify-center gap-3 w-full border border-cream-200 dark:border-gray-600 rounded-xl py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-cream-50 dark:hover:bg-gray-700 transition">
-                    <svg x-show="googleLoading" class="animate-spin h-5 w-5 text-brand-700 dark:text-brand-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" x-cloak>
+                   class="flex items-center justify-center gap-3 w-full border border-pink-100 dark:border-gray-600 rounded-xl py-3 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-pink-50 dark:hover:bg-gray-700 transition">
+                    <svg x-show="googleLoading" class="animate-spin h-5 w-5 text-[#e1276f] dark:text-pink-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" x-cloak>
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
@@ -71,7 +71,7 @@
                     <span x-text="googleLoading ? 'Connecting to Google…' : 'Continue with Google'">Continue with Google</span>
                 </a>
             </div>
-            <p class="text-center text-sm text-gray-500 mt-5">Don't have an account? <a href="{{ route('register') }}" class="text-brand-700 font-semibold hover:underline">Create one</a></p>
+            <p class="text-center text-sm text-gray-500 mt-5">Don't have an account? <a href="{{ route('register') }}" class="text-[#e1276f] font-semibold hover:underline">Create one</a></p>
         </div>
     </div>
 </div>

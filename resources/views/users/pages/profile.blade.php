@@ -47,13 +47,13 @@
                 {{-- Avatar --}}
                 <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-stone-100 dark:border-gray-700/60">
                     <div class="relative shrink-0">
-                        <img id="user-avatar-preview" src="{{ $user->avatar_url }}" class="w-20 h-20 rounded-2xl object-cover border-2 border-brand-700/30 dark:border-brand-500/30 shadow-md preview-target">
-                        <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-brand-700 text-white flex items-center justify-center text-xs shadow">✓</span>
+                        <img id="user-avatar-preview" src="{{ $user->avatar_url }}" class="w-20 h-20 rounded-2xl object-cover border-2 border-[#e1276f]/30 dark:border-pink-500/30 shadow-md preview-target">
+                        <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-[#ff1475] text-white flex items-center justify-center text-xs shadow">✓</span>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300 mb-1">Profile Photo</label>
                         <p class="text-xs text-gray-400 mb-2.5">JPG, PNG or WebP up to 2MB</p>
-                        <input type="file" name="avatar" accept="image/*" data-preview="#user-avatar-preview" class="text-xs text-gray-500 dark:text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border file:border-brand-700/30 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/30 dark:file:text-brand-300 cursor-pointer">
+                        <input type="file" name="avatar" accept="image/*" data-preview="#user-avatar-preview" class="text-xs text-gray-500 dark:text-gray-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border file:border-[#e1276f]/30 file:text-xs file:font-semibold file:bg-pink-50 file:text-[#e1276f] hover:file:bg-pink-100 dark:file:bg-pink-900/30 dark:file:text-pink-300 cursor-pointer">
                     </div>
                 </div>
 
@@ -71,7 +71,7 @@
                     <div class="md:col-span-2">
                         <div class="flex items-center justify-between mb-2">
                             <label class="block text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300">Email Address (Read-only)</label>
-                            <a href="{{ route('user.change-email') }}" class="text-xs font-semibold text-brand-700 dark:text-brand-400 hover:underline">Change Email →</a>
+                            <a href="{{ route('user.change-email') }}" class="text-xs font-semibold text-[#e1276f] dark:text-pink-400 hover:underline">Change Email →</a>
                         </div>
                         <div class="relative">
                             <input type="email" value="{{ $user->email }}" disabled class="profile-input-disabled pl-10">
@@ -84,7 +84,7 @@
                 </div>
 
                 <div class="pt-2">
-                    <button type="submit" class="bg-brand-700 text-white font-semibold text-sm px-6 py-3 rounded-xl hover:bg-brand-800 active:scale-95 transition shadow-sm">
+                    <button type="submit" class="bg-[#ff1475] text-white font-semibold text-sm px-6 py-3 rounded-xl hover:bg-[#e00062] active:scale-95 transition shadow-sm">
                         Save Personal Changes
                     </button>
                 </div>
@@ -97,7 +97,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h2 class="font-serif text-xl font-bold text-gray-900 dark:text-white">Delivery Addresses</h2>
-                        <span class="text-xs font-bold bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 px-2 py-0.5 rounded-full" x-text="addressesList.length + ' saved'">
+                        <span class="text-xs font-bold bg-pink-50 dark:bg-pink-900/30 text-[#e1276f] dark:text-pink-300 px-2 py-0.5 rounded-full" x-text="addressesList.length + ' saved'">
                             {{ $addresses->count() }} saved
                         </span>
                     </div>
@@ -108,7 +108,7 @@
 
                 <button type="button"
                         @click="openAddModal()"
-                        class="inline-flex items-center gap-2 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm self-start sm:self-auto">
+                        class="inline-flex items-center gap-2 bg-[#ff1475] hover:bg-[#e00062] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-sm self-start sm:self-auto">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
                     <span>Add New Address</span>
                 </button>
@@ -119,7 +119,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <template x-for="addr in addressesList" :key="addr.id">
                         <div class="rounded-2xl border-2 transition-all duration-200 p-5 flex flex-col justify-between"
-                             :class="addr.is_primary ? 'border-brand-700 bg-brand-100/90 dark:bg-brand-900/60 shadow-md ring-2 ring-brand-700/30 dark:ring-brand-400/40' : 'border-stone-200 dark:border-gray-700 bg-white dark:bg-gray-800/50 hover:border-brand-300 dark:hover:border-gray-600'">
+                             :class="addr.is_primary ? 'border-[#e1276f] bg-pink-100/90 dark:bg-pink-900/60 shadow-md ring-2 ring-[#e1276f]/30 dark:ring-pink-400/40' : 'border-stone-200 dark:border-gray-700 bg-white dark:bg-gray-800/50 hover:border-pink-300 dark:hover:border-gray-600'">
                             <div>
                                 <div class="flex items-center justify-between gap-2 mb-3">
                                     <div class="flex items-center gap-2">
@@ -156,7 +156,7 @@
                                     <template x-if="!addr.is_primary">
                                         <form :action="'{{ url('dashboard/addresses') }}/' + addr.id + '/primary'" method="POST" class="inline">
                                             @csrf
-                                            <button type="submit" class="text-brand-700 dark:text-brand-400 hover:underline">
+                                            <button type="submit" class="text-[#e1276f] dark:text-pink-400 hover:underline">
                                                 Set as Primary
                                             </button>
                                         </form>
@@ -169,7 +169,7 @@
                                 </div>
 
                                 <div class="flex items-center gap-3">
-                                    <button type="button" @click="openEditModal(addr)" class="text-gray-600 dark:text-gray-300 hover:text-brand-700 dark:hover:text-brand-400 transition">
+                                    <button type="button" @click="openEditModal(addr)" class="text-gray-600 dark:text-gray-300 hover:text-[#e1276f] dark:hover:text-pink-400 transition">
                                         Edit
                                     </button>
                                     <form :action="'{{ url('dashboard/addresses') }}/' + addr.id" method="POST" onsubmit="return confirm('Are you sure you want to delete this address?');" class="inline">
@@ -189,12 +189,12 @@
             {{-- Empty State --}}
             <template x-if="addressesList.length === 0">
                 <div class="text-center py-12 px-4 rounded-2xl border-2 border-dashed border-stone-200 dark:border-gray-700 bg-stone-50/50 dark:bg-gray-800/30">
-                    <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-brand-50 dark:bg-brand-900/30 flex items-center justify-center text-brand-700 dark:text-brand-400">
+                    <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-pink-50 dark:bg-pink-900/30 flex items-center justify-center text-[#e1276f] dark:text-pink-400">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </div>
                     <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-1">No addresses saved yet</h3>
                     <p class="text-xs text-gray-500 dark:text-gray-400 max-w-sm mx-auto mb-4">Add your home or office delivery address with our interactive map locator to make checking out effortless.</p>
-                    <button type="button" @click="openAddModal()" class="inline-flex items-center gap-1.5 bg-brand-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-brand-800 transition shadow-sm">
+                    <button type="button" @click="openAddModal()" class="inline-flex items-center gap-1.5 bg-[#ff1475] text-white font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-[#e00062] transition shadow-sm">
                         <span>+ Add Your First Address</span>
                     </button>
                 </div>
@@ -233,7 +233,7 @@
                 <div class="space-y-2">
                     <div class="flex items-center justify-between">
                         <label class="block text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300 flex items-center gap-1.5">
-                            <svg class="w-4 h-4 text-brand-700 dark:text-brand-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                            <svg class="w-4 h-4 text-[#e1276f] dark:text-pink-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
                             Google Map Pin Locator
                         </label>
 
@@ -241,7 +241,7 @@
                         <button type="button"
                                 @click="locateCurrentPosition()"
                                 :disabled="isLocating"
-                                class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-100 dark:hover:bg-brand-900/50 px-3 py-1.5 rounded-lg transition active:scale-95 border border-brand-700/20 disabled:opacity-50">
+                                class="inline-flex items-center gap-1.5 text-xs font-bold text-[#e1276f] dark:text-pink-300 bg-pink-50 dark:bg-pink-900/30 hover:bg-pink-100 dark:hover:bg-pink-900/50 px-3 py-1.5 rounded-lg transition active:scale-95 border border-[#e1276f]/20 disabled:opacity-50">
                             <svg class="w-3.5 h-3.5" :class="isLocating ? 'animate-spin' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <circle cx="12" cy="12" r="3" stroke-width="2"></circle>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v3m0 14v3M2 12h3m14 0h3"></path>
@@ -259,10 +259,10 @@
                                    x-model="searchQuery"
                                    @keydown.enter.prevent="searchLocationQuery()"
                                    placeholder="Search area, landmark or street…"
-                                   class="flex-1 px-3 py-2 rounded-xl text-xs bg-white/95 dark:bg-gray-800/95 backdrop-blur border border-stone-300 dark:border-gray-600 shadow-md focus:outline-none focus:ring-2 focus:ring-brand-700 text-gray-900 dark:text-white">
+                                   class="flex-1 px-3 py-2 rounded-xl text-xs bg-white/95 dark:bg-gray-800/95 backdrop-blur border border-stone-300 dark:border-gray-600 shadow-md focus:outline-none focus:ring-2 focus:ring-pink-400 text-gray-900 dark:text-white">
                             <button type="button"
                                     @click="searchLocationQuery()"
-                                    class="px-3 py-2 bg-brand-700 text-white rounded-xl text-xs font-bold hover:bg-brand-800 transition shadow-md shrink-0">
+                                    class="px-3 py-2 bg-[#ff1475] text-white rounded-xl text-xs font-bold hover:bg-[#e00062] transition shadow-md shrink-0">
                                 Search
                             </button>
                         </div>
@@ -273,7 +273,7 @@
                         {{-- Geocode Loading Overlay --}}
                         <div x-show="isGeocoding" x-cloak class="absolute inset-0 bg-black/20 backdrop-blur-xs flex items-center justify-center z-10">
                             <div class="bg-white/95 dark:bg-gray-800/95 px-3 py-1.5 rounded-full shadow-lg text-xs font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                                <span class="w-3 h-3 border-2 border-brand-700 border-t-transparent rounded-full animate-spin"></span>
+                                <span class="w-3 h-3 border-2 border-[#e1276f] border-t-transparent rounded-full animate-spin"></span>
                                 Resolving address…
                             </div>
                         </div>
@@ -311,7 +311,7 @@
                                 <button type="button"
                                         @click="form.label = type"
                                         class="flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition text-center"
-                                        :class="form.label.toLowerCase() === type.toLowerCase() ? 'bg-brand-700 text-white border-brand-700 shadow-xs' : 'border-stone-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-brand-700/60'">
+                                        :class="form.label.toLowerCase() === type.toLowerCase() ? 'bg-[#ff1475] text-white border-[#e1276f] shadow-xs' : 'border-stone-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-[#e1276f]/60'">
                                     <span x-text="type"></span>
                                 </button>
                             </template>
@@ -359,7 +359,7 @@
 
                     {{-- Set as Primary Checkbox --}}
                     <label class="flex items-center gap-3 cursor-pointer pt-1">
-                        <input type="checkbox" name="is_primary" value="1" x-model="form.is_primary" class="w-4 h-4 text-brand-700 rounded border-stone-300 focus:ring-brand-700">
+                        <input type="checkbox" name="is_primary" value="1" x-model="form.is_primary" class="w-4 h-4 text-[#e1276f] rounded border-stone-300 focus:ring-pink-400">
                         <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">Set as primary address for 1-click checkout</span>
                     </label>
 
@@ -368,7 +368,7 @@
                         <button type="button" @click="closeModal()" class="px-5 py-2.5 rounded-xl border border-stone-300 dark:border-gray-600 text-xs font-bold text-gray-600 dark:text-gray-300 hover:bg-stone-100 dark:hover:bg-gray-700 transition">
                             Cancel
                         </button>
-                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition shadow-sm active:scale-95">
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#ff1475] hover:bg-[#e00062] text-white text-xs font-bold transition shadow-sm active:scale-95">
                             <span x-text="isEditing ? 'Update Address' : 'Save Address'"></span>
                         </button>
                     </div>
