@@ -326,14 +326,20 @@ class HeroCarouselAndLandingPageTest extends TestCase
         $this->assertNotEmpty($setting->value);
         \Illuminate\Support\Facades\Storage::disk('public')->assertExists($setting->value);
 
-        // Verify both homepage contact section and dedicated contact page use the custom background image
+        // Verify both homepage contact section and dedicated contact page use the custom background image with parallax & translucent glass divs
         $homeResponse = $this->get(route('home'));
         $homeResponse->assertStatus(200);
         $homeResponse->assertSee('id="contact-section"', false);
+        $homeResponse->assertSee('ad-parallax-bg', false);
+        $homeResponse->assertSee('bg-black/65', false);
+        $homeResponse->assertSee('bg-white/15 backdrop-blur-md', false);
         $homeResponse->assertSee('storage/' . $setting->value);
 
         $contactResponse = $this->get(route('contact'));
         $contactResponse->assertStatus(200);
+        $contactResponse->assertSee('ad-parallax-bg', false);
+        $contactResponse->assertSee('bg-black/65', false);
+        $contactResponse->assertSee('bg-white/15 backdrop-blur-md', false);
         $contactResponse->assertSee('storage/' . $setting->value);
     }
 }

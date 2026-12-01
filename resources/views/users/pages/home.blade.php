@@ -950,10 +950,10 @@
             : asset('images/landing/hero-full-bg.jpg');
     @endphp
     <section id="contact-section"
-        class="relative w-full py-14 sm:py-20 border-t border-pink-100 overflow-hidden bg-cover bg-center bg-no-repeat scroll-mt-16 sm:scroll-mt-20"
+        class="relative w-full py-14 sm:py-20 border-t border-pink-100 overflow-hidden ad-parallax-bg bg-cover bg-center bg-no-repeat scroll-mt-16 sm:scroll-mt-20"
         style="background-image: url('{{ $contactBgImage }}');">
-        {{-- Full-section dark rosy shade overlay --}}
-        <div class="absolute inset-0 bg-linear-to-b from-black/55 via-[#3d0823]/45 to-black/60 backdrop-blur-[1px] pointer-events-none"></div>
+        {{-- Full-section darkish overlay over parallax background --}}
+        <div class="absolute inset-0 bg-black/65 backdrop-blur-[1px] pointer-events-none"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-12">
@@ -1095,49 +1095,49 @@
 
             {{-- Left: Contact Info Cards --}}
             <div class="lg:col-span-5 space-y-6">
-                <div class="bg-white rounded-3xl border border-pink-100 p-6 sm:p-8 shadow-sm space-y-6">
-                    <h3 class="font-extrabold text-lg text-gray-900 border-b border-pink-50 pb-4">
+                <div class="bg-white/15 backdrop-blur-md rounded-3xl border border-white/25 p-6 sm:p-8 shadow-2xl space-y-6 text-white">
+                    <h3 class="font-extrabold text-lg text-white border-b border-white/15 pb-4">
                         Contact Information
                     </h3>
 
                     {{-- Email Support --}}
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-11 h-11 rounded-2xl bg-pink-50 text-[#e1276f] flex items-center justify-center shrink-0 border border-pink-100">
+                            class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
                         </div>
                         <div>
-                            <h4 class="font-bold text-sm text-gray-900">Email Inquiries</h4>
-                            <p class="text-xs text-gray-500 mt-0.5">
+                            <h4 class="font-bold text-sm text-white">Email Inquiries</h4>
+                            <p class="text-xs text-pink-50/90 mt-0.5">
                                 {{ $settings['contact_email'] ?? 'hello@glowcare.com' }}</p>
-                            <p class="text-[11px] text-[#e1276f] font-medium mt-1">Typical reply within 2 hours</p>
+                            <p class="text-[11px] text-pink-300 font-medium mt-1">Typical reply within 2 hours</p>
                         </div>
                     </div>
 
                     {{-- Phone / WhatsApp --}}
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-11 h-11 rounded-2xl bg-pink-50 text-[#e1276f] flex items-center justify-center shrink-0 border border-pink-100">
+                            class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                             </svg>
                         </div>
                         <div>
-                            <h4 class="font-bold text-sm text-gray-900">Call &amp; WhatsApp Support</h4>
-                            <p class="text-xs text-gray-500 mt-0.5">{{ $settings['contact_phone'] ?? '+880 1700-000000' }}
+                            <h4 class="font-bold text-sm text-white">Call &amp; WhatsApp Support</h4>
+                            <p class="text-xs text-pink-50/90 mt-0.5">{{ $settings['contact_phone'] ?? '+880 1700-000000' }}
                             </p>
-                            <p class="text-[11px] text-gray-400 mt-0.5">Mon - Sat: 9:00 AM - 9:00 PM</p>
+                            <p class="text-[11px] text-white/70 mt-0.5">Mon - Sat: 9:00 AM - 9:00 PM</p>
                         </div>
                     </div>
 
                     {{-- Address --}}
                     <div class="flex items-start gap-4">
                         <div
-                            class="w-11 h-11 rounded-2xl bg-pink-50 text-[#e1276f] flex items-center justify-center shrink-0 border border-pink-100">
+                            class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -1146,16 +1146,15 @@
                             </svg>
                         </div>
                         <div>
-                            <h4 class="font-bold text-sm text-gray-900">Flagship Studio</h4>
-                            <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">
+                            <h4 class="font-bold text-sm text-white">Flagship Studio</h4>
+                            <p class="text-xs text-pink-50/90 mt-0.5 leading-relaxed">
                                 {{ $settings['contact_address'] ?? 'Gulshan-2, Dhaka, Bangladesh' }}</p>
                         </div>
                     </div>
                 </div>
 
                 {{-- Trust Promise Card --}}
-                <div class="rounded-3xl p-6 text-white shadow-lg"
-                    style="background: linear-gradient(105deg, #fa7e8c 0%, #ee4680 30%, #e1276f 100%);">
+                <div class="rounded-3xl p-6 text-white shadow-xl bg-[#e1276f]/45 backdrop-blur-md border border-pink-300/35">
                     <div class="flex items-center gap-3">
                         <span class="text-2xl">✨</span>
                         <div>
@@ -1171,12 +1170,12 @@
 
             {{-- Right: Interactive Contact Form --}}
             <div
-                class="lg:col-span-7 bg-white rounded-3xl border border-pink-100 p-6 sm:p-10 shadow-sm relative overflow-hidden">
+                class="lg:col-span-7 bg-white/15 backdrop-blur-md rounded-3xl border border-white/25 p-6 sm:p-10 shadow-2xl relative overflow-hidden text-white">
                 {{-- Error banner --}}
                 <div x-show="errorMessage" x-cloak x-transition
-                    class="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center justify-between">
+                    class="mb-6 p-4 rounded-2xl bg-red-950/60 backdrop-blur-sm border border-red-400/40 text-red-100 text-xs flex items-center justify-between">
                     <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 shrink-0 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <svg class="w-4 h-4 shrink-0 text-red-300" fill="currentColor" viewBox="0 0 20 20">
                             <path fill-rule="evenodd"
                                 d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
                                 clip-rule="evenodd" />
@@ -1184,7 +1183,7 @@
                         <span x-text="errorMessage"></span>
                     </div>
                     <button type="button" @click="errorMessage = ''"
-                        class="text-red-400 hover:text-red-600 font-bold ml-2">&times;</button>
+                        class="text-red-200 hover:text-white font-bold ml-2">&times;</button>
                 </div>
 
                 {{-- STEP 1: FORM INPUTS --}}
@@ -1193,42 +1192,42 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             {{-- Name --}}
                             <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1.5">Your Name <span
-                                        class="text-[#e1276f]">*</span></label>
+                                <label class="block text-xs font-bold text-white/95 mb-1.5">Your Name <span
+                                        class="text-pink-300">*</span></label>
                                 <input type="text" x-model="form.name" required placeholder="Jane Doe"
-                                    class="w-full bg-[#fff8fa] border border-pink-100 rounded-xl px-4 py-3 text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-300 transition">
+                                    class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
                             </div>
 
                             {{-- Email --}}
                             <div>
-                                <label class="block text-xs font-bold text-gray-700 mb-1.5">Email Address <span
-                                        class="text-[#e1276f]">*</span></label>
+                                <label class="block text-xs font-bold text-white/95 mb-1.5">Email Address <span
+                                        class="text-pink-300">*</span></label>
                                 <input type="email" x-model="form.email" required placeholder="jane@example.com"
-                                    class="w-full bg-[#fff8fa] border border-pink-100 rounded-xl px-4 py-3 text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-300 transition">
+                                    class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
                             </div>
                         </div>
 
                         {{-- Subject --}}
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1.5">Subject <span
-                                    class="text-[#e1276f]">*</span></label>
+                            <label class="block text-xs font-bold text-white/95 mb-1.5">Subject <span
+                                    class="text-pink-300">*</span></label>
                             <input type="text" x-model="form.subject" required
                                 placeholder="Question about my skin type or order"
-                                class="w-full bg-[#fff8fa] border border-pink-100 rounded-xl px-4 py-3 text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-300 transition">
+                                class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
                         </div>
 
                         {{-- Message --}}
                         <div>
-                            <label class="block text-xs font-bold text-gray-700 mb-1.5">Your Message <span
-                                    class="text-[#e1276f]">*</span></label>
+                            <label class="block text-xs font-bold text-white/95 mb-1.5">Your Message <span
+                                    class="text-pink-300">*</span></label>
                             <textarea x-model="form.message" rows="4" required placeholder="How can our beauty consultants help you today?"
-                                class="w-full bg-[#fff8fa] border border-pink-100 rounded-xl p-4 text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-300 transition"></textarea>
+                                class="w-full bg-white/15 border border-white/25 rounded-xl p-4 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition"></textarea>
                         </div>
 
                         {{-- Submit Button --}}
                         <div>
                             <button type="submit" :disabled="loading"
-                                class="w-full bg-[#ff1475] hover:bg-[#e00062] active:scale-95 disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-full text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-900/10 hover:shadow-pink-900/20 transition-all">
+                                class="w-full bg-[#ff1475] hover:bg-[#e00062] active:scale-95 disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-full text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-950/30 hover:shadow-pink-950/40 transition-all">
                                 <span x-show="!loading">Send Message &rarr;</span>
                                 <span x-show="loading" class="inline-flex items-center gap-2">
                                     <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
@@ -1246,7 +1245,7 @@
                 {{-- STEP 2: OTP VERIFICATION --}}
                 <div x-show="step === 'otp'" x-cloak x-transition class="space-y-6 text-center py-4">
                     <div
-                        class="w-14 h-14 rounded-full bg-pink-50 text-[#e1276f] flex items-center justify-center mx-auto border border-pink-100">
+                        class="w-14 h-14 rounded-full bg-white/15 text-pink-200 flex items-center justify-center mx-auto border border-white/25">
                         <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -1254,16 +1253,16 @@
                     </div>
 
                     <div>
-                        <h4 class="font-extrabold text-xl text-gray-900">Verify Your Email</h4>
-                        <p class="text-xs text-gray-500 mt-1 max-w-sm mx-auto">
-                            We sent a 6-digit verification code to <span class="font-semibold text-gray-800"
+                        <h4 class="font-extrabold text-xl text-white">Verify Your Email</h4>
+                        <p class="text-xs text-pink-50/90 mt-1 max-w-sm mx-auto">
+                            We sent a 6-digit verification code to <span class="font-semibold text-white"
                                 x-text="form.email"></span>.
                         </p>
                     </div>
 
                     <div class="max-w-xs mx-auto">
                         <input type="text" x-model="form.otp" maxlength="6" placeholder="123456"
-                            class="w-full text-center tracking-[0.5em] font-mono text-xl sm:text-2xl font-bold bg-[#fff8fa] border border-pink-200 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-pink-300 transition">
+                            class="w-full text-center tracking-[0.5em] font-mono text-xl sm:text-2xl font-bold bg-white/15 border border-white/30 text-white placeholder-white/50 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-pink-400 transition">
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -1273,7 +1272,7 @@
                             <span x-show="loading">Verifying...</span>
                         </button>
                         <button type="button" @click="resendOtp()" :disabled="!canResend || loading"
-                            class="text-xs font-semibold text-[#e1276f] hover:underline disabled:opacity-50">
+                            class="text-xs font-semibold text-pink-300 hover:underline disabled:opacity-50">
                             <span x-show="!canResend" x-text="'Resend code in ' + timer + 's'"></span>
                             <span x-show="canResend">Resend Code</span>
                         </button>
@@ -1283,18 +1282,18 @@
                 {{-- STEP 3: SUCCESS CONFIRMATION --}}
                 <div x-show="step === 'success'" x-cloak x-transition class="text-center py-8 space-y-4">
                     <div
-                        class="w-16 h-16 rounded-full bg-green-50 text-green-600 flex items-center justify-center mx-auto border border-green-200 shadow-sm">
+                        class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center mx-auto border border-emerald-400/35 shadow-sm">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                         </svg>
                     </div>
-                    <h4 class="font-extrabold text-2xl text-gray-900">Message Received!</h4>
-                    <p class="text-xs sm:text-sm text-gray-500 max-w-md mx-auto leading-relaxed" x-text="successMessage">
+                    <h4 class="font-extrabold text-2xl text-white">Message Received!</h4>
+                    <p class="text-xs sm:text-sm text-pink-50/90 max-w-md mx-auto leading-relaxed" x-text="successMessage">
                     </p>
                     <div class="pt-4">
                         <button type="button"
                             @click="step = 'form'; form.subject = ''; form.message = ''; form.otp = '';"
-                            class="inline-flex items-center gap-2 bg-pink-50 text-[#e1276f] hover:bg-pink-100 font-bold px-6 py-2.5 rounded-full text-xs transition">
+                            class="inline-flex items-center gap-2 bg-white/20 text-white hover:bg-white/30 border border-white/25 font-bold px-6 py-2.5 rounded-full text-xs transition">
                             <span>Send Another Message</span>
                         </button>
                     </div>
