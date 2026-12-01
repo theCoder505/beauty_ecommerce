@@ -36,8 +36,8 @@
         <div x-show="tab === 'general'" class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-6 sm:p-8 space-y-6 shadow-sm">
             <h3 class="text-base font-semibold text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3">Brand & Store Info</h3>
 
-            {{-- Site Logo, Icon & Hero Image (Point 3 & Point 9) --}}
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20">
+            {{-- Site Logo, Icon, Hero Image & Contact Background Image --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20">
                 {{-- Logo --}}
                 <div class="space-y-2">
                     <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Website Logo</label>
@@ -107,6 +107,31 @@
                             <label class="inline-flex items-center gap-1.5 mt-2 cursor-pointer">
                                 <input type="checkbox" name="remove_hero_image" value="1" class="rounded text-red-600 focus:ring-red-500 text-xs">
                                 <span class="text-xs text-red-500 hover:text-red-600">Reset image</span>
+                            </label>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Contact Section / Page Background Image --}}
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300">Contact Section Background Image</label>
+                    <p class="text-xs text-gray-500">Full-bleed background image for the homepage contact section and contact page.</p>
+                    <div class="flex items-center gap-4 pt-1">
+                        <div class="w-20 h-16 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 flex items-center justify-center overflow-hidden shadow-inner shrink-0">
+                            <img id="contact-bg-preview" src="{{ !empty($settings['contact_bg_image']->value) ? asset('storage/'.$settings['contact_bg_image']->value) : '' }}"
+                                 class="w-full h-full object-cover {{ empty($settings['contact_bg_image']->value) ? 'hidden' : '' }}" alt="Contact Background Preview">
+                            <span id="contact-bg-placeholder" class="text-xs text-gray-400 {{ !empty($settings['contact_bg_image']->value) ? 'hidden' : '' }}">Default</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <input type="file" name="contact_bg_image" accept=".jpeg,.jpg,.png,.webp,.svg,.gif,.avif,image/jpeg,image/png,image/webp,image/svg+xml,image/gif,image/avif" data-preview="#contact-bg-preview"
+                                   onchange="document.getElementById('contact-bg-placeholder').classList.add('hidden')"
+                                   class="block w-full text-xs text-gray-500 file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900/30 dark:file:text-brand-300">
+                            <p class="text-[11px] text-gray-400 mt-1">Supported: JPEG, JPG, PNG, WEBP, AVIF, SVG, GIF (Max 5MB)</p>
+                            @if(!empty($settings['contact_bg_image']->value))
+                            <label class="inline-flex items-center gap-1.5 mt-2 cursor-pointer">
+                                <input type="checkbox" name="remove_contact_bg_image" value="1" class="rounded text-red-600 focus:ring-red-500 text-xs">
+                                <span class="text-xs text-red-500 hover:text-red-600">Reset background</span>
                             </label>
                             @endif
                         </div>

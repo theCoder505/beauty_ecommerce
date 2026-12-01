@@ -2,14 +2,19 @@
 @section('title', 'Contact Us & FAQs')
 
 @php
+    $settings = $settings ?? app(\App\Services\SettingService::class)->all();
     $siteName = $settings['site_name'] ?? 'GlowHaus Beauty';
     $contactEmail = $settings['contact_email'] ?? 'hello@glowhaus.com';
     $contactPhone = $settings['contact_phone'] ?? '+880 1700-000000';
     $contactAddress = $settings['contact_address'] ?? 'Gulshan-2, Dhaka, Bangladesh';
+    $contactBgImage = !empty($settings['contact_bg_image'])
+        ? asset('storage/' . $settings['contact_bg_image'])
+        : asset('images/landing/hero-full-bg.jpg');
 @endphp
 
 @section('content')
-<div class="min-h-screen bg-cream-50/50 dark:bg-gray-950 py-12" x-data="{
+<div class="relative min-h-screen bg-cover bg-center bg-no-repeat py-12 overflow-hidden"
+    style="background-image: url('{{ $contactBgImage }}');" x-data="{
     step: 'form', // 'form', 'otp', 'success'
     loading: false,
     errorMessage: '',
@@ -130,14 +135,17 @@
         }
     }
 }">
-    <div class="max-w-7xl mx-auto px-4">
+    {{-- Full-section dark rosy overlay for contrast --}}
+    <div class="absolute inset-0 bg-linear-to-b from-black/55 via-[#3d0823]/45 to-black/60 backdrop-blur-[1px] pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4">
         {{-- Hero Header --}}
         <div class="text-center max-w-2xl mx-auto mb-14">
-            <span class="text-xs font-bold uppercase tracking-widest text-brand-700 dark:text-brand-400">✦ Client Concierge & Support ✦</span>
-            <h1 class="text-3xl md:text-4xl font-serif font-bold text-gray-900 dark:text-white mt-2">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold border border-white/30 mb-3">✦ Client Concierge & Support ✦</span>
+            <h1 class="text-3xl md:text-4xl font-serif font-bold text-white mt-2 drop-shadow-sm">
                 We're Here to Elevate Your Experience
             </h1>
-            <p class="text-gray-600 dark:text-gray-400 text-sm mt-3 leading-relaxed">
+            <p class="text-pink-50/90 text-sm mt-3 leading-relaxed">
                 Have a question about an order, our formulas, or need account assistance? Verify your email below to send a direct message to our support team.
             </p>
         </div>
@@ -314,13 +322,13 @@
         </div>
 
         {{-- FAQs Section --}}
-        <div class="mt-20 border-t border-cream-200 dark:border-gray-800 pt-16">
+        <div class="mt-20 border-t border-white/20 pt-16">
             <div class="text-center max-w-xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-widest text-brand-700 dark:text-brand-400">✦ Answers & Knowledge ✦</span>
-                <h2 class="text-2xl md:text-3xl font-serif font-bold text-gray-900 dark:text-white mt-1">
+                <span class="text-xs font-bold uppercase tracking-widest text-pink-200">✦ Answers & Knowledge ✦</span>
+                <h2 class="text-2xl md:text-3xl font-serif font-bold text-white mt-1 drop-shadow-sm">
                     Frequently Asked Questions
                 </h2>
-                <p class="text-gray-500 text-xs mt-2">
+                <p class="text-pink-100/80 text-xs mt-2">
                     Instant answers regarding shipping, payments, authenticity, and account access.
                 </p>
             </div>

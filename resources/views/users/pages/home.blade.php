@@ -944,21 +944,32 @@
     {{-- ═══════════════════════════════════════════════════════════════════
      9. CONTACT FORM SECTION
      ═══════════════════════════════════════════════════════════════════ --}}
-    <section id="contact-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 border-t border-pink-100">
-        <div class="text-center max-w-2xl mx-auto mb-12">
-            <div
-                class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-50 text-[#e1276f] text-xs font-semibold border border-pink-100 mb-3">
-                <span>✦</span>
-                <span>Get In Touch</span>
+    @php
+        $contactBgImage = !empty($settings['contact_bg_image'])
+            ? asset('storage/' . $settings['contact_bg_image'])
+            : asset('images/landing/hero-full-bg.jpg');
+    @endphp
+    <section id="contact-section"
+        class="relative w-full py-14 sm:py-20 border-t border-pink-100 overflow-hidden bg-cover bg-center bg-no-repeat scroll-mt-16 sm:scroll-mt-20"
+        style="background-image: url('{{ $contactBgImage }}');">
+        {{-- Full-section dark rosy shade overlay --}}
+        <div class="absolute inset-0 bg-linear-to-b from-black/55 via-[#3d0823]/45 to-black/60 backdrop-blur-[1px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-semibold border border-white/30 mb-3">
+                    <span>✦</span>
+                    <span>Get In Touch</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight drop-shadow-sm">
+                    We'd Love to Hear From You
+                </h2>
+                <p class="text-sm sm:text-base text-pink-50/90 mt-2">
+                    Have questions about product recommendations, orders, or skincare regimens? Send our beauty advisors a
+                    message.
+                </p>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">
-                We'd Love to Hear From You
-            </h2>
-            <p class="text-sm sm:text-base text-gray-500 mt-2">
-                Have questions about product recommendations, orders, or skincare regimens? Send our beauty advisors a
-                message.
-            </p>
-        </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" x-data="{
             step: 'form', // 'form', 'otp', 'success'
@@ -1290,12 +1301,13 @@
                 </div>
             </div>
         </div>
+        </div>
     </section>
 
     {{-- ═══════════════════════════════════════════════════════════════════
      10. BOTTOM TRUST BADGES / FEATURES BAR (Matching Screenshot Bottom)
      ═══════════════════════════════════════════════════════════════════ --}}
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-16">
         <div
             class="bg-[#fff2f6] rounded-2xl sm:rounded-3xl border border-pink-100 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 shadow-sm">
             {{-- Item 1: Secure Payments --}}

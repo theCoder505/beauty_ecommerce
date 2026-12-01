@@ -16,6 +16,11 @@ class ScrollToTopTest extends TestCase
         $response->assertSee('id="scroll-to-top-btn"', false);
         $response->assertSee('aria-label="Scroll to top"', false);
         $response->assertSee("scrollToTop()", false);
+        $response->assertSee('from-[#ff1475] to-[#e1276f]', false);
+
+        $content = $response->getContent();
+        $btnSnippet = substr($content, strpos($content, 'id="scroll-to-top-btn"'), 500);
+        $this->assertStringNotContainsString('bg-brand-700', $btnSnippet);
     }
 
     public function test_scroll_to_top_is_rendered_on_surface_shop_page(): void

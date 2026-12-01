@@ -55,6 +55,21 @@ class SettingController extends Controller
             $this->settingService->set('hero_image', '', false, 'general');
         }
 
+        // Handle Contact Section & Page Background Image Upload
+        if ($request->hasFile('contact_bg_image')) {
+            $request->validate([
+                'contact_bg_image' => ['file', 'mimes:jpeg,png,jpg,gif,svg,webp,avif', 'max:5120'],
+            ]);
+            $contactBgPath = $request->file('contact_bg_image')->store('settings', 'public');
+            $this->settingService->set('contact_bg_image', $contactBgPath, false, 'general');
+        } elseif ($request->boolean('remove_contact_bg_image')) {
+            $oldBg = $this->settingService->get('contact_bg_image');
+            if ($oldBg && \Illuminate\Support\Facades\Storage::disk('public')->exists($oldBg)) {
+                \Illuminate\Support\Facades\Storage::disk('public')->delete($oldBg);
+            }
+            $this->settingService->set('contact_bg_image', '', false, 'general');
+        }
+
         // Validate Timezone if submitted
         if ($request->filled('timezone')) {
             $request->validate([
@@ -95,7 +110,7 @@ class SettingController extends Controller
             $this->settingService->set('delivery_charges', json_encode($cleanCharges), false, 'shipping');
         }
 
-        $data = $request->except(['_token', '_method', 'site_logo', 'site_icon', 'remove_site_logo', 'remove_site_icon', 'hero_image', 'remove_hero_image', 'delivery_charges']);
+        $data = $request->except(['_token', '_method', 'site_logo', 'site_icon', 'remove_site_logo', 'remove_site_icon', 'hero_image', 'remove_hero_image', 'contact_bg_image', 'remove_contact_bg_image', 'delivery_charges']);
 
         foreach ($data as $key => $value) {
             if ($value === null) continue;

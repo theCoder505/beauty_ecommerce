@@ -379,9 +379,10 @@ window.setupImagePreviews = function() {
 
             // Target explicitly specified by data-preview attribute
             const targetSelector = input.getAttribute('data-preview');
+            const isImageFile = files[0].type.startsWith('image/') || /\.(jpe?g|png|gif|webp|svg|avif|ico)$/i.test(files[0].name);
             if (targetSelector) {
                 const targetImg = document.querySelector(targetSelector);
-                if (targetImg && files[0].type.startsWith('image/')) {
+                if (targetImg && isImageFile) {
                     targetImg.src = URL.createObjectURL(files[0]);
                     targetImg.classList.remove('hidden');
                     return;

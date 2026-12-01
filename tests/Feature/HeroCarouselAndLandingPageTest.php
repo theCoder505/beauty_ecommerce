@@ -307,4 +307,33 @@ class HeroCarouselAndLandingPageTest extends TestCase
         $response->assertSee('Previous slide');
         $response->assertSee('Next slide');
     }
+
+    public function test_admin_can_update_contact_background_image_in_settings_and_render_on_home_and_contact(): void
+    {
+        $admin = $this->createAdmin();
+        \Illuminate\Support\Facades\Storage::fake('public');
+
+        $file = \Illuminate\Http\UploadedFile::fake()->create('contact-bg.avif', 150, 'image/avif');
+
+        $response = $this->actingAs($admin, 'admin')->post(route('admin.settings.update'), [
+            'contact_bg_image' => $file,
+        ]);
+
+        $response->assertRedirect();
+        \Illuminate\Support\Facades\Cache::forget('app_settings');
+        $setting = \App\Models\Setting::where('key', 'contact_bg_image')->first();
+        $this->assertNotNull($setting);
+        $this->assertNotEmpty($setting->value);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($setting->value);
+
+        // Verify both homepage contact section and dedicated contact page use the custom background image
+        $homeResponse = $this->get(route('home'));
+        $homeResponse->assertStatus(200);
+        $homeResponse->assertSee('id="contact-section"', false);
+        $homeResponse->assertSee('storage/' . $setting->value);
+
+        $contactResponse = $this->get(route('contact'));
+        $contactResponse->assertStatus(200);
+        $contactResponse->assertSee('storage/' . $setting->value);
+    }
 }
