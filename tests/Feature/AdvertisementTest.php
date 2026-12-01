@@ -38,6 +38,8 @@ class AdvertisementTest extends TestCase
         $response->assertSee('Before &quot;Best Sellers&quot;', false);
         $response->assertSee('After &quot;Best Sellers&quot;', false);
         $response->assertSee('After &quot;Explore Our Collection&quot;', false);
+        $response->assertSee('handleFileChange($event)', false);
+        $response->assertSee('Banner Image Preview');
     }
 
     public function test_admin_can_update_advertisements_with_images_and_urls(): void

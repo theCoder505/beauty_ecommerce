@@ -277,4 +277,34 @@ class HeroCarouselAndLandingPageTest extends TestCase
         $response->assertSee(route('shop.category', 'organic-skincare'));
         $response->assertSee(route('products.show', 'rosewater-hydrating-toner'));
     }
+
+    public function test_multiple_hero_slides_render_full_width_sliding_track(): void
+    {
+        HeroSlide::create([
+            'badge_text' => 'First Slide Badge',
+            'title' => 'First Slide Title',
+            'subtitle' => 'First slide subtitle.',
+            'image' => 'hero-slides/slide-one.jpg',
+            'sort_order' => 1,
+            'is_active' => true,
+        ]);
+
+        HeroSlide::create([
+            'badge_text' => 'Second Slide Badge',
+            'title' => 'Second Slide Title',
+            'subtitle' => 'Second slide subtitle.',
+            'image' => 'hero-slides/slide-two.jpg',
+            'sort_order' => 2,
+            'is_active' => true,
+        ]);
+
+        $response = $this->get(route('home'));
+        $response->assertStatus(200);
+        $response->assertSee('First Slide Title');
+        $response->assertSee('Second Slide Title');
+        $response->assertSee('translate3d(-', false);
+        $response->assertSee('onTransitionEnd($event)', false);
+        $response->assertSee('Previous slide');
+        $response->assertSee('Next slide');
+    }
 }

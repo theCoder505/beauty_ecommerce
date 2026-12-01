@@ -144,22 +144,99 @@
     @endphp
 
     {{-- ═══════════════════════════════════════════════════════════════════
-     1. HERO SECTION (100% Matching Reference Image)
+     1. HERO SECTION (Full-Screen Infinite Horizontal Sliding Carousel)
      ═══════════════════════════════════════════════════════════════════ --}}
     <section class="relative overflow-hidden text-white -mt-16 sm:-mt-20 pt-16 sm:pt-20"
         style="background: linear-gradient(105deg, #fa7e8c 0%, #ee4680 25%, #e1276f 55%, #b3145c 80%, #7d0b48 100%);"
         @if ($hasMultipleSlides) x-data="{
-        slides: {{ json_encode($slidesJson) }},
-        active: 0,
-        timer: null,
-        init() {
-            if (this.slides.length > 1) {
-                this.timer = setInterval(() => {
-                    this.active = (this.active + 1) % this.slides.length;
-                }, 5000);
+            slidesCount: {{ count($slidesJson) }},
+            active: 0,
+            trackIndex: 1,
+            animate: true,
+            timer: null,
+            touchStartX: 0,
+            init() {
+                this.startTimer();
+            },
+            startTimer() {
+                if (this.slidesCount > 1) {
+                    this.stopTimer();
+                    this.timer = setInterval(() => {
+                        this.next();
+                    }, 5500);
+                }
+            },
+            stopTimer() {
+                if (this.timer) {
+                    clearInterval(this.timer);
+                    this.timer = null;
+                }
+            },
+            step(delta) {
+                const perform = () => {
+                    this.animate = true;
+                    this.trackIndex += delta;
+                    this.active = (this.trackIndex - 1 + this.slidesCount) % this.slidesCount;
+                };
+                if (this.trackIndex <= 0) {
+                    this.animate = false;
+                    this.trackIndex = this.slidesCount;
+                    this.$nextTick(() => {
+                        this.$refs.track && this.$refs.track.offsetWidth;
+                        perform();
+                    });
+                    return;
+                }
+                if (this.trackIndex >= this.slidesCount + 1) {
+                    this.animate = false;
+                    this.trackIndex = 1;
+                    this.$nextTick(() => {
+                        this.$refs.track && this.$refs.track.offsetWidth;
+                        perform();
+                    });
+                    return;
+                }
+                perform();
+            },
+            next() {
+                this.step(1);
+            },
+            prev() {
+                this.step(-1);
+            },
+            goTo(idx) {
+                this.animate = true;
+                this.active = idx;
+                this.trackIndex = idx + 1;
+                this.startTimer();
+            },
+            onTransitionEnd(e) {
+                if (e.target !== this.$refs.track || e.propertyName !== 'transform') return;
+                if (this.trackIndex <= 0) {
+                    this.animate = false;
+                    this.trackIndex = this.slidesCount;
+                } else if (this.trackIndex >= this.slidesCount + 1) {
+                    this.animate = false;
+                    this.trackIndex = 1;
+                }
+            },
+            onTouchStart(e) {
+                this.touchStartX = e.changedTouches[0].screenX;
+                this.stopTimer();
+            },
+            onTouchEnd(e) {
+                const diff = e.changedTouches[0].screenX - this.touchStartX;
+                if (Math.abs(diff) > 45) {
+                    if (diff < 0) this.next();
+                    else this.prev();
+                }
+                this.startTimer();
             }
-        }
-    }" @endif>
+        }"
+        @mouseenter="stopTimer()"
+        @mouseleave="startTimer()"
+        @touchstart.passive="onTouchStart($event)"
+        @touchend.passive="onTouchEnd($event)" @endif>
 
         {{-- Organic glowing petals and sparkles matching the mockup --}}
         <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
@@ -183,93 +260,153 @@
             <span class="absolute top-20 right-1/3 w-1.5 h-1.5 rounded-full bg-white/70"></span>
         </div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+        @if ($hasMultipleSlides)
+            @php
+                $lastIdx = count($slidesJson) - 1;
+                $carouselTrackSlides = array_merge(
+                    [array_merge($slidesJson[$lastIdx], ['_realIdx' => $lastIdx, '_isClone' => true])],
+                    collect($slidesJson)->map(fn($s, $i) => array_merge($s, ['_realIdx' => $i, '_isClone' => false]))->all(),
+                    [array_merge($slidesJson[0], ['_realIdx' => 0, '_isClone' => true])]
+                );
+            @endphp
+            {{-- Full-width infinite sliding carousel track --}}
+            <div class="relative w-full overflow-hidden">
+                <div x-ref="track"
+                    @transitionend="onTransitionEnd($event)"
+                    :class="animate ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]' : 'transition-none'"
+                    class="flex will-change-transform"
+                    :style="'transform: translate3d(-' + (trackIndex * 100) + '%, 0, 0)'">
+                    @foreach ($carouselTrackSlides as $tIdx => $s)
+                        <div class="w-full shrink-0" @if($s['_isClone']) aria-hidden="true" @endif>
+                            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24">
+                                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+                                    {{-- Left Column --}}
+                                    <div class="lg:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-left z-10">
+                                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+                                            <span class="text-white text-xs">✦</span>
+                                            <span>{{ $s['badge'] }}</span>
+                                        </div>
 
-                {{-- Left Column: Badge, Headline, Subtitle, CTA Buttons --}}
-                <div class="lg:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-left z-10">
-                    {{-- Translucent Frosted Badge --}}
-                    <div
-                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
-                        <span class="text-white text-xs">✦</span>
-                        <span
-                            @if ($hasMultipleSlides) x-text="slides[active].badge" @endif>{{ $heroBadge }}</span>
-                    </div>
+                                        @if (!$s['_isClone'] && $s['_realIdx'] === 0)
+                                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
+                                                {{ $s['title'] }}
+                                            </h1>
+                                        @else
+                                            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
+                                                {{ $s['title'] }}
+                                            </h2>
+                                        @endif
 
-                    {{-- Headline --}}
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0"
-                        @if ($hasMultipleSlides) x-text="slides[active].title" @endif>
-                        {{ $heroTitle }}
-                    </h1>
+                                        <p class="text-pink-50/90 text-sm sm:text-base lg:text-lg max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
+                                            {{ $s['subtitle'] }}
+                                        </p>
 
-                    {{-- Subtitle --}}
-                    <p class="text-pink-50/90 text-sm sm:text-base lg:text-lg max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal"
-                        @if ($hasMultipleSlides) x-text="slides[active].subtitle" @endif>
-                        {{ $heroSubtitle }}
-                    </p>
+                                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                                            <a href="{{ $s['primary_btn_url'] }}" @if($s['_isClone']) tabindex="-1" @endif
+                                                class="inline-flex items-center gap-2 bg-[#ff1475] hover:bg-[#e00062] active:scale-95 text-white font-bold px-7 sm:px-8 py-3.5 rounded-full shadow-lg shadow-pink-950/20 hover:shadow-pink-950/40 hover:-translate-y-0.5 transition-all text-sm group">
+                                                <span>{{ $s['primary_btn_text'] }}</span>
+                                                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                                            </a>
 
-                    {{-- Action CTA Buttons --}}
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                        {{-- Shop Now Button --}}
-                        <a :href="@if ($hasMultipleSlides) slides[active].primary_btn_url @else '{{ $heroBtn1Url }}' @endif"
-                            class="inline-flex items-center gap-2 bg-[#ff1475] hover:bg-[#e00062] active:scale-95 text-white font-bold px-7 sm:px-8 py-3.5 rounded-full shadow-lg shadow-pink-950/20 hover:shadow-pink-950/40 hover:-translate-y-0.5 transition-all text-sm group">
-                            <span
-                                @if ($hasMultipleSlides) x-text="slides[active].primary_btn_text" @endif>{{ $heroBtn1Text }}</span>
-                            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                        </a>
+                                            <a href="{{ $s['secondary_btn_url'] }}" @if($s['_isClone']) tabindex="-1" @endif
+                                                class="inline-flex items-center gap-2.5 bg-white hover:bg-pink-50 active:scale-95 text-gray-900 font-bold px-6 sm:px-7 py-3.5 rounded-full shadow-md hover:-translate-y-0.5 transition-all text-sm group">
+                                                <span>{{ $s['secondary_btn_text'] }}</span>
+                                                <svg class="w-4 h-4 text-pink-600 transition-transform group-hover:rotate-45"
+                                                    fill="currentColor" viewBox="0 0 20 20">
+                                                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    </div>
 
-                        {{-- Explore Categories Button --}}
-                        <a :href="@if ($hasMultipleSlides) slides[active].secondary_btn_url @else '{{ $heroBtn2Url }}' @endif"
-                            class="inline-flex items-center gap-2.5 bg-white hover:bg-pink-50 active:scale-95 text-gray-900 font-bold px-6 sm:px-7 py-3.5 rounded-full shadow-md hover:-translate-y-0.5 transition-all text-sm group">
-                            <span
-                                @if ($hasMultipleSlides) x-text="slides[active].secondary_btn_text" @endif>{{ $heroBtn2Text }}</span>
-                            <svg class="w-4 h-4 text-pink-600 transition-transform group-hover:rotate-45"
-                                fill="currentColor" viewBox="0 0 20 20">
-                                <path
-                                    d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    {{-- Carousel Indicators when multiple slides exist --}}
-                    @if ($hasMultipleSlides)
-                        <div class="flex items-center justify-center lg:justify-start gap-2 pt-2">
-                            <template x-for="(s, idx) in slides" :key="idx">
-                                <button type="button" @click="active = idx"
-                                    :class="active === idx ? 'w-8 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'"
-                                    class="h-2 rounded-full transition-all duration-300 cursor-pointer"
-                                    :aria-label="'Go to slide ' + (idx + 1)"></button>
-                            </template>
+                                    {{-- Right Column --}}
+                                    <div class="lg:col-span-5 relative flex items-end justify-center lg:justify-end">
+                                        <div class="relative w-full max-w-105 sm:max-w-120 lg:max-w-132.5 h-75 sm:h-95 lg:h-115 xl:h-125 flex items-end justify-center lg:justify-end overflow-hidden">
+                                            <img src="{{ $s['image'] }}" alt="{{ $s['title'] }}" width="530" height="500"
+                                                @if (!$s['_isClone'] && $s['_realIdx'] === 0) fetchpriority="high" @else loading="lazy" @endif
+                                                class="max-w-full max-h-75 sm:max-h-95 lg:max-h-115 xl:max-h-125 w-auto h-auto object-contain object-bottom select-none drop-shadow-xl transition-transform duration-700 hover:scale-[1.02]">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    @endif
+                    @endforeach
                 </div>
 
-                {{-- Right Column: Beautiful Model seamlessly integrated into the hero background --}}
-                <div class="lg:col-span-5 relative flex items-end justify-center lg:justify-end">
-                    <div
-                        class="relative w-full max-w-105 sm:max-w-120 lg:max-w-132.5 h-75 sm:h-95 lg:h-115 xl:h-125 flex items-end justify-center lg:justify-end overflow-hidden">
-                        @if ($hasMultipleSlides)
-                            @foreach ($slidesJson as $idx => $s)
-                                <img x-show="active === {{ $idx }}"
-                                    x-transition:enter="transition-opacity ease-out duration-500"
-                                    x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-                                    x-transition:leave="transition-opacity ease-in duration-300 absolute"
-                                    x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-                                    src="{{ $s['image'] }}" alt="{{ $s['title'] }}" width="530" height="500"
-                                    @if ($idx === 0) fetchpriority="high" @else loading="lazy" @endif
-                                    class="max-w-full max-h-75 sm:max-h-95 lg:max-h-115 xl:max-h-125 w-auto h-auto object-contain object-bottom select-none drop-shadow-xl transition-transform duration-700 hover:scale-[1.02] {{ $idx > 0 ? 'hidden' : '' }}"
-                                    :class="{ 'hidden': false }">
-                            @endforeach
-                        @else
+                {{-- Previous / Next Arrow Controls --}}
+                <button type="button" @click="prev(); startTimer()" aria-label="Previous slide"
+                    class="hidden md:flex items-center justify-center absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                <button type="button" @click="next(); startTimer()" aria-label="Next slide"
+                    class="hidden md:flex items-center justify-center absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+
+                {{-- Slide Dots Indicator Bar --}}
+                <div class="absolute bottom-9 sm:bottom-12 left-0 right-0 z-20 pointer-events-none">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center lg:justify-start gap-2">
+                        @foreach ($slidesJson as $idx => $s)
+                            <button type="button" @click="goTo({{ $idx }})"
+                                :class="active === {{ $idx }} ? 'w-8 bg-white' : 'w-2.5 bg-white/40 hover:bg-white/70'"
+                                class="h-2 rounded-full transition-all duration-300 cursor-pointer pointer-events-auto shadow-xs"
+                                aria-label="Go to slide {{ $idx + 1 }}"></button>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        @else
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-10 sm:pb-16 lg:pt-12 lg:pb-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+
+                    {{-- Left Column: Badge, Headline, Subtitle, CTA Buttons --}}
+                    <div class="lg:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-left z-10">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+                            <span class="text-white text-xs">✦</span>
+                            <span>{{ $heroBadge }}</span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
+                            {{ $heroTitle }}
+                        </h1>
+
+                        <p class="text-pink-50/90 text-sm sm:text-base lg:text-lg max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
+                            {{ $heroSubtitle }}
+                        </p>
+
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="{{ $heroBtn1Url }}"
+                                class="inline-flex items-center gap-2 bg-[#ff1475] hover:bg-[#e00062] active:scale-95 text-white font-bold px-7 sm:px-8 py-3.5 rounded-full shadow-lg shadow-pink-950/20 hover:shadow-pink-950/40 hover:-translate-y-0.5 transition-all text-sm group">
+                                <span>{{ $heroBtn1Text }}</span>
+                                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                            </a>
+
+                            <a href="{{ $heroBtn2Url }}"
+                                class="inline-flex items-center gap-2.5 bg-white hover:bg-pink-50 active:scale-95 text-gray-900 font-bold px-6 sm:px-7 py-3.5 rounded-full shadow-md hover:-translate-y-0.5 transition-all text-sm group">
+                                <span>{{ $heroBtn2Text }}</span>
+                                <svg class="w-4 h-4 text-pink-600 transition-transform group-hover:rotate-45"
+                                    fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    {{-- Right Column --}}
+                    <div class="lg:col-span-5 relative flex items-end justify-center lg:justify-end">
+                        <div class="relative w-full max-w-105 sm:max-w-120 lg:max-w-132.5 h-75 sm:h-95 lg:h-115 xl:h-125 flex items-end justify-center lg:justify-end overflow-hidden">
                             <img src="{{ $heroRightImage }}" alt="{{ $heroTitle }}" width="530" height="500"
                                 fetchpriority="high"
                                 class="max-w-full max-h-75 sm:max-h-95 lg:max-h-115 xl:max-h-125 w-auto h-auto object-contain object-bottom select-none drop-shadow-xl transition-transform duration-700 hover:scale-[1.02]">
-                        @endif
+                        </div>
                     </div>
                 </div>
-
             </div>
-        </div>
+        @endif
     </section>
 
     {{-- ═══════════════════════════════════════════════════════════════════
