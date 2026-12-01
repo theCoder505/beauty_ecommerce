@@ -23,18 +23,20 @@
         @if($recentOrders->isEmpty())
         <p class="text-gray-500 text-sm">No orders yet. <a href="{{ route('shop.index') }}" class="text-[#e1276f] hover:underline">Start shopping!</a></p>
         @else
-        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-pink-100 dark:border-gray-700 overflow-hidden">
-            <table class="w-full text-sm"><thead><tr class="text-xs text-gray-400 uppercase bg-pink-50 dark:bg-gray-900"><th class="px-5 py-3 text-left">Order</th><th class="px-5 py-3 text-left">Total</th><th class="px-5 py-3 text-left">Status</th><th class="px-5 py-3 text-left">Date</th></tr></thead>
-            <tbody class="divide-y divide-pink-50 dark:divide-gray-700">
-                @foreach($recentOrders as $order)
-                <tr class="hover:bg-pink-50 dark:hover:bg-gray-800/50">
-                    <td class="px-5 py-3"><a href="{{ route('user.orders.show', $order) }}" class="text-[#e1276f] font-mono text-xs hover:underline">{{ $order->order_number }}</a></td>
-                    <td class="px-5 py-3 font-semibold">{{ $currency }}{{ number_format($order->total) }}</td>
-                    <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-{{ $order->status_color }}-100 dark:bg-{{ $order->status_color }}-900/30 text-{{ $order->status_color }}-700">{{ $order->status_label }}</span></td>
-                    <td class="px-5 py-3 text-gray-400 text-xs">{{ $order->created_at->format('M j, Y') }}</td>
-                </tr>
-                @endforeach
-            </tbody></table>
+        <div class="bg-white dark:bg-gray-800 rounded-2xl border border-pink-100 dark:border-gray-700 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm min-w-[480px]"><thead><tr class="text-xs text-gray-400 uppercase bg-pink-50 dark:bg-gray-900"><th class="px-5 py-3 text-left">Order</th><th class="px-5 py-3 text-left">Total</th><th class="px-5 py-3 text-left">Status</th><th class="px-5 py-3 text-left">Date</th></tr></thead>
+                <tbody class="divide-y divide-pink-50 dark:divide-gray-700">
+                    @foreach($recentOrders as $order)
+                    <tr class="hover:bg-pink-50 dark:hover:bg-gray-800/50">
+                        <td class="px-5 py-3 whitespace-nowrap"><a href="{{ route('user.orders.show', $order) }}" class="text-[#e1276f] font-mono text-xs hover:underline">{{ $order->order_number }}</a></td>
+                        <td class="px-5 py-3 font-semibold whitespace-nowrap">{{ $currency }}{{ number_format($order->total) }}</td>
+                        <td class="px-5 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-{{ $order->status_color }}-100 dark:bg-{{ $order->status_color }}-900/30 text-{{ $order->status_color }}-700">{{ $order->status_label }}</span></td>
+                        <td class="px-5 py-3 text-gray-400 text-xs whitespace-nowrap">{{ $order->created_at->format('M j, Y') }}</td>
+                    </tr>
+                    @endforeach
+                </tbody></table>
+            </div>
         </div>
         @endif
     </main>

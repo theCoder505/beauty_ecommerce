@@ -60,7 +60,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="font-sans bg-[#fcf9fa] text-gray-900 antialiased" x-data>
+@php
+    $isDashboardLayout = request()->routeIs('user.*', 'notifications.*', 'wishlist.*');
+@endphp
+<body class="font-sans bg-[#fcf9fa] text-gray-900 antialiased overflow-x-clip" x-data>
 
     @include('users.layouts.header')
 
@@ -124,7 +127,7 @@
     }"
     x-init="checkScroll()"
     @scroll.window.passive="checkScroll()"
-    class="fixed bottom-6 right-6 z-40 print:hidden"
+    class="fixed {{ $isDashboardLayout ? 'bottom-20 lg:bottom-6' : 'bottom-20 md:bottom-6' }} right-4 sm:right-6 z-40 print:hidden"
     id="scroll-to-top-container">
         <button
             x-show="visible"

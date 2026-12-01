@@ -1,8 +1,9 @@
 @php
     $settings = app(\App\Services\SettingService::class)->all();
     $siteName = $settings['site_name'] ?? config('app.name');
+    $isDashboardFooter = request()->routeIs('user.*', 'notifications.*', 'wishlist.*');
 @endphp
-<footer class="bg-[#1f191d] text-pink-100/80">
+<footer class="bg-[#1f191d] text-pink-100/80 {{ $isDashboardFooter ? 'pb-16 lg:pb-0' : 'pb-16 md:pb-0' }}">
     {{-- Main footer --}}
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {{-- Brand --}}

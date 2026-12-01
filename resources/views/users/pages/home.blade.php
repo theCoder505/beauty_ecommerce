@@ -480,7 +480,7 @@
     {{-- ═══════════════════════════════════════════════════════════════════
      3. SHOP BY CATEGORY SECTION (Matching Screenshot)
      ═══════════════════════════════════════════════════════════════════ --}}
-    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
+    <section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 scroll-mt-16 sm:scroll-mt-20">
         <div class="flex items-center justify-between mb-8">
             <div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">

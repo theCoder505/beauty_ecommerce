@@ -49,8 +49,9 @@ class HeaderNotificationCountTest extends TestCase
         $response = $this->actingAs($this->user)->get(route('user.dashboard'));
         $response->assertStatus(200);
 
-        // Sidebar should contain badge with '1'
+        // Sidebar & mobile bottom menu should render notifications and badge
         $response->assertSee('Notifications');
+        $response->assertSee('aria-label="User dashboard mobile menu"', false);
         $response->assertSee('bg-pink-100 text-[#c2185b] dark:bg-pink-900/50 dark:text-pink-300', false);
 
         // Header notification bell should initialize unreadCount: 1 and render 1 in the badge span
@@ -128,7 +129,7 @@ class HeaderNotificationCountTest extends TestCase
         $response->assertStatus(200);
 
         // Header notification bell icon should have active classes
-        $response->assertSee('text-[#e1276f] bg-pink-50 ring-1 ring-pink-300/60', false);
+        $response->assertSee('text-white bg-white/25 ring-1 ring-white/50', false);
     }
 
     public function test_admin_notification_bell_is_active_when_on_admin_notification_page(): void

@@ -13,8 +13,8 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div class="lg:col-span-2 space-y-4">
             @foreach($items as $item)
-            <div class="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-pink-100 dark:border-gray-700 flex gap-4 items-center">
-                <img src="{{ $item->product->thumbnail_url }}" class="w-20 h-20 rounded-xl object-cover shrink-0">
+            <div class="bg-white dark:bg-gray-800 rounded-2xl p-4 sm:p-5 border border-pink-100 dark:border-gray-700 flex flex-wrap sm:flex-nowrap gap-3 sm:gap-4 items-center">
+                <img src="{{ $item->product->thumbnail_url }}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover shrink-0">
                 <div class="flex-1 min-w-0">
                     <p class="font-semibold text-sm text-gray-900 dark:text-white truncate">{{ $item->product->name }}</p>
                     @if(!empty($item->options_summary))
@@ -23,21 +23,23 @@
                     <p class="text-xs text-gray-400 mt-0.5">{{ $item->product->category->name ?? '' }}</p>
                     <p class="text-[#e1276f] dark:text-pink-400 font-bold text-sm mt-1">{{ $currency }}{{ number_format($item->product->current_price) }}</p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <form action="{{ route('cart.update', $item->id) }}" method="POST" class="flex items-center border border-pink-100 dark:border-gray-600 rounded-lg overflow-hidden text-sm">
-                        @csrf @method('PATCH')
-                        <button type="submit" name="quantity" value="{{ max(1, $item->quantity - 1) }}" class="px-3 py-2 hover:bg-pink-100 dark:hover:bg-gray-700 transition">−</button>
-                        <span class="px-3 py-2 font-semibold">{{ $item->quantity }}</span>
-                        <button type="submit" name="quantity" value="{{ $item->quantity + 1 }}" class="px-3 py-2 hover:bg-pink-100 dark:hover:bg-gray-700 transition">+</button>
-                    </form>
-                    <form action="{{ route('cart.remove', $item->id) }}" method="POST">
-                        @csrf @method('DELETE')
-                        <button type="submit" class="text-red-400 hover:text-red-600 p-2 transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                        </button>
-                    </form>
+                <div class="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-pink-50">
+                    <div class="flex items-center gap-2 shrink-0">
+                        <form action="{{ route('cart.update', $item->id) }}" method="POST" class="flex items-center border border-pink-100 dark:border-gray-600 rounded-lg overflow-hidden text-sm">
+                            @csrf @method('PATCH')
+                            <button type="submit" name="quantity" value="{{ max(1, $item->quantity - 1) }}" class="px-3 py-1.5 sm:py-2 hover:bg-pink-100 dark:hover:bg-gray-700 transition">−</button>
+                            <span class="px-3 py-1.5 sm:py-2 font-semibold">{{ $item->quantity }}</span>
+                            <button type="submit" name="quantity" value="{{ $item->quantity + 1 }}" class="px-3 py-1.5 sm:py-2 hover:bg-pink-100 dark:hover:bg-gray-700 transition">+</button>
+                        </form>
+                        <form action="{{ route('cart.remove', $item->id) }}" method="POST">
+                            @csrf @method('DELETE')
+                            <button type="submit" class="text-red-400 hover:text-red-600 p-2 transition" aria-label="Remove item">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                    <p class="font-bold text-gray-900 dark:text-white text-sm shrink-0">{{ $currency }}{{ number_format($item->line_total) }}</p>
                 </div>
-                <p class="font-bold text-gray-900 dark:text-white text-sm shrink-0">{{ $currency }}{{ number_format($item->line_total) }}</p>
             </div>
             @endforeach
         </div>
