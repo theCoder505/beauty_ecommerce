@@ -24,7 +24,7 @@
                 this.scrolled = scrollY > 20;
 
                 const headerHeight = window.innerWidth >= 640 ? 80 : 64;
-                const triggerY = headerHeight + 48;
+                const triggerY = headerHeight + Math.round((window.innerHeight - headerHeight) * 0.25);
 
                 const offersEl = document.getElementById('offers');
                 if (offersEl) {
@@ -49,14 +49,20 @@
         },
         init() {
             @if ($isHome)
-                if (window.location.hash === '#categories') this.activeSection = 'categories';
-                else if (window.location.hash === '#offers') this.activeSection = 'offers';
-
                 const onScroll = () => this.updateActiveSection();
                 window.addEventListener('scroll', onScroll, { passive: true });
                 window.addEventListener('resize', onScroll, { passive: true });
                 window.addEventListener('hashchange', onScroll);
-                this.updateActiveSection();
+                window.addEventListener('load', onScroll, { passive: true });
+
+                const initialScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+                if (initialScrollY === 0 && window.location.hash === '#categories') {
+                    this.activeSection = 'categories';
+                } else if (initialScrollY === 0 && window.location.hash === '#offers') {
+                    this.activeSection = 'offers';
+                } else {
+                    this.updateActiveSection();
+                }
             @endif
         }
     }">
@@ -92,7 +98,7 @@
             <a href="{{ route('home') }}"
                 @if ($isHome)
                     @click="activeSection = 'home'"
-                    :class="activeSection === 'home' ? 'text-white font-semibold' : 'text-white/90 hover:text-white'"
+                    :class="{ 'text-white font-semibold': activeSection === 'home', 'text-white/90 hover:text-white': activeSection !== 'home' }"
                 @endif
                 class="relative py-1 transition {{ $isHome ? 'text-white font-semibold' : 'text-white/90 hover:text-white' }}">
                 <span>Home</span>
@@ -104,7 +110,7 @@
             <a href="{{ $isHome ? '#categories' : route('home') . '#categories' }}"
                 @if ($isHome)
                     @click="activeSection = 'categories'"
-                    :class="activeSection === 'categories' ? 'text-white font-semibold' : 'text-white/90 hover:text-white'"
+                    :class="{ 'text-white font-semibold': activeSection === 'categories', 'text-white/90 hover:text-white': activeSection !== 'categories' }"
                 @endif
                 class="relative py-1 transition text-white/90 hover:text-white">
                 <span>Categories</span>
@@ -124,7 +130,7 @@
             <a href="{{ $isHome ? '#offers' : route('home') . '#offers' }}"
                 @if ($isHome)
                     @click="activeSection = 'offers'"
-                    :class="activeSection === 'offers' ? 'text-white font-semibold' : 'text-white/90 hover:text-white'"
+                    :class="{ 'text-white font-semibold': activeSection === 'offers', 'text-white/90 hover:text-white': activeSection !== 'offers' }"
                 @endif
                 class="relative py-1 transition text-white/90 hover:text-white">
                 <span>Offers</span>
@@ -479,7 +485,7 @@
                 <a href="{{ route('home') }}"
                     @if ($isHome)
                         @click="activeSection = 'home'; mobileMoreOpen = false"
-                        :class="activeSection === 'home' ? 'text-[#e1276f]' : 'text-gray-500'"
+                        :class="{ 'text-[#e1276f]': activeSection === 'home', 'text-gray-500': activeSection !== 'home' }"
                     @else
                         @click="mobileMoreOpen = false"
                     @endif
@@ -493,7 +499,7 @@
                 <a href="{{ $isHome ? '#categories' : route('home') . '#categories' }}"
                     @if ($isHome)
                         @click="activeSection = 'categories'; mobileMoreOpen = false"
-                        :class="activeSection === 'categories' ? 'text-[#e1276f]' : 'text-gray-500'"
+                        :class="{ 'text-[#e1276f]': activeSection === 'categories', 'text-gray-500': activeSection !== 'categories' }"
                     @else
                         @click="mobileMoreOpen = false"
                     @endif
@@ -515,7 +521,7 @@
                 <a href="{{ $isHome ? '#offers' : route('home') . '#offers' }}"
                     @if ($isHome)
                         @click="activeSection = 'offers'; mobileMoreOpen = false"
-                        :class="activeSection === 'offers' ? 'text-[#e1276f]' : 'text-gray-500'"
+                        :class="{ 'text-[#e1276f]': activeSection === 'offers', 'text-gray-500': activeSection !== 'offers' }"
                     @else
                         @click="mobileMoreOpen = false"
                     @endif
