@@ -60,7 +60,7 @@
         @endif
 
         {{-- Price + Cart (AJAX) --}}
-        <div class="flex items-center justify-between mt-auto pt-2">
+        <div class="flex flex-wrap items-center justify-between mt-auto pt-2">
             <div>
                 <span class="font-bold text-gray-900 dark:text-pink-400 text-base">{{ $currency }}{{ number_format($product->current_price) }}</span>
                 @if($product->is_on_sale)
@@ -72,11 +72,11 @@
             <button
                 type="button"
                 onclick="addToCartAjax({{ $product->id }}, 1, this)"
-                class="bg-[#ff1475] text-white text-xs font-bold px-3 py-1.5 rounded-xl hover:bg-[#e00062] transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1 shadow-md shadow-pink-900/10"
+                class="bg-[#ff1475] text-white text-xs font-bold px-3 py-1.5 rounded-lg mt-2 hover:bg-[#e00062] transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1 shadow-md shadow-pink-900/10 w-full lg:w-auto justify-center"
                 aria-label="Add {{ $product->name }} to cart">
                 <span class="hidden lg:block font-bold text-sm leading-none">+</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                <span class="hidden lg:block ">Cart</span>
+                <span class="">Add Cart</span>
             </button>
             @else
             <button

@@ -265,55 +265,64 @@
                 $lastIdx = count($slidesJson) - 1;
                 $carouselTrackSlides = array_merge(
                     [array_merge($slidesJson[$lastIdx], ['_realIdx' => $lastIdx, '_isClone' => true])],
-                    collect($slidesJson)->map(fn($s, $i) => array_merge($s, ['_realIdx' => $i, '_isClone' => false]))->all(),
-                    [array_merge($slidesJson[0], ['_realIdx' => 0, '_isClone' => true])]
+                    collect($slidesJson)
+                        ->map(fn($s, $i) => array_merge($s, ['_realIdx' => $i, '_isClone' => false]))
+                        ->all(),
+                    [array_merge($slidesJson[0], ['_realIdx' => 0, '_isClone' => true])],
                 );
             @endphp
             {{-- Full-width infinite sliding carousel track --}}
             <div class="relative w-full overflow-hidden">
-                <div x-ref="track"
-                    @transitionend="onTransitionEnd($event)"
+                <div x-ref="track" @transitionend="onTransitionEnd($event)"
                     :class="animate ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]' : 'transition-none'"
                     class="flex will-change-transform"
                     :style="'transform: translate3d(-' + (trackIndex * 100) + '%, 0, 0)'">
                     @foreach ($carouselTrackSlides as $tIdx => $s)
-                        <div class="w-full shrink-0" @if($s['_isClone']) aria-hidden="true" @endif>
-                            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24">
+                        <div class="w-full shrink-0" @if ($s['_isClone']) aria-hidden="true" @endif>
+                            <div
+                                class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24">
                                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center">
                                     {{-- Left Column --}}
                                     <div class="lg:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-left z-10">
-                                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+                                        <div
+                                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
                                             <span class="text-white text-xs">✦</span>
                                             <span>{{ $s['badge'] }}</span>
                                         </div>
 
                                         @if (!$s['_isClone'] && $s['_realIdx'] === 0)
-                                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
+                                            <h1
+                                                class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
                                                 {{ $s['title'] }}
                                             </h1>
                                         @else
-                                            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
+                                            <h2
+                                                class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
                                                 {{ $s['title'] }}
                                             </h2>
                                         @endif
 
-                                        <p class="text-pink-50/90 text-sm sm:text-base lg:text-lg max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
+                                        <p
+                                            class="text-pink-50/90 text-sm sm:text-base lg:text-lg max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
                                             {{ $s['subtitle'] }}
                                         </p>
 
                                         <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                                            <a href="{{ $s['primary_btn_url'] }}" @if($s['_isClone']) tabindex="-1" @endif
+                                            <a href="{{ $s['primary_btn_url'] }}"
+                                                @if ($s['_isClone']) tabindex="-1" @endif
                                                 class="inline-flex items-center gap-2 bg-[#ff1475] hover:bg-[#e00062] active:scale-95 text-white font-bold px-7 sm:px-8 py-3.5 rounded-full shadow-lg shadow-pink-950/20 hover:shadow-pink-950/40 hover:-translate-y-0.5 transition-all text-sm group">
                                                 <span>{{ $s['primary_btn_text'] }}</span>
                                                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
                                             </a>
 
-                                            <a href="{{ $s['secondary_btn_url'] }}" @if($s['_isClone']) tabindex="-1" @endif
+                                            <a href="{{ $s['secondary_btn_url'] }}"
+                                                @if ($s['_isClone']) tabindex="-1" @endif
                                                 class="inline-flex items-center gap-2.5 bg-white hover:bg-pink-50 active:scale-95 text-gray-900 font-bold px-6 sm:px-7 py-3.5 rounded-full shadow-md hover:-translate-y-0.5 transition-all text-sm group">
                                                 <span>{{ $s['secondary_btn_text'] }}</span>
                                                 <svg class="w-4 h-4 text-pink-600 transition-transform group-hover:rotate-45"
                                                     fill="currentColor" viewBox="0 0 20 20">
-                                                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                                    <path
+                                                        d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                                                 </svg>
                                             </a>
                                         </div>
@@ -321,8 +330,10 @@
 
                                     {{-- Right Column --}}
                                     <div class="lg:col-span-5 relative flex items-end justify-center lg:justify-end">
-                                        <div class="relative w-full max-w-105 sm:max-w-120 lg:max-w-132.5 h-75 sm:h-95 lg:h-115 xl:h-125 flex items-end justify-center lg:justify-end overflow-hidden">
-                                            <img src="{{ $s['image'] }}" alt="{{ $s['title'] }}" width="530" height="500"
+                                        <div
+                                            class="relative w-full max-w-105 sm:max-w-120 lg:max-w-132.5 h-75 sm:h-95 lg:h-115 xl:h-125 flex items-end justify-center lg:justify-end overflow-hidden">
+                                            <img src="{{ $s['image'] }}" alt="{{ $s['title'] }}" width="530"
+                                                height="500"
                                                 @if (!$s['_isClone'] && $s['_realIdx'] === 0) fetchpriority="high" @else loading="lazy" @endif
                                                 class="max-w-full max-h-75 sm:max-h-95 lg:max-h-115 xl:max-h-125 w-auto h-auto object-contain object-bottom select-none drop-shadow-xl transition-transform duration-700 hover:scale-[1.02]">
                                         </div>
@@ -337,19 +348,20 @@
                 <button type="button" @click="prev(); startTimer()" aria-label="Previous slide"
                     class="hidden md:flex items-center justify-center absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
                     </svg>
                 </button>
                 <button type="button" @click="next(); startTimer()" aria-label="Next slide"
                     class="hidden md:flex items-center justify-center absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white shadow-lg transition-all hover:scale-105 active:scale-95 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
                     </svg>
                 </button>
 
                 {{-- Slide Dots Indicator Bar --}}
                 <div class="absolute bottom-9 sm:bottom-12 left-0 right-0 z-20 pointer-events-none">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center lg:justify-start gap-2">
+                    <div
+                        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-center lg:justify-start gap-2">
                         @foreach ($slidesJson as $idx => $s)
                             <button type="button" @click="goTo({{ $idx }})"
                                 :class="active === {{ $idx }} ? 'w-8 bg-white' : 'w-2.5 bg-white/40 hover:bg-white/70'"
@@ -365,16 +377,19 @@
 
                     {{-- Left Column: Badge, Headline, Subtitle, CTA Buttons --}}
                     <div class="lg:col-span-7 space-y-6 sm:space-y-7 text-center lg:text-left z-10">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
                             <span class="text-white text-xs">✦</span>
                             <span>{{ $heroBadge }}</span>
                         </div>
 
-                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
+                        <h1
+                            class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.14] max-w-md sm:max-w-lg mx-auto lg:mx-0">
                             {{ $heroTitle }}
                         </h1>
 
-                        <p class="text-pink-50/90 text-sm sm:text-base lg:text-lg max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
+                        <p
+                            class="text-pink-50/90 text-sm sm:text-base lg:text-lg max-w-md sm:max-w-lg mx-auto lg:mx-0 leading-relaxed font-normal">
                             {{ $heroSubtitle }}
                         </p>
 
@@ -390,7 +405,8 @@
                                 <span>{{ $heroBtn2Text }}</span>
                                 <svg class="w-4 h-4 text-pink-600 transition-transform group-hover:rotate-45"
                                     fill="currentColor" viewBox="0 0 20 20">
-                                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                                    <path
+                                        d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                                 </svg>
                             </a>
                         </div>
@@ -398,7 +414,8 @@
 
                     {{-- Right Column --}}
                     <div class="lg:col-span-5 relative flex items-end justify-center lg:justify-end">
-                        <div class="relative w-full max-w-105 sm:max-w-120 lg:max-w-132.5 h-75 sm:h-95 lg:h-115 xl:h-125 flex items-end justify-center lg:justify-end overflow-hidden">
+                        <div
+                            class="relative w-full max-w-105 sm:max-w-120 lg:max-w-132.5 h-75 sm:h-95 lg:h-115 xl:h-125 flex items-end justify-center lg:justify-end overflow-hidden">
                             <img src="{{ $heroRightImage }}" alt="{{ $heroTitle }}" width="530" height="500"
                                 fetchpriority="high"
                                 class="max-w-full max-h-75 sm:max-h-95 lg:max-h-115 xl:max-h-125 w-auto h-auto object-contain object-bottom select-none drop-shadow-xl transition-transform duration-700 hover:scale-[1.02]">
@@ -414,7 +431,7 @@
      ═══════════════════════════════════════════════════════════════════ --}}
     <section class="relative z-30 -mt-6 sm:-mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div
-            class="bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-pink-900/5 border border-pink-100 p-5 sm:p-7 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 backdrop-blur-sm">
+            class="bg-white rounded-2xl sm:rounded-3xl shadow-xl shadow-pink-900/5 border border-pink-100 p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-4 gap-6 sm:gap-8 backdrop-blur-sm">
             {{-- Item 1: 100% Original --}}
             <div class="flex items-center gap-3.5">
                 <div
@@ -494,11 +511,11 @@
             </a>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 lg:gap-4">
             @if (isset($featuredCategories) && $featuredCategories->isNotEmpty())
                 @foreach ($featuredCategories->take(10) as $cat)
                     <a href="{{ route('shop.category', $cat->slug) }}"
-                        class="group bg-white border border-pink-100 rounded-3xl overflow-hidden text-center shadow-sm hover:shadow-xl hover:shadow-pink-500/10 hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center">
+                        class="group bg-white border border-pink-100 rounded-xl overflow-hidden text-center shadow-sm hover:shadow-xl hover:shadow-pink-500/10 hover:-translate-y-1.5 transition-all duration-300 flex flex-col items-center">
 
                         {{-- Image Box with Soft Warm Pink Background --}}
                         <div
@@ -572,7 +589,7 @@
             </a>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 lg:gap-4">
             @if (isset($bestSellers) && $bestSellers->isNotEmpty())
                 @foreach ($bestSellers->take(10) as $prod)
                     @php
@@ -584,7 +601,7 @@
                         $sizeLabel = $prod->unit_volume ?: ($prod->sizes->first()?->size ?: 'Standard Size');
                     @endphp
                     <div
-                        class="bg-white rounded-2xl border border-pink-100 overflow-hidden flex flex-col justify-between hover:shadow-xl hover:shadow-pink-500/10 hover:-translate-y-1 transition-all duration-300 group">
+                        class="bg-white rounded-xl border border-pink-100 overflow-hidden flex flex-col justify-between hover:shadow-xl hover:shadow-pink-500/10 hover:-translate-y-1 transition-all duration-300 group">
                         <div>
                             {{-- Product Image Box --}}
                             <div
@@ -627,20 +644,20 @@
                                 </div>
 
                                 {{-- Price with Strikethrough --}}
-                                <div class="flex items-baseline gap-2 mt-2">
+                                <div class="flex flex-wrap items-baseline gap-2 mt-2">
                                     <span class="font-extrabold text-base sm:text-lg text-gray-900">
-                                        {{ $currency }}{{ number_format($prod->current_price, 2) }}
+                                        {{ $currency }}{{ number_format($prod->current_price, 0) }}
                                     </span>
                                     @if ($prod->price > $prod->current_price)
                                         <span class="text-xs text-gray-400 line-through">
-                                            {{ $currency }}{{ number_format($prod->price, 2) }}
+                                            {{ $currency }}{{ number_format($prod->price, 0) }}
                                         </span>
                                     @endif
                                 </div>
                             </div>
                         </div>
 
-                        {{-- Full-Width Vibrant Pink Add to Cart Button Matching Mockup --}}
+                        {{-- Full-Width Vibrant Pink Add Cart Button Matching Mockup --}}
                         <div class="p-3.5 pt-1">
                             <button type="button" onclick="addToCartAjax({{ $prod->id }}, 1, this)"
                                 class="w-full bg-[#ff1475] hover:bg-[#e00062] active:scale-95 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-pink-900/10 hover:shadow-pink-900/20 transition-all">
@@ -648,7 +665,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                                 </svg>
-                                <span>Add to Cart</span>
+                                <span>Add Cart</span>
                             </button>
                         </div>
                     </div>
@@ -698,20 +715,20 @@
                                 </div>
 
                                 {{-- Price with Strikethrough --}}
-                                <div class="flex items-baseline gap-2 mt-2">
+                                <div class="flex flex-wrap items-baseline gap-2 mt-2">
                                     <span class="font-extrabold text-base sm:text-lg text-gray-900">
-                                        {{ $currency }}{{ number_format($prod['price'], 2) }}
+                                        {{ $currency }}{{ number_format($prod['price'], 0) }}
                                     </span>
                                     @if (!empty($prod['old_price']) && $prod['old_price'] > $prod['price'])
                                         <span class="text-xs text-gray-400 line-through">
-                                            {{ $currency }}{{ number_format($prod['old_price'], 2) }}
+                                            {{ $currency }}{{ number_format($prod['old_price'], 0) }}
                                         </span>
                                     @endif
                                 </div>
                             </div>
                         </div>
 
-                        {{-- Full-Width Vibrant Pink Add to Cart Button Matching Mockup --}}
+                        {{-- Full-Width Vibrant Pink Add Cart Button Matching Mockup --}}
                         <div class="p-3.5 pt-1">
                             <button type="button" onclick="addToCartAjax({{ $prod['id'] }}, 1, this)"
                                 class="w-full bg-[#ff1475] hover:bg-[#e00062] active:scale-95 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-pink-900/10 hover:shadow-pink-900/20 transition-all">
@@ -719,7 +736,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                                 </svg>
-                                <span>Add to Cart</span>
+                                <span>Add Cart</span>
                             </button>
                         </div>
                     </div>
@@ -741,14 +758,11 @@
      7. REST OF THE PRODUCTS (Latest 24 Products + View All Link)
      ═══════════════════════════════════════════════════════════════════ --}}
     <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 border-t border-pink-100">
-        <div class="flex items-center justify-between mb-8">
+        <div class="flex items-center justify-between mb-2">
             <div>
                 <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
                     Explore Our Collection
                 </h2>
-                <p class="text-xs sm:text-sm text-gray-500 mt-1">
-                    Discover our latest collection of premium, dermatologist-approved beauty essentials.
-                </p>
             </div>
             <a href="{{ route('shop.index') }}"
                 class="text-xs sm:text-sm font-semibold text-[#e1276f] hover:text-[#c2185b] flex items-center gap-1.5 group shrink-0">
@@ -756,9 +770,12 @@
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
             </a>
         </div>
+        <p class="text-xs sm:text-sm text-gray-500 mb-8">
+            Discover our latest collection of premium, dermatologist-approved beauty essentials.
+        </p>
 
         @if (isset($latestProducts) && $latestProducts->isNotEmpty())
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 lg:gap-4">
                 @foreach ($latestProducts as $prod)
                     @php
                         $avgRating = round($prod->approved_reviews_avg_rating ?? 5);
@@ -768,11 +785,11 @@
                             : false;
                     @endphp
                     <div
-                        class="bg-white rounded-2xl border border-pink-100 flex flex-col justify-between hover:shadow-xl hover:shadow-pink-500/10 hover:-translate-y-1.5 transition-all duration-300 group">
+                        class="bg-white rounded-xl overflow-hidden border border-pink-100 flex flex-col justify-between hover:shadow-xl hover:shadow-pink-500/10 hover:-translate-y-1.5 transition-all duration-300 group">
                         <div>
                             {{-- Product Image Box --}}
                             <div
-                                class="relative aspect-square rounded-t-2xl bg-[#fff8fa] overflow-hidden flex items-center justify-center border border-pink-50">
+                                class="relative aspect-square bg-[#fff8fa] overflow-hidden flex items-center justify-center border border-pink-50">
                                 <a href="{{ route('products.show', $prod->slug) }}"
                                     class="w-full h-full flex items-center justify-center">
                                     <img src="{{ $prod->thumbnail_url }}" alt="{{ $prod->name }}"
@@ -821,20 +838,20 @@
                                 </div>
 
                                 {{-- Price --}}
-                                <div class="flex items-baseline gap-2 mt-2">
+                                <div class="flex flex-wrap items-baseline gap-2 mt-2">
                                     <span class="font-extrabold text-base sm:text-lg text-gray-900">
-                                        {{ $currency }}{{ number_format($prod->current_price, 2) }}
+                                        {{ $currency }}{{ number_format($prod->current_price, 0) }}
                                     </span>
                                     @if ($prod->price > $prod->current_price)
                                         <span class="text-xs text-gray-400 line-through">
-                                            {{ $currency }}{{ number_format($prod->price, 2) }}
+                                            {{ $currency }}{{ number_format($prod->price, 0) }}
                                         </span>
                                     @endif
                                 </div>
                             </div>
                         </div>
 
-                        {{-- Full Width Add to Cart button --}}
+                        {{-- Full Width Add Cart button --}}
                         <div class="p-4 pt-1">
                             <button type="button" onclick="addToCartAjax({{ $prod->id }}, 1, this)"
                                 class="w-full bg-[#ff1475] hover:bg-[#e00062] active:scale-95 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md shadow-pink-900/10 hover:shadow-pink-900/20 transition-all">
@@ -842,7 +859,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                                 </svg>
-                                <span>Add to Cart</span>
+                                <span>Add Cart</span>
                             </button>
                         </div>
                     </div>
@@ -874,21 +891,16 @@
      ═══════════════════════════════════════════════════════════════════ --}}
     @if (isset($latestPosts) && $latestPosts->isNotEmpty())
         <section id="blog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 border-t border-pink-100">
-            <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center justify-between mb-2">
                 <div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight">
                         Beauty Insights &amp; Tips
                     </h2>
-                    <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                </div>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-500 mb-8">
                         Expert skincare guides, routine advice, and wellness rituals from our editorial team.
                     </p>
-                </div>
-                <a href="{{ route('blog.index') }}"
-                    class="text-xs sm:text-sm font-semibold text-[#e1276f] hover:text-[#c2185b] flex items-center gap-1.5 group shrink-0">
-                    <span>View All Articles</span>
-                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                </a>
-            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
                 @foreach ($latestPosts as $post)
@@ -971,335 +983,342 @@
                 </p>
             </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" x-data="{
-            step: 'form', // 'form', 'otp', 'success'
-            loading: false,
-            errorMessage: '',
-            successMessage: '',
-            timer: 60,
-            timerInterval: null,
-            canResend: false,
-            form: {
-                name: '{{ old('name', auth()->user()?->name ?? '') }}',
-                email: '{{ old('email', auth()->user()?->email ?? '') }}',
-                subject: '',
-                message: '',
-                otp: ''
-            },
-            startTimer() {
-                this.timer = 60;
-                this.canResend = false;
-                if (this.timerInterval) clearInterval(this.timerInterval);
-                this.timerInterval = setInterval(() => {
-                    if (this.timer > 0) {
-                        this.timer--;
-                    } else {
-                        this.canResend = true;
-                        clearInterval(this.timerInterval);
-                    }
-                }, 1000);
-            },
-            async requestOtp() {
-                this.errorMessage = '';
-                if (!this.form.name.trim() || !this.form.email.trim() || !this.form.subject.trim() || !this.form.message.trim()) {
-                    this.errorMessage = 'Please complete all required fields.';
-                    return;
-                }
-                this.loading = true;
-                try {
-                    const res = await fetch('{{ route('contact.send-otp') }}', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            name: this.form.name,
-                            email: this.form.email,
-                            subject: this.form.subject,
-                            message: this.form.message
-                        })
-                    });
-                    const data = await res.json();
-                    if (res.ok && data.success) {
-                        this.step = 'otp';
-                        this.startTimer();
-                    } else {
-                        this.errorMessage = data.message || 'Failed to send verification code. Please check your inputs.';
-                    }
-                } catch (e) {
-                    this.errorMessage = 'An unexpected network error occurred. Please try again.';
-                } finally {
-                    this.loading = false;
-                }
-            },
-            async resendOtp() {
-                if (!this.canResend) return;
-                this.errorMessage = '';
-                this.loading = true;
-                try {
-                    const res = await fetch('{{ route('contact.resend-otp') }}', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                            'Accept': 'application/json'
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start" x-data="{
+                step: 'form', // 'form', 'otp', 'success'
+                loading: false,
+                errorMessage: '',
+                successMessage: '',
+                timer: 60,
+                timerInterval: null,
+                canResend: false,
+                form: {
+                    name: '{{ old('name', auth()->user()?->name ?? '') }}',
+                    email: '{{ old('email', auth()->user()?->email ?? '') }}',
+                    subject: '',
+                    message: '',
+                    otp: ''
+                },
+                startTimer() {
+                    this.timer = 60;
+                    this.canResend = false;
+                    if (this.timerInterval) clearInterval(this.timerInterval);
+                    this.timerInterval = setInterval(() => {
+                        if (this.timer > 0) {
+                            this.timer--;
+                        } else {
+                            this.canResend = true;
+                            clearInterval(this.timerInterval);
                         }
-                    });
-                    const data = await res.json();
-                    if (res.ok && data.success) {
-                        this.startTimer();
-                    } else {
-                        this.errorMessage = data.message || 'Failed to resend code.';
+                    }, 1000);
+                },
+                async requestOtp() {
+                    this.errorMessage = '';
+                    if (!this.form.name.trim() || !this.form.email.trim() || !this.form.subject.trim() || !this.form.message.trim()) {
+                        this.errorMessage = 'Please complete all required fields.';
+                        return;
                     }
-                } catch (e) {
-                    this.errorMessage = 'Failed to resend verification code.';
-                } finally {
-                    this.loading = false;
-                }
-            },
-            async submitInquiry() {
-                this.errorMessage = '';
-                if (!this.form.otp || this.form.otp.trim().length !== 6) {
-                    this.errorMessage = 'Please enter the complete 6-digit code.';
-                    return;
-                }
-                this.loading = true;
-                try {
-                    const res = await fetch('{{ route('contact.submit') }}', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify({
-                            otp: this.form.otp
-                        })
-                    });
-                    const data = await res.json();
-                    if (res.ok && data.success) {
-                        this.step = 'success';
-                        this.successMessage = data.message || 'Thank you! Your inquiry has been sent.';
-                    } else {
-                        this.errorMessage = data.message || 'Invalid verification code.';
+                    this.loading = true;
+                    try {
+                        const res = await fetch('{{ route('contact.send-otp') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                name: this.form.name,
+                                email: this.form.email,
+                                subject: this.form.subject,
+                                message: this.form.message
+                            })
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.success) {
+                            this.step = 'otp';
+                            this.startTimer();
+                        } else {
+                            this.errorMessage = data.message || 'Failed to send verification code. Please check your inputs.';
+                        }
+                    } catch (e) {
+                        this.errorMessage = 'An unexpected network error occurred. Please try again.';
+                    } finally {
+                        this.loading = false;
                     }
-                } catch (e) {
-                    this.errorMessage = 'Verification failed. Please try again.';
-                } finally {
-                    this.loading = false;
+                },
+                async resendOtp() {
+                    if (!this.canResend) return;
+                    this.errorMessage = '';
+                    this.loading = true;
+                    try {
+                        const res = await fetch('{{ route('contact.resend-otp') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                'Accept': 'application/json'
+                            }
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.success) {
+                            this.startTimer();
+                        } else {
+                            this.errorMessage = data.message || 'Failed to resend code.';
+                        }
+                    } catch (e) {
+                        this.errorMessage = 'Failed to resend verification code.';
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+                async submitInquiry() {
+                    this.errorMessage = '';
+                    if (!this.form.otp || this.form.otp.trim().length !== 6) {
+                        this.errorMessage = 'Please enter the complete 6-digit code.';
+                        return;
+                    }
+                    this.loading = true;
+                    try {
+                        const res = await fetch('{{ route('contact.submit') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify({
+                                otp: this.form.otp
+                            })
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.success) {
+                            this.step = 'success';
+                            this.successMessage = data.message || 'Thank you! Your inquiry has been sent.';
+                        } else {
+                            this.errorMessage = data.message || 'Invalid verification code.';
+                        }
+                    } catch (e) {
+                        this.errorMessage = 'Verification failed. Please try again.';
+                    } finally {
+                        this.loading = false;
+                    }
                 }
-            }
-        }">
+            }">
 
-            {{-- Left: Contact Info Cards --}}
-            <div class="lg:col-span-5 space-y-6">
-                <div class="bg-white/15 backdrop-blur-md rounded-3xl border border-white/25 p-6 sm:p-8 shadow-2xl space-y-6 text-white">
-                    <h3 class="font-extrabold text-lg text-white border-b border-white/15 pb-4">
-                        Contact Information
-                    </h3>
+                {{-- Left: Contact Info Cards --}}
+                <div class="lg:col-span-5 space-y-6">
+                    <div
+                        class="bg-white/15 backdrop-blur-md rounded-xl lg:rounded-3xl border border-white/25 p-6 sm:p-8 shadow-2xl space-y-6 text-white">
+                        <h3 class="font-extrabold text-lg text-white border-b border-white/15 pb-4">
+                            Contact Information
+                        </h3>
 
-                    {{-- Email Support --}}
-                    <div class="flex items-start gap-4">
+                        {{-- Email Support --}}
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Email Inquiries</h4>
+                                <p class="text-xs text-pink-50/90 mt-0.5">
+                                    {{ $settings['contact_email'] ?? 'hello@glowcare.com' }}</p>
+                                <p class="text-[11px] text-pink-300 font-medium mt-1">Typical reply within 2 hours</p>
+                            </div>
+                        </div>
+
+                        {{-- Phone / WhatsApp --}}
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Call &amp; WhatsApp Support</h4>
+                                <p class="text-xs text-pink-50/90 mt-0.5">
+                                    {{ $settings['contact_phone'] ?? '+880 1700-000000' }}
+                                </p>
+                                <p class="text-[11px] text-white/70 mt-0.5">Mon - Sat: 9:00 AM - 9:00 PM</p>
+                            </div>
+                        </div>
+
+                        {{-- Address --}}
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-white">Flagship Studio</h4>
+                                <p class="text-xs text-pink-50/90 mt-0.5 leading-relaxed">
+                                    {{ $settings['contact_address'] ?? 'Gulshan-2, Dhaka, Bangladesh' }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Trust Promise Card --}}
+                    <div
+                        class="rounded-xl p-6 lg:rounded-3xl text-white shadow-xl bg-[#e1276f]/45 backdrop-blur-md border border-pink-300/35">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">✨</span>
+                            <div>
+                                <h4 class="font-extrabold text-sm sm:text-base">Guaranteed Authentic Beauty</h4>
+                                <p class="text-xs text-pink-50/90 mt-0.5 leading-relaxed">
+                                    Every formula is dermatologically verified, 100% genuine, and stored in
+                                    climate-controlled
+                                    facilities.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Right: Interactive Contact Form --}}
+                <div
+                    class="lg:col-span-7 bg-white/15 backdrop-blur-md rounded-xl lg:rounded-3xl border border-white/25 p-6 sm:p-10 shadow-2xl relative overflow-hidden text-white">
+                    {{-- Error banner --}}
+                    <div x-show="errorMessage" x-cloak x-transition
+                        class="mb-6 p-4 rounded-2xl bg-red-950/60 backdrop-blur-sm border border-red-400/40 text-red-100 text-xs flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-4 h-4 shrink-0 text-red-300" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            <span x-text="errorMessage"></span>
+                        </div>
+                        <button type="button" @click="errorMessage = ''"
+                            class="text-red-200 hover:text-white font-bold ml-2">&times;</button>
+                    </div>
+
+                    {{-- STEP 1: FORM INPUTS --}}
+                    <div x-show="step === 'form'" x-transition>
+                        <form @submit.prevent="requestOtp()" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                {{-- Name --}}
+                                <div>
+                                    <label class="block text-xs font-bold text-white/95 mb-1.5">Your Name <span
+                                            class="text-pink-300">*</span></label>
+                                    <input type="text" x-model="form.name" required placeholder="Jane Doe"
+                                        class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
+                                </div>
+
+                                {{-- Email --}}
+                                <div>
+                                    <label class="block text-xs font-bold text-white/95 mb-1.5">Email Address <span
+                                            class="text-pink-300">*</span></label>
+                                    <input type="email" x-model="form.email" required placeholder="jane@example.com"
+                                        class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
+                                </div>
+                            </div>
+
+                            {{-- Subject --}}
+                            <div>
+                                <label class="block text-xs font-bold text-white/95 mb-1.5">Subject <span
+                                        class="text-pink-300">*</span></label>
+                                <input type="text" x-model="form.subject" required
+                                    placeholder="Question about my skin type or order"
+                                    class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
+                            </div>
+
+                            {{-- Message --}}
+                            <div>
+                                <label class="block text-xs font-bold text-white/95 mb-1.5">Your Message <span
+                                        class="text-pink-300">*</span></label>
+                                <textarea x-model="form.message" rows="4" required placeholder="How can our beauty consultants help you today?"
+                                    class="w-full bg-white/15 border border-white/25 rounded-xl p-4 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition"></textarea>
+                            </div>
+
+                            {{-- Submit Button --}}
+                            <div>
+                                <button type="submit" :disabled="loading"
+                                    class="w-full bg-[#ff1475] hover:bg-[#e00062] active:scale-95 disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-full text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-950/30 hover:shadow-pink-950/40 transition-all">
+                                    <span x-show="!loading">Send Message &rarr;</span>
+                                    <span x-show="loading" class="inline-flex items-center gap-2">
+                                        <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10"
+                                                stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z">
+                                            </path>
+                                        </svg>
+                                        <span>Sending Code...</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    {{-- STEP 2: OTP VERIFICATION --}}
+                    <div x-show="step === 'otp'" x-cloak x-transition class="space-y-6 text-center py-4">
                         <div
-                            class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            class="w-14 h-14 rounded-full bg-white/15 text-pink-200 flex items-center justify-center mx-auto border border-white/25">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
                         </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-white">Email Inquiries</h4>
-                            <p class="text-xs text-pink-50/90 mt-0.5">
-                                {{ $settings['contact_email'] ?? 'hello@glowcare.com' }}</p>
-                            <p class="text-[11px] text-pink-300 font-medium mt-1">Typical reply within 2 hours</p>
-                        </div>
-                    </div>
 
-                    {{-- Phone / WhatsApp --}}
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-                            </svg>
-                        </div>
                         <div>
-                            <h4 class="font-bold text-sm text-white">Call &amp; WhatsApp Support</h4>
-                            <p class="text-xs text-pink-50/90 mt-0.5">{{ $settings['contact_phone'] ?? '+880 1700-000000' }}
-                            </p>
-                            <p class="text-[11px] text-white/70 mt-0.5">Mon - Sat: 9:00 AM - 9:00 PM</p>
-                        </div>
-                    </div>
-
-                    {{-- Address --}}
-                    <div class="flex items-start gap-4">
-                        <div
-                            class="w-11 h-11 rounded-2xl bg-white/15 text-pink-200 flex items-center justify-center shrink-0 border border-white/25">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-sm text-white">Flagship Studio</h4>
-                            <p class="text-xs text-pink-50/90 mt-0.5 leading-relaxed">
-                                {{ $settings['contact_address'] ?? 'Gulshan-2, Dhaka, Bangladesh' }}</p>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Trust Promise Card --}}
-                <div class="rounded-3xl p-6 text-white shadow-xl bg-[#e1276f]/45 backdrop-blur-md border border-pink-300/35">
-                    <div class="flex items-center gap-3">
-                        <span class="text-2xl">✨</span>
-                        <div>
-                            <h4 class="font-extrabold text-sm sm:text-base">Guaranteed Authentic Beauty</h4>
-                            <p class="text-xs text-pink-50/90 mt-0.5 leading-relaxed">
-                                Every formula is dermatologically verified, 100% genuine, and stored in climate-controlled
-                                facilities.
+                            <h4 class="font-extrabold text-xl text-white">Verify Your Email</h4>
+                            <p class="text-xs text-pink-50/90 mt-1 max-w-sm mx-auto">
+                                We sent a 6-digit verification code to <span class="font-semibold text-white"
+                                    x-text="form.email"></span>.
                             </p>
                         </div>
-                    </div>
-                </div>
-            </div>
 
-            {{-- Right: Interactive Contact Form --}}
-            <div
-                class="lg:col-span-7 bg-white/15 backdrop-blur-md rounded-3xl border border-white/25 p-6 sm:p-10 shadow-2xl relative overflow-hidden text-white">
-                {{-- Error banner --}}
-                <div x-show="errorMessage" x-cloak x-transition
-                    class="mb-6 p-4 rounded-2xl bg-red-950/60 backdrop-blur-sm border border-red-400/40 text-red-100 text-xs flex items-center justify-between">
-                    <div class="flex items-center gap-2">
-                        <svg class="w-4 h-4 shrink-0 text-red-300" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd"
-                                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                                clip-rule="evenodd" />
-                        </svg>
-                        <span x-text="errorMessage"></span>
-                    </div>
-                    <button type="button" @click="errorMessage = ''"
-                        class="text-red-200 hover:text-white font-bold ml-2">&times;</button>
-                </div>
-
-                {{-- STEP 1: FORM INPUTS --}}
-                <div x-show="step === 'form'" x-transition>
-                    <form @submit.prevent="requestOtp()" class="space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            {{-- Name --}}
-                            <div>
-                                <label class="block text-xs font-bold text-white/95 mb-1.5">Your Name <span
-                                        class="text-pink-300">*</span></label>
-                                <input type="text" x-model="form.name" required placeholder="Jane Doe"
-                                    class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
-                            </div>
-
-                            {{-- Email --}}
-                            <div>
-                                <label class="block text-xs font-bold text-white/95 mb-1.5">Email Address <span
-                                        class="text-pink-300">*</span></label>
-                                <input type="email" x-model="form.email" required placeholder="jane@example.com"
-                                    class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
-                            </div>
+                        <div class="max-w-xs mx-auto">
+                            <input type="text" x-model="form.otp" maxlength="6" placeholder="123456"
+                                class="w-full text-center tracking-[0.5em] font-mono text-xl sm:text-2xl font-bold bg-white/15 border border-white/30 text-white placeholder-white/50 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-pink-400 transition">
                         </div>
 
-                        {{-- Subject --}}
-                        <div>
-                            <label class="block text-xs font-bold text-white/95 mb-1.5">Subject <span
-                                    class="text-pink-300">*</span></label>
-                            <input type="text" x-model="form.subject" required
-                                placeholder="Question about my skin type or order"
-                                class="w-full bg-white/15 border border-white/25 rounded-xl px-4 py-3 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition">
-                        </div>
-
-                        {{-- Message --}}
-                        <div>
-                            <label class="block text-xs font-bold text-white/95 mb-1.5">Your Message <span
-                                    class="text-pink-300">*</span></label>
-                            <textarea x-model="form.message" rows="4" required placeholder="How can our beauty consultants help you today?"
-                                class="w-full bg-white/15 border border-white/25 rounded-xl p-4 text-xs sm:text-sm text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-pink-400 focus:bg-white/20 transition"></textarea>
-                        </div>
-
-                        {{-- Submit Button --}}
-                        <div>
-                            <button type="submit" :disabled="loading"
-                                class="w-full bg-[#ff1475] hover:bg-[#e00062] active:scale-95 disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-full text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-950/30 hover:shadow-pink-950/40 transition-all">
-                                <span x-show="!loading">Send Message &rarr;</span>
-                                <span x-show="loading" class="inline-flex items-center gap-2">
-                                    <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-                                        <circle class="opacity-25" cx="12" cy="12" r="10"
-                                            stroke="currentColor" stroke-width="4"></circle>
-                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                                    </svg>
-                                    <span>Sending Code...</span>
-                                </span>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button type="button" @click="submitInquiry()" :disabled="loading"
+                                class="w-full sm:w-auto bg-[#ff1475] hover:bg-[#e00062] active:scale-95 disabled:opacity-60 text-white font-bold py-3 px-8 rounded-full text-sm shadow-md transition-all">
+                                <span x-show="!loading">Verify &amp; Submit</span>
+                                <span x-show="loading">Verifying...</span>
+                            </button>
+                            <button type="button" @click="resendOtp()" :disabled="!canResend || loading"
+                                class="text-xs font-semibold text-pink-300 hover:underline disabled:opacity-50">
+                                <span x-show="!canResend" x-text="'Resend code in ' + timer + 's'"></span>
+                                <span x-show="canResend">Resend Code</span>
                             </button>
                         </div>
-                    </form>
-                </div>
-
-                {{-- STEP 2: OTP VERIFICATION --}}
-                <div x-show="step === 'otp'" x-cloak x-transition class="space-y-6 text-center py-4">
-                    <div
-                        class="w-14 h-14 rounded-full bg-white/15 text-pink-200 flex items-center justify-center mx-auto border border-white/25">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
                     </div>
 
-                    <div>
-                        <h4 class="font-extrabold text-xl text-white">Verify Your Email</h4>
-                        <p class="text-xs text-pink-50/90 mt-1 max-w-sm mx-auto">
-                            We sent a 6-digit verification code to <span class="font-semibold text-white"
-                                x-text="form.email"></span>.
+                    {{-- STEP 3: SUCCESS CONFIRMATION --}}
+                    <div x-show="step === 'success'" x-cloak x-transition class="text-center py-8 space-y-4">
+                        <div
+                            class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center mx-auto border border-emerald-400/35 shadow-sm">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                                    d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <h4 class="font-extrabold text-2xl text-white">Message Received!</h4>
+                        <p class="text-xs sm:text-sm text-pink-50/90 max-w-md mx-auto leading-relaxed"
+                            x-text="successMessage">
                         </p>
-                    </div>
-
-                    <div class="max-w-xs mx-auto">
-                        <input type="text" x-model="form.otp" maxlength="6" placeholder="123456"
-                            class="w-full text-center tracking-[0.5em] font-mono text-xl sm:text-2xl font-bold bg-white/15 border border-white/30 text-white placeholder-white/50 rounded-2xl py-3 px-4 focus:outline-none focus:ring-2 focus:ring-pink-400 transition">
-                    </div>
-
-                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-                        <button type="button" @click="submitInquiry()" :disabled="loading"
-                            class="w-full sm:w-auto bg-[#ff1475] hover:bg-[#e00062] active:scale-95 disabled:opacity-60 text-white font-bold py-3 px-8 rounded-full text-sm shadow-md transition-all">
-                            <span x-show="!loading">Verify &amp; Submit</span>
-                            <span x-show="loading">Verifying...</span>
-                        </button>
-                        <button type="button" @click="resendOtp()" :disabled="!canResend || loading"
-                            class="text-xs font-semibold text-pink-300 hover:underline disabled:opacity-50">
-                            <span x-show="!canResend" x-text="'Resend code in ' + timer + 's'"></span>
-                            <span x-show="canResend">Resend Code</span>
-                        </button>
-                    </div>
-                </div>
-
-                {{-- STEP 3: SUCCESS CONFIRMATION --}}
-                <div x-show="step === 'success'" x-cloak x-transition class="text-center py-8 space-y-4">
-                    <div
-                        class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center mx-auto border border-emerald-400/35 shadow-sm">
-                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                        </svg>
-                    </div>
-                    <h4 class="font-extrabold text-2xl text-white">Message Received!</h4>
-                    <p class="text-xs sm:text-sm text-pink-50/90 max-w-md mx-auto leading-relaxed" x-text="successMessage">
-                    </p>
-                    <div class="pt-4">
-                        <button type="button"
-                            @click="step = 'form'; form.subject = ''; form.message = ''; form.otp = '';"
-                            class="inline-flex items-center gap-2 bg-white/20 text-white hover:bg-white/30 border border-white/25 font-bold px-6 py-2.5 rounded-full text-xs transition">
-                            <span>Send Another Message</span>
-                        </button>
+                        <div class="pt-4">
+                            <button type="button"
+                                @click="step = 'form'; form.subject = ''; form.message = ''; form.otp = '';"
+                                class="inline-flex items-center gap-2 bg-white/20 text-white hover:bg-white/30 border border-white/25 font-bold px-6 py-2.5 rounded-full text-xs transition">
+                                <span>Send Another Message</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
         </div>
     </section>
 
@@ -1308,7 +1327,7 @@
      ═══════════════════════════════════════════════════════════════════ --}}
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14 pb-16">
         <div
-            class="bg-[#fff2f6] rounded-2xl sm:rounded-3xl border border-pink-100 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 shadow-sm">
+            class="bg-[#fff2f6] rounded-2xl sm:rounded-3xl border border-pink-100 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-4 gap-6 sm:gap-8 shadow-sm">
             {{-- Item 1: Secure Payments --}}
             <div class="flex items-center gap-3.5">
                 <div

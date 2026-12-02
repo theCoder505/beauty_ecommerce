@@ -74,7 +74,7 @@
             @if (!empty($settings['site_logo']))
                 <img src="{{ asset('storage/' . $settings['site_logo']) }}"
                     alt="{{ $siteName }}"
-                    class="max-h-9 sm:max-h-12 w-auto max-w-[130px] sm:max-w-[200px] object-contain transition-transform group-hover:scale-105 brightness-0 invert-100">
+                    class="max-h-9 sm:max-h-12 w-auto max-w-32.5 sm:max-w-50 object-contain transition-transform group-hover:scale-105 brightness-0 invert-100">
             @elseif (!empty($settings['site_icon']))
                 <div class="flex items-center gap-2 min-w-0">
                     <img src="{{ asset('storage/' . $settings['site_icon']) }}"
@@ -453,7 +453,7 @@
                 </a>
                 <a href="{{ route('contact') }}" @click="mobileMoreOpen = false"
                     class="flex items-center gap-2.5 p-3 rounded-2xl {{ $isContact ? 'bg-pink-50 text-[#e1276f] border border-pink-200' : 'bg-[#fff8fa] text-gray-700 hover:text-[#e1276f] border border-pink-100' }}">
-                    <span>💬</span><span>Contact & FAQs</span>
+                    <span>💬</span><span>Contact</span>
                 </a>
                 <a href="{{ route('cart.index') }}" @click="mobileMoreOpen = false"
                     class="flex items-center gap-2.5 p-3 rounded-2xl {{ request()->routeIs('cart.*') ? 'bg-pink-50 text-[#e1276f] border border-pink-200' : 'bg-[#fff8fa] text-gray-700 hover:text-[#e1276f] border border-pink-100' }}">
@@ -462,7 +462,7 @@
                 @auth
                     <a href="{{ route('user.dashboard') }}" @click="mobileMoreOpen = false"
                         class="flex items-center gap-2.5 p-3 rounded-2xl bg-[#ff1475] text-white shadow-sm">
-                        <span>✨</span><span>My Dashboard</span>
+                        <span>✨</span><span>Dashboard</span>
                     </a>
                 @else
                     <a href="{{ route('login') }}" @click="mobileMoreOpen = false"

@@ -34,7 +34,7 @@
                 {{-- Movable Zoom Lens over image on desktop --}}
                 <div x-show="zoomed"
                      x-cloak
-                     class="hidden lg:block absolute w-[140px] h-[140px] bg-pink-500/20 border-2 border-pink-500/70 rounded-xl pointer-events-none shadow-md backdrop-blur-[1px]"
+                     class="hidden lg:block absolute w-35 h-35 bg-pink-500/20 border-2 border-pink-500/70 rounded-xl pointer-events-none shadow-md backdrop-blur-[1px]"
                      :style="'left: ' + lensX + 'px; top: ' + lensY + 'px;' + (zoomed ? '' : ' display: none;')">
                 </div>
 
@@ -113,7 +113,7 @@
                 <div class="flex items-center gap-1">
                     @for($i = 1; $i <= 5; $i++)<svg class="w-4 h-4 {{ $i <= round($avg) ? 'text-amber-400' : 'text-gray-200 dark:text-gray-600' }} fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>@endfor
                 </div>
-                <span class="text-sm text-gray-500">{{ $avg }} ({{ $count }} reviews)</span>
+                <span class="text-sm text-gray-500">{{ $avg }} ({{ $count }})</span>
                 <span class="text-gray-300">|</span>
                 <span class="text-sm {{ $product->stock > 0 ? 'text-green-600' : 'text-red-500' }} font-semibold">
                     {{ $product->stock > 0 ? 'In Stock (' . $product->stock . ')' : 'Out of Stock' }}
@@ -129,7 +129,7 @@
                 @endif
             </div>
 
-            {{-- Add to Cart & Buy Now (JS Ajax with + - quantity div and Swal alert) --}}
+            {{-- Add Cart & Buy Now (JS Ajax with + - quantity div and Swal alert) --}}
             @if($product->stock > 0)
             @php
                 $productSizes  = $product->sizes;
@@ -289,7 +289,7 @@
                         </button>
                     </div>
 
-                    {{-- Add to Cart Button with JS action and loader --}}
+                    {{-- Add Cart Button with JS action and loader --}}
                     <button type="button"
                             @click="addToCart()"
                             :disabled="loading || buyLoading || maxStock <= 0"
@@ -547,7 +547,7 @@
                             <template x-for="(imgItem, imgIdx) in activeReview.images" :key="imgIdx">
                                 <button type="button" 
                                         @click="selectImage(imgIdx)"
-                                        class="relative rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 w-14 h-14"
+                                        class="relative rounded-xl overflow-hidden border-2 transition-all shrink-0 w-14 h-14"
                                         :class="activeIndex === imgIdx ? 'border-pink-600 ring-2 ring-pink-500/30' : 'border-transparent opacity-60 hover:opacity-100'">
                                     <img :src="imgItem.url" class="w-full h-full object-cover">
                                 </button>
@@ -563,7 +563,7 @@
     @if($relatedProducts->isNotEmpty())
     <div class="mt-16">
         <h2 class="font-serif text-2xl font-bold text-gray-900 dark:text-white mb-8">You may also like</h2>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 lg:gap-4">
             @foreach($relatedProducts as $rp)
             @include('users.partials.product-card', ['product' => $rp, 'currency' => $currency])
             @endforeach

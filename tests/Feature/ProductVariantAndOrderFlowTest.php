@@ -308,7 +308,7 @@ class ProductVariantAndOrderFlowTest extends TestCase
             'is_available' => true,
         ]);
 
-        // Add to cart with valid options
+        // Add Cart with valid options
         $cartResponse = $this->actingAs($this->user)
             ->postJson(route('cart.add'), [
                 'product_id' => $product->id,

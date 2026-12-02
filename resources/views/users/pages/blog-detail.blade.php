@@ -13,11 +13,10 @@
     <h1 class="font-serif text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mt-2 leading-tight">{{ $post->title }}</h1>
     <div class="flex items-center gap-4 mt-4 text-sm text-gray-500">
         <span>{{ $post->published_at?->format('M j, Y') }}</span>
-        <span>{{ $post->views_count }} views</span>
     </div>
 
     @if($post->cover_image)
-    <div class="mt-8 rounded-2xl overflow-hidden aspect-2/1 bg-pink-50 dark:bg-gray-800 shadow-xs">
+    <div class="mt-8 rounded overflow-hidden aspect-2/1 bg-pink-50 dark:bg-gray-800 shadow-xs">
         <img src="{{ $post->cover_image_url }}" alt="{{ $post->title }}" class="w-full h-full object-cover">
     </div>
     @endif
