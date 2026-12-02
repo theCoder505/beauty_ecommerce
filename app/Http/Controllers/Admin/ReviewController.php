@@ -17,7 +17,7 @@ class ReviewController extends Controller
 
     public function index(Request $request): View
     {
-        $query = Review::with(['user', 'product'])
+        $query = Review::with(['user', 'product', 'images'])
             ->withCount('images');
 
         if ($request->filled('status')) {

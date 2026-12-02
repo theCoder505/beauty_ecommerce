@@ -164,7 +164,65 @@ window.toggleWishlist = async function(productId, buttonEl = null) {
     if (!productId) return;
 
     if (buttonEl && buttonEl.dataset.loading === 'true') return;
-    if (buttonEl) buttonEl.dataset.loading = 'true';
+
+    let originalHtml = '';
+    let buttonRestored = false;
+    const restoreButton = () => {
+        if (buttonEl && !buttonRestored) {
+            buttonEl.innerHTML = originalHtml;
+            buttonRestored = true;
+        }
+    };
+
+    if (buttonEl) {
+        buttonEl.dataset.loading = 'true';
+        buttonEl.disabled = true;
+        originalHtml = buttonEl.innerHTML;
+        const existingSvg = buttonEl.querySelector('svg');
+        const sizeClass = existingSvg?.classList.contains('w-6') ? 'w-6 h-6' : 'w-4 h-4';
+        buttonEl.innerHTML = `
+            <svg class="animate-spin ${sizeClass} text-[#e1276f]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+        `;
+    }
+
+    const isWishlistPage = Boolean(buttonEl?.closest('#wishlist-grid')) || window.location.pathname.includes('/wishlist');
+    const wishlistCards = isWishlistPage
+        ? Array.from(new Set(document.querySelectorAll(`#wishlist-grid [data-product-id="${productId}"], #wishlist-grid #product-card-${productId}`)))
+        : [];
+    const cardLoaders = [];
+    let keepRemovedCardState = false;
+
+    wishlistCards.forEach(card => {
+        if (!card.style.position && getComputedStyle(card).position === 'static') {
+            card.style.position = 'relative';
+        }
+        card.setAttribute('aria-busy', 'true');
+        card.style.pointerEvents = 'none';
+
+        const overlay = document.createElement('div');
+        overlay.setAttribute('data-wishlist-loader', 'true');
+        overlay.className = 'absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 rounded-xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-[2px]';
+        overlay.innerHTML = `
+            <svg class="animate-spin h-7 w-7 text-[#e1276f]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span class="text-xs font-semibold text-gray-700 dark:text-gray-200">Removing...</span>
+        `;
+        card.appendChild(overlay);
+        cardLoaders.push({ card, overlay });
+    });
+
+    const clearCardLoaders = () => {
+        cardLoaders.forEach(({ card, overlay }) => {
+            overlay.remove();
+            card.removeAttribute('aria-busy');
+            card.style.pointerEvents = '';
+        });
+    };
 
     try {
         const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
@@ -219,6 +277,8 @@ window.toggleWishlist = async function(productId, buttonEl = null) {
         const data = await response.json();
 
         if (response.ok && typeof data.wishlisted !== 'undefined') {
+            restoreButton();
+
             // Update button visual state
             if (buttonEl) {
                 const icon = buttonEl.querySelector('svg');
@@ -230,7 +290,7 @@ window.toggleWishlist = async function(productId, buttonEl = null) {
                         icon.classList.add('fill-current');
                     }
                 } else {
-                    buttonEl.classList.remove('text-red-500');
+                    buttonEl.classList.remove('text-red-500', 'text-[#e1276f]');
                     buttonEl.classList.add('text-gray-400');
                     buttonEl.setAttribute('title', 'Add to wishlist');
                     if (icon) {
@@ -249,7 +309,7 @@ window.toggleWishlist = async function(productId, buttonEl = null) {
                         btn.setAttribute('title', 'Remove from wishlist');
                         if (icon) icon.classList.add('fill-current');
                     } else {
-                        btn.classList.remove('text-red-500');
+                        btn.classList.remove('text-red-500', 'text-[#e1276f]');
                         btn.classList.add('text-gray-400');
                         btn.setAttribute('title', 'Add to wishlist');
                         if (icon) icon.classList.remove('fill-current');
@@ -274,6 +334,7 @@ window.toggleWishlist = async function(productId, buttonEl = null) {
                 targetCards.forEach(card => {
                     const grid = card.closest('#wishlist-grid') || (window.location.pathname.includes('/wishlist') ? card.parentElement : null);
                     if (grid) {
+                        keepRemovedCardState = true;
                         // Smooth removal animation: scale down + fade + slide up
                         card.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
                         card.style.transform = 'scale(0.85) translateY(-12px)';
@@ -315,6 +376,8 @@ window.toggleWishlist = async function(productId, buttonEl = null) {
                     data.wishlisted ? 'success' : 'info'
                 );
             }
+        } else if (window.toast) {
+            window.toast(data.message || 'Could not update wishlist.', 'error');
         }
     } catch (err) {
         console.error('AJAX wishlist toggle failed:', err);
@@ -322,7 +385,14 @@ window.toggleWishlist = async function(productId, buttonEl = null) {
             window.toast('Could not update wishlist.', 'error');
         }
     } finally {
-        if (buttonEl) buttonEl.dataset.loading = 'false';
+        restoreButton();
+        if (!keepRemovedCardState) {
+            clearCardLoaders();
+        }
+        if (buttonEl) {
+            buttonEl.dataset.loading = 'false';
+            buttonEl.disabled = false;
+        }
     }
 };
 
