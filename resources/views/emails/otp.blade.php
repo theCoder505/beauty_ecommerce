@@ -84,7 +84,7 @@ Your verification code is {{ $otp }}. Valid for {{ $expiryMinutes ?? 10 }} minut
     <tr>
         <td align="center" style="padding-bottom: 10px;">
             <a href="{{ $siteUrl ?? url('/') }}" target="_blank" style="display: inline-block; background: linear-gradient(135deg, #15803D 0%, #166534 100%); color: #FFFFFF; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; padding: 14px 32px; border-radius: 50px; box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28);">
-                Discover GlowHaus Boutique &rarr;
+                Discover Us &rarr;
             </a>
         </td>
     </tr>

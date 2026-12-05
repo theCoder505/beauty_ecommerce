@@ -351,12 +351,18 @@
                             class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition">
                             Dashboard
                         </a>
-                        <form method="POST" action="{{ route('logout') }}">@csrf
-                            <button type="submit"
-                                class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition">
-                                Sign Out
-                            </button>
-                        </form>
+                        <a href="{{ route('user.orders') }}"
+                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition">
+                            Orders
+                        </a>
+                        <a href="{{ route('wishlist.index') }}"
+                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition">
+                            Wishlist
+                        </a>
+                        <a href="{{ route('user.notifications') }}"
+                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition">
+                            Notifications
+                        </a>
                     </div>
                 </div>
             @else

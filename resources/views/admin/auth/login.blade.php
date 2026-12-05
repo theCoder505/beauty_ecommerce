@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Login – GlowHaus</title>
+<html lang="en" class="scroll-smooth"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin Login – {{ $brandname ?? 'GlowHaus' }}</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
 @vite(['resources/css/app.css', 'resources/js/app.js'])</head>
 <body class="font-sans bg-gray-900 antialiased min-h-screen flex items-center justify-center py-12 px-4">
 <div class="w-full max-w-md">
-    <div class="text-center mb-8"><span class="font-serif font-bold text-2xl text-brand-400">✦ GlowHaus</span><p class="text-gray-400 text-sm mt-2">Admin Panel</p></div>
+    <div class="text-center mb-8"><span class="font-serif font-bold text-2xl text-brand-400">✦ {{ $brandname ?? 'GlowHaus' }}</span><p class="text-gray-400 text-sm mt-2">Admin Panel</p></div>
     <div class="bg-gray-800 rounded-2xl shadow-xl p-8 border border-gray-700">
         @if(isset($errors) && $errors->any())<div class="bg-red-900/30 border border-red-800 text-red-400 rounded-xl px-4 py-3 mb-5 text-sm">@foreach($errors->all() as $e)<p>{{ $e }}</p>@endforeach</div>@endif
         <form method="POST" action="{{ route('admin.login.post') }}" class="space-y-5" x-data="{ loading: false }" @submit="if ($el.checkValidity()) { loading = true; }">@csrf

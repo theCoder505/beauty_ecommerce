@@ -160,7 +160,7 @@
                             <form method="POST" action="{{ route('notifications.read', $n->id) }}" class="inline">
                                 @csrf
                                 <input type="hidden" name="redirect" value="1">
-                                <button type="submit" class="notification-message-btn inline-flex items-center gap-1 text-xs text-[#e1276f] dark:text-pink-400 hover:text-[#c2185b] dark:hover:text-pink-300 transition {{ $isUnread ? 'font-semibold' : '' }}"
+                                <button type="submit" class="notification-message-btn inline-flex items-center gap-1 text-xs text-[#e1276f] dark:text-pink-400 hover:text-[#c2185b] dark:hover:text-pink-300 transition text-left {{ $isUnread ? 'font-semibold' : '' }}"
                                         :class="isUnread ? 'font-semibold' : ''">
                                     <span>{{ $message }}</span>
                                 </button>

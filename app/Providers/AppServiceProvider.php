@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Setting;
 use App\Services\CacheSessionService;
 use App\Services\SettingService;
 use Illuminate\Auth\Events\Login;
@@ -13,6 +14,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\View\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,6 +41,9 @@ class AppServiceProvider extends ServiceProvider
                 $app['config']['session.lifetime']
             );
         });
+
+        $brandname = Setting::where('key', 'site_name')->value('value');
+        view()->share('brandname', $brandname);
 
         // Keep session in cache on login for web users; keep for 6 months and renew daily on activity
         // Admin panel uses standard session login only, not cache-based login
