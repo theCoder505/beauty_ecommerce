@@ -243,8 +243,8 @@
                                     @endif
                                 @endif
                                 <a href="{{ route('admin.orders.show', $order) }}"
-                                   class="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold text-[11px] transition">
-                                    View Details →
+                                   class="px-2.5 py-1 rounded-lg block bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 font-semibold text-[11px] transition">
+                                    View →
                                 </a>
                             </div>
                         </td>

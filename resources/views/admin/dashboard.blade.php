@@ -570,6 +570,126 @@
     </div>
 </div>
 
+{{-- UPCOMING DELIVERIES WIDGET --}}
+<div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden mb-8">
+    <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">
+        <div>
+            <h2 class="font-bold text-gray-900 dark:text-white text-sm flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Upcoming Deliveries</span>
+            </h2>
+            <p class="text-xs text-gray-500 mt-0.5">Orders scheduled for delivery soon</p>
+        </div>
+        <a href="{{ route('admin.orders.index') }}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">View All →</a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="text-xs text-gray-400 uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40">
+                    <th class="text-left px-5 py-3">Order #</th>
+                    <th class="text-left px-5 py-3">Customer</th>
+                    <th class="text-left px-5 py-3">Delivery Date</th>
+                    <th class="text-left px-5 py-3">Time Window</th>
+                    <th class="text-left px-5 py-3">Status</th>
+                    <th class="text-right px-5 py-3">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                @forelse($upcomingDeliveries as $order)
+                <tr class="hover:bg-gray-50/60 dark:hover:bg-gray-800/40 transition">
+                    <td class="px-5 py-3.5 font-mono text-xs">
+                        <a href="{{ route('admin.orders.show', $order) }}" class="text-brand-600 dark:text-brand-400 hover:underline font-semibold">{{ $order->order_number }}</a>
+                    </td>
+                    <td class="px-5 py-3.5 text-gray-800 dark:text-gray-200 text-xs">{{ $order->shipping_name ?? $order->user?->name ?? 'Customer' }}</td>
+                    <td class="px-5 py-3.5 text-xs">
+                        <span class="font-medium text-gray-900 dark:text-white">{{ $order->effective_delivery_date->format('M j, Y') }}</span>
+                        @if ($order->effective_delivery_date->isPast())
+                            <span class="block text-[10px] text-red-600 dark:text-red-400">Overdue</span>
+                        @elseif ($order->effective_delivery_date->isToday())
+                            <span class="block text-[10px] text-amber-600 dark:text-amber-400 font-semibold">Today</span>
+                        @elseif ($order->effective_delivery_date->diffInDays(now()) <= 2)
+                            <span class="block text-[10px] text-blue-600 dark:text-blue-400 font-semibold">Soon</span>
+                        @endif
+                    </td>
+                    <td class="px-5 py-3.5 text-gray-600 dark:text-gray-400 text-xs">{{ $order->effective_delivery_time_window }}</td>
+                    <td class="px-5 py-3.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $order->status_badge_classes }}">
+                            {{ $order->status_label }}
+                        </span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right">
+                        <a href="{{ route('admin.orders.show', $order) }}" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">View</a>
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="6" class="px-5 py-8 text-center text-xs text-gray-400">No upcoming deliveries.</td>
+                </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{-- OVERDUE DELIVERIES WIDGET --}}
+<div class="bg-white dark:bg-gray-900 rounded-2xl border border-red-200 dark:border-red-900/60 shadow-sm overflow-hidden mb-8">
+    <div class="flex items-center justify-between p-5 border-b border-red-100 dark:border-red-900/40 bg-red-50/30 dark:bg-red-950/10">
+        <div>
+            <h2 class="font-bold text-red-700 dark:text-red-400 text-sm flex items-center gap-2">
+                <svg class="w-4 h-4 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <span>Overdue Deliveries</span>
+            </h2>
+            <p class="text-xs text-red-600 dark:text-red-400 mt-0.5">Orders past their scheduled delivery date</p>
+        </div>
+        <a href="{{ route('admin.orders.index') }}" class="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">View All →</a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="text-xs text-gray-400 uppercase tracking-wide border-b border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/40">
+                    <th class="text-left px-5 py-3">Order #</th>
+                    <th class="text-left px-5 py-3">Customer</th>
+                    <th class="text-left px-5 py-3">Delivery Date</th>
+                    <th class="text-left px-5 py-3">Time Window</th>
+                    <th class="text-left px-5 py-3">Status</th>
+                    <th class="text-right px-5 py-3">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                @forelse($overdueDeliveries as $order)
+                <tr class="hover:bg-red-50/40 dark:hover:bg-red-950/20 transition">
+                    <td class="px-5 py-3.5 font-mono text-xs">
+                        <a href="{{ route('admin.orders.show', $order) }}" class="text-brand-600 dark:text-brand-400 hover:underline font-semibold">{{ $order->order_number }}</a>
+                    </td>
+                    <td class="px-5 py-3.5 text-gray-800 dark:text-gray-200 text-xs">{{ $order->shipping_name ?? $order->user?->name ?? 'Customer' }}</td>
+                    <td class="px-5 py-3.5 text-xs">
+                        <span class="font-medium text-red-600 dark:text-red-400">{{ $order->effective_delivery_date->format('M j, Y') }}</span>
+                        <span class="block text-[10px] text-red-600 dark:text-red-400 font-semibold">{{ (int) ($order->effective_delivery_date->diffInDays(now()) * -1) }} days overdue</span>
+                    </td>
+                    <td class="px-5 py-3.5 text-gray-600 dark:text-gray-400 text-xs">{{ $order->effective_delivery_time_window }}</td>
+                    <td class="px-5 py-3.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold {{ $order->status_badge_classes }}">
+                            {{ $order->status_label }}
+                        </span>
+                    </td>
+                    <td class="px-5 py-3.5 text-right">
+                        <a href="{{ route('admin.orders.show', $order) }}" class="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline">View</a>
+                    </td>
+                </tr>
+                @empty
+                <tr>
+                    <td colspan="6" class="px-5 py-8 text-center text-xs text-gray-400">No overdue deliveries.</td>
+                </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
+
 {{-- SECTION 6: RECENT ORDERS TABLE --}}
 <div class="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden mb-8">
     <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-gray-800">

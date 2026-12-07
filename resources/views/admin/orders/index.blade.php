@@ -158,6 +158,7 @@
                             <th class="px-6 py-4">Order #</th>
                             <th class="px-6 py-4">Customer</th>
                             <th class="px-6 py-4">Date</th>
+                            <th class="px-6 py-4">Delivery Deadline</th>
                             <th class="px-6 py-4">Total</th>
                             <th class="px-6 py-4">Payment</th>
                             <th class="px-6 py-4">Fraud Risk</th>
@@ -201,6 +202,21 @@
                                 <td class="px-6 py-4 text-xs text-gray-500 whitespace-nowrap">
                                     {{ $o->created_at->format('M j, Y') }}
                                     <span class="block text-gray-400">{{ $o->created_at->format('H:i') }}</span>
+                                </td>
+                                <td class="px-6 py-4 text-xs">
+                                    <div class="text-gray-900 dark:text-white font-medium">
+                                        {{ $o->effective_delivery_date->format('M j, Y') }}
+                                    </div>
+                                    <div class="text-gray-500 dark:text-gray-400">
+                                        {{ $o->effective_delivery_time_window }}
+                                    </div>
+                                    @if ($o->effective_delivery_date->isPast() && !in_array($o->status, ['delivered', 'completed', 'cancelled', 'returned', 'refunded']))
+                                        <span class="inline-block mt-1 text-[10px] font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 px-1.5 py-0.5 rounded">Overdue</span>
+                                    @elseif ($o->effective_delivery_date->isToday() && !in_array($o->status, ['delivered', 'completed', 'cancelled', 'returned', 'refunded']))
+                                        <span class="inline-block mt-1 text-[10px] font-semibold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-1.5 py-0.5 rounded">Today</span>
+                                    @elseif ($o->effective_delivery_date->diffInDays(now()) <= 2 && !in_array($o->status, ['delivered', 'completed', 'cancelled', 'returned', 'refunded']))
+                                        <span class="inline-block mt-1 text-[10px] font-semibold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-1.5 py-0.5 rounded">Soon</span>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4 font-bold text-gray-900 dark:text-white">
                                     {{ $currency }}{{ number_format($o->total, 2) }}
@@ -296,10 +312,10 @@
                 order: [
                     [2, 'desc']
                 ],
-                columnDefs: [{
-                    orderable: false,
-                    targets: [7]
-                }],
+columnDefs: [{
+                        orderable: false,
+                        targets: [8]
+                    }],
                 language: {
                     emptyTable: "No orders found matching your filters.",
                     zeroRecords: "No matching orders found.",

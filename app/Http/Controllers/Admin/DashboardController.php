@@ -20,7 +20,9 @@ class DashboardController extends Controller
         $countryStats         = $this->analytics->getCountryVisitorStats();
         $deviceStats          = $this->analytics->getDeviceStats();
         $visitorLogs          = $this->analytics->getVisitorLogs(); // All logs for client-side jQuery DataTable pagination
-        $recentOrders         = $this->analytics->recentOrders(8);
+$recentOrders         = $this->analytics->recentOrders(8);
+        $upcomingDeliveries   = $this->analytics->upcomingDeliveries(8);
+        $overdueDeliveries    = $this->analytics->overdueDeliveries(8);
         $lowStockProducts     = $this->analytics->lowStockProducts(10);
         $topSellingProducts   = $this->analytics->topSellingProducts(6);
         $mostViewedProducts   = $this->analytics->mostViewedProducts(6);
@@ -39,6 +41,8 @@ class DashboardController extends Controller
             'deviceStats',
             'visitorLogs',
             'recentOrders',
+            'upcomingDeliveries',
+            'overdueDeliveries',
             'lowStockProducts',
             'topSellingProducts',
             'mostViewedProducts',

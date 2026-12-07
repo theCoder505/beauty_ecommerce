@@ -701,7 +701,11 @@
                                 </label>
                                 <input type="date" name="delivery_date" id="delivery_date"
                                     value="{{ $order->delivery_date ? $order->delivery_date->format('Y-m-d') : '' }}"
+                                    placeholder="{{ $order->effective_delivery_date->format('Y-m-d') }}"
                                     class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                @if (!$order->delivery_date)
+                                    <p class="text-[10px] text-gray-400 mt-1">Default: {{ $order->effective_delivery_date->format('l, F j, Y') }}</p>
+                                @endif
                             </div>
                             <div>
                                 <label for="delivery_time_window"
@@ -711,8 +715,11 @@
                                 </label>
                                 <input type="text" name="delivery_time_window" id="delivery_time_window"
                                     value="{{ $order->delivery_time_window ?? '' }}"
-                                    placeholder="e.g., 9AM - 12PM"
+                                    placeholder="{{ $order->effective_delivery_time_window }}"
                                     class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                                @if (empty($order->delivery_time_window))
+                                    <p class="text-[10px] text-gray-400 mt-1">Default: {{ $order->effective_delivery_time_window }}</p>
+                                @endif
                             </div>
                         </div>
 

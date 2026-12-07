@@ -663,6 +663,56 @@ class AnalyticsService
             ->get();
     }
 
+    public function upcomingDeliveries(int $limit = 10)
+    {
+        $excludedStatuses = ['delivered', 'completed', 'cancelled', 'returned', 'refunded'];
+        
+        $driver = config('database.default');
+        $connection = DB::connection()->getDriverName();
+        
+        $dateAddExpr = match($connection) {
+            'sqlite' => "date(created_at, '+5 days')",
+            'mysql', 'mariadb' => "DATE_ADD(created_at, INTERVAL 5 DAY)",
+            'pgsql' => "created_at + INTERVAL '5 days'",
+            default => "DATE_ADD(created_at, INTERVAL 5 DAY)",
+        };
+        
+        return Order::with(['user', 'payment'])
+            ->whereNotIn('status', $excludedStatuses)
+            ->orderByRaw("COALESCE(delivery_date, {$dateAddExpr}) ASC")
+            ->limit($limit)
+            ->get();
+    }
+
+    public function overdueDeliveries(int $limit = 10)
+    {
+        $excludedStatuses = ['delivered', 'completed', 'cancelled', 'returned', 'refunded'];
+        
+        $driver = config('database.default');
+        $connection = DB::connection()->getDriverName();
+        
+        $dateAddExpr = match($connection) {
+            'sqlite' => "date(created_at, '+5 days')",
+            'mysql', 'mariadb' => "DATE_ADD(created_at, INTERVAL 5 DAY)",
+            'pgsql' => "created_at + INTERVAL '5 days'",
+            default => "DATE_ADD(created_at, INTERVAL 5 DAY)",
+        };
+        
+        $nowExpr = match($connection) {
+            'sqlite' => "date('now')",
+            'mysql', 'mariadb' => "CURDATE()",
+            'pgsql' => "CURRENT_DATE",
+            default => "CURDATE()",
+        };
+        
+        return Order::with(['user', 'payment'])
+            ->whereNotIn('status', $excludedStatuses)
+            ->whereRaw("COALESCE(delivery_date, {$dateAddExpr}) < {$nowExpr}")
+            ->orderByRaw("COALESCE(delivery_date, {$dateAddExpr}) ASC")
+            ->limit($limit)
+            ->get();
+    }
+
     public function lowStockProducts(int $threshold = 10)
     {
         return Product::with(['category'])
