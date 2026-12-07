@@ -91,6 +91,8 @@ class OrderController extends Controller
         $request->validate([
             'status'              => ['required', 'string', 'in:' . implode(',', $validStatuses)],
             'delivery_option'     => ['nullable', 'string', 'max:255'],
+            'delivery_date'       => ['nullable', 'date'],
+            'delivery_time_window'=> ['nullable', 'string', 'max:100'],
             'cancellation_reason' => ['nullable', 'string', 'max:1000'],
         ]);
 
@@ -100,6 +102,20 @@ class OrderController extends Controller
         if ($request->filled('delivery_option')) {
             $note = 'Delivery Option: ' . $request->delivery_option;
             $order->update(['shipping_title' => $request->delivery_option]);
+        }
+
+        // Handle delivery date and time window
+        $deliveryData = [];
+        if ($request->filled('delivery_date')) {
+            $deliveryData['delivery_date'] = $request->delivery_date;
+            $note = ($note ? $note . '. ' : '') . 'Delivery Date: ' . $request->delivery_date;
+        }
+        if ($request->filled('delivery_time_window')) {
+            $deliveryData['delivery_time_window'] = $request->delivery_time_window;
+            $note = ($note ? $note . '. ' : '') . 'Delivery Time: ' . $request->delivery_time_window;
+        }
+        if (!empty($deliveryData)) {
+            $order->update($deliveryData);
         }
 
         if ($request->status === 'cancelled') {

@@ -17,6 +17,7 @@ class Order extends Model
         'shipping_zip', 'shipping_country', 'shipping_latitude', 'shipping_longitude', 'notes', 'idempotency_key',
         'cancellation_reason', 'cancelled_by', 'cancelled_at',
         'fraud_risk_score', 'fraud_risk_level', 'fraud_flags',
+        'delivery_date', 'delivery_time_window',
     ];
 
     protected function casts(): array
@@ -34,6 +35,7 @@ class Order extends Model
             'fraud_flags'         => 'array',
             'shipping_latitude'   => 'float',
             'shipping_longitude'  => 'float',
+            'delivery_date'       => 'date',
         ];
     }
 
@@ -180,6 +182,25 @@ class Order extends Model
         }
         $query = urlencode(trim("{$this->shipping_address}, {$this->shipping_city}, {$this->shipping_country}"));
         return "https://www.google.com/maps/search/?api=1&query={$query}";
+    }
+
+    public function getEffectiveDeliveryDateAttribute(): ?\Carbon\Carbon
+    {
+        if (!is_null($this->delivery_date)) {
+            return \Carbon\Carbon::parse($this->delivery_date);
+        }
+        // Fallback: created_at + default delivery days from settings
+        $defaultDays = app(\App\Services\SettingService::class)->getDefaultDeliveryDays();
+        return $this->created_at->copy()->addDays($defaultDays);
+    }
+
+    public function getEffectiveDeliveryTimeWindowAttribute(): string
+    {
+        if (!empty($this->delivery_time_window)) {
+            return $this->delivery_time_window;
+        }
+        // Fallback: default time window from settings
+        return app(\App\Services\SettingService::class)->getDefaultDeliveryTimeWindow();
     }
 
     public function user()

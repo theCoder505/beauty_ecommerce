@@ -9,10 +9,11 @@ use App\Models\Payment;
 use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Carbon;
 
 class CheckoutService
 {
-    public function __construct(protected CartService $cartService) {}
+    public function __construct(protected CartService $cartService, protected SettingService $settingService) {}
 
     /**
      * Place an order inside a DB transaction with stock locking.
@@ -59,6 +60,11 @@ class CheckoutService
             $couponCode = $data['coupon_code'] ?? null;
             $total = max(0, $subtotal - $discount) + $shippingCost;
 
+            // Calculate default delivery date and time window
+            $defaultDeliveryDays = $this->settingService->getDefaultDeliveryDays();
+            $defaultDeliveryTimeWindow = $this->settingService->getDefaultDeliveryTimeWindow();
+            $deliveryDate = Carbon::now()->addDays($defaultDeliveryDays)->toDateString();
+
             // Create order
             $order = Order::create([
                 'order_number'    => Order::generateOrderNumber(),
@@ -82,6 +88,8 @@ class CheckoutService
                 'shipping_longitude'=> $data['shipping_longitude'] ?? null,
                 'notes'             => $data['notes'] ?? null,
                 'idempotency_key'   => $idempotencyKey,
+                'delivery_date'     => $deliveryDate,
+                'delivery_time_window' => $defaultDeliveryTimeWindow,
             ]);
 
             // Create order items & decrement stock

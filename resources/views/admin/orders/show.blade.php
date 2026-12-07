@@ -691,6 +691,31 @@
                             </div>
                         @endif
 
+                        {{-- Delivery Date & Time Window --}}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="delivery_date"
+                                    class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                                    <span>Delivery Date</span>
+                                    <span class="text-[10px] text-gray-400 font-normal lowercase">(optional)</span>
+                                </label>
+                                <input type="date" name="delivery_date" id="delivery_date"
+                                    value="{{ $order->delivery_date ? $order->delivery_date->format('Y-m-d') : '' }}"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            </div>
+                            <div>
+                                <label for="delivery_time_window"
+                                    class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5 flex items-center justify-between">
+                                    <span>Delivery Time Window</span>
+                                    <span class="text-[10px] text-gray-400 font-normal lowercase">(e.g. 9AM-12PM)</span>
+                                </label>
+                                <input type="text" name="delivery_time_window" id="delivery_time_window"
+                                    value="{{ $order->delivery_time_window ?? '' }}"
+                                    placeholder="e.g., 9AM - 12PM"
+                                    class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            </div>
+                        </div>
+
                         <button type="submit"
                             class="w-full bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold py-2.5 rounded-xl transition shadow-sm">
                             Update Status
@@ -795,6 +820,26 @@
                             {{ $order->shipping_zip ?? $order->shipping_postal_code }}<br>
                             {{ $order->shipping_country }}
                         </p>
+                    </div>
+
+                    {{-- Delivery Date & Time Window --}}
+                    <div class="pt-3 border-t border-gray-100 dark:border-gray-800 space-y-2">
+                        <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                            <svg class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <span class="font-semibold text-gray-900 dark:text-white">Scheduled Delivery</span>
+                        </div>
+                        <div class="pl-6 space-y-1 text-sm">
+                            <p class="text-gray-700 dark:text-gray-300">
+                                <span class="font-medium">Date:</span>
+                                {{ $order->effective_delivery_date->format('l, F j, Y') }}
+                            </p>
+                            <p class="text-gray-700 dark:text-gray-300">
+                                <span class="font-medium">Time:</span>
+                                {{ $order->effective_delivery_time_window }}
+                            </p>
+                        </div>
                     </div>
 
                     {{-- Map Location --}}

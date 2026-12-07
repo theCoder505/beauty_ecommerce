@@ -434,6 +434,41 @@
                     <span>+ Add Delivery Charge Option</span>
                 </button>
             </div>
+
+            <!-- Default Delivery Schedule Settings -->
+            <div class="pt-6 border-t border-gray-100 dark:border-gray-800 space-y-6">
+                <h3 class="text-base font-semibold text-gray-900 dark:text-white border-b border-gray-100 dark:border-gray-800 pb-3">Default Delivery Schedule</h3>
+                <p class="text-xs text-gray-500">When an order is placed, the system will automatically set the estimated delivery date and time window. Admin can override these per order if needed.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {{-- Default Delivery Days --}}
+                    <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 space-y-2">
+                        <label class="block text-sm font-semibold text-gray-900 dark:text-white">Default Delivery Days</label>
+                        <p class="text-xs text-gray-500 leading-relaxed">
+                            Number of days from order date to set as the default estimated delivery date (e.g. 5 means order placed today delivers in 5 days).
+                        </p>
+                        <div class="relative max-w-xs pt-1">
+                            <input type="number" name="default_delivery_days" min="1" max="30" step="1"
+                                   value="{{ $settings['default_delivery_days']->value ?? '5' }}"
+                                   required
+                                   class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm font-bold text-gray-900 dark:text-white focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                            <span class="absolute right-4 top-3.5 text-xs font-semibold text-gray-400">Days</span>
+                        </div>
+                    </div>
+
+                    {{-- Default Delivery Time Window --}}
+                    <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 space-y-2">
+                        <label class="block text-sm font-semibold text-gray-900 dark:text-white">Default Delivery Time Window</label>
+                        <p class="text-xs text-gray-500 leading-relaxed">
+                            Default time range for delivery (e.g. "9AM - 11:59AM", "2PM - 6PM"). This is displayed to customers on their order details page.
+                        </p>
+                        <input type="text" name="default_delivery_time_window"
+                               value="{{ $settings['default_delivery_time_window']->value ?? '9AM - 11:59AM' }}"
+                               placeholder="e.g. 9AM - 11:59AM"
+                               class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- Tab: Terms & Privacy Policy -->

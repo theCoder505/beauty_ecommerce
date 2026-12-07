@@ -507,8 +507,28 @@
                         <div class="text-sm space-y-0.5">
                             <p class="font-bold text-gray-900 dark:text-white">{{ $order->shipping_name }}</p>
                             <p class="text-gray-600 dark:text-gray-300 text-xs leading-relaxed">
-                                {{ $order->shipping_address }}, {{ $order->shipping_city }}</p>
+{{ $order->shipping_address }}, {{ $order->shipping_city }}</p>
                             <p class="text-gray-500 text-xs font-mono pt-1">{{ $order->shipping_phone }}</p>
+                        </div>
+
+                        {{-- Delivery Date & Time Window --}}
+                        <div class="pt-3 border-t border-pink-50 dark:border-gray-700 space-y-2">
+                            <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+                                <svg class="w-4 h-4 text-[#e1276f] dark:text-pink-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 002 2z" />
+                                </svg>
+                                <span class="font-semibold text-gray-900 dark:text-white">Scheduled Delivery</span>
+                            </div>
+                            <div class="pl-6 space-y-1 text-sm">
+                                <p class="text-gray-700 dark:text-gray-300">
+                                    <span class="font-medium">Date:</span>
+                                    {{ $order->effective_delivery_date->format('l, F j, Y') }}
+                                </p>
+                                <p class="text-gray-700 dark:text-gray-300">
+                                    <span class="font-medium">Time:</span>
+                                    {{ $order->effective_delivery_time_window }}
+                                </p>
+                            </div>
                         </div>
 
                         {{-- Map Location --}}

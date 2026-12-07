@@ -161,6 +161,16 @@ class SettingService
         return $this->get('timezone') ?? $this->get('app_timezone') ?? config('app.timezone', 'UTC');
     }
 
+    public function getDefaultDeliveryDays(): int
+    {
+        return (int) $this->get('default_delivery_days', 5);
+    }
+
+    public function getDefaultDeliveryTimeWindow(): string
+    {
+        return $this->get('default_delivery_time_window', '9AM - 11:59AM');
+    }
+
     public static function getTimezonesGrouped(): array
     {
         $now = new \DateTime('now', new \DateTimeZone('UTC'));
