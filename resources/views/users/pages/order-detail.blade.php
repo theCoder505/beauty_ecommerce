@@ -425,7 +425,7 @@
                                     {{-- Dot / Node --}}
                                     <div
                                         class="relative z-10 w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all
-                                {{ $isLatest ? 'bg-[#ff1475] text-white ring-4 ring-[#e1276f]/20 shadow-sm' : 'bg-emerald-600 text-white shadow-xs' }}">
+                                {{ $isLatest ? 'bg-[#ff1475] text-white ring-4 ring-[#e1276f]/20 shadow-sm' : 'bg-[#ff1475] text-white shadow-xs' }}">
                                         @if ($isLatest)
                                             <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
                                         @else

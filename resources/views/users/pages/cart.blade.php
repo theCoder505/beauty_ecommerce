@@ -48,7 +48,6 @@
                 <h2 class="font-semibold text-gray-900 dark:text-white mb-5">Order Summary</h2>
                 <div class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
                     <div class="flex justify-between"><span>Subtotal</span><span class="font-semibold text-gray-900 dark:text-white">{{ $currency }}{{ number_format($total) }}</span></div>
-                    <div class="flex justify-between"><span>Shipping</span><span class="text-green-600 font-semibold">{{ $total >= 1000 ? 'Free' : $currency.'60' }}</span></div>
                     <div class="border-t border-pink-100 dark:border-gray-700 pt-3 flex justify-between font-bold text-base text-gray-900 dark:text-white">
                         <span>Total</span><span>{{ $currency }}{{ number_format($total + ($total >= 1000 ? 0 : 60)) }}</span>
                     </div>
