@@ -33,7 +33,7 @@ class DashboardController extends Controller
         $totalOrders = Order::where('user_id', $user->id)->count();
         $wishlistCount = Wishlist::where('user_id', $user->id)->count();
         $totalSpent = Order::where('user_id', $user->id)->whereIn('status', ['delivered', 'completed'])->sum('total');
-        $recentOrders = Order::where('user_id', $user->id)->with('payment')->latest()->limit(5)->get();
+        $recentOrders = Order::where('user_id', $user->id)->with(['payment', 'items.product'])->latest()->limit(5)->get();
 
         return view('users.pages.dashboard', compact('user', 'totalOrders', 'wishlistCount', 'totalSpent', 'recentOrders'));
     }
@@ -187,7 +187,7 @@ class DashboardController extends Controller
     public function orders(Request $request)
     {
         $orders = Order::where('user_id', auth()->id())
-            ->with(['payment', 'items'])
+            ->with(['payment', 'items.product'])
             ->latest()
             ->paginate(10);
 

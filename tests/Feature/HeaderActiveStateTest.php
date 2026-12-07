@@ -15,9 +15,12 @@ class HeaderActiveStateTest extends TestCase
         $res->assertSee('Home</span>', false);
         $res->assertSee('x-show="activeSection === \'home\'"', false);
         $res->assertSee('x-show="activeSection === \'categories\'"', false);
-        $res->assertSee('x-show="activeSection === \'offers\'"', false);
+        $res->assertDontSee('x-show="activeSection === \'offers\'"', false);
+        $res->assertSee(route('offers.index'), false);
         // Header background seamless with hero section on homepage
         $res->assertSee('bg-transparent text-white', false);
+        $res->assertSee('sticky top-0 z-40', false);
+        $res->assertSee('display: contents;', false);
         $res->assertSee('-mt-16 sm:-mt-20 pt-16 sm:pt-20', false);
         $res->assertSee(':class="(scrolled || mobileOpen || mobileSearchOpen)', false);
         $res->assertSee('aria-label="Mobile navigation bar"', false);
@@ -54,5 +57,13 @@ class HeaderActiveStateTest extends TestCase
         $res = $this->get(route('contact'));
         $res->assertOk();
         $res->assertSee('Contact</span>', false);
+    }
+
+    public function test_offers_page_shows_active_in_header(): void
+    {
+        $res = $this->get(route('offers.index'));
+        $res->assertOk();
+        $res->assertSee('Offers</span>', false);
+        $res->assertSee('Offers &amp; Special Deals', false);
     }
 }

@@ -6,12 +6,15 @@
 
     $isHome = request()->routeIs('home');
     $isShop = request()->routeIs('shop.*') || request()->routeIs('products.*');
+    $isOffers = request()->routeIs('offers.*');
     $isBlog = request()->routeIs('blog.*');
     $isContact = request()->routeIs('contact*');
     $isDashboardRoute = request()->routeIs('user.*', 'notifications.*', 'wishlist.*');
 @endphp
 
 <div
+    class="contents"
+    style="display: contents;"
     x-data="{
         mobileOpen: false,
         mobileSearchOpen: false,
@@ -25,15 +28,6 @@
 
                 const headerHeight = window.innerWidth >= 640 ? 80 : 64;
                 const triggerY = headerHeight + Math.round((window.innerHeight - headerHeight) * 0.25);
-
-                const offersEl = document.getElementById('offers');
-                if (offersEl) {
-                    const rect = offersEl.getBoundingClientRect();
-                    if (rect.top <= triggerY && rect.bottom > triggerY) {
-                        this.activeSection = 'offers';
-                        return;
-                    }
-                }
 
                 const catEl = document.getElementById('categories');
                 if (catEl) {
@@ -58,8 +52,6 @@
                 const initialScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
                 if (initialScrollY === 0 && window.location.hash === '#categories') {
                     this.activeSection = 'categories';
-                } else if (initialScrollY === 0 && window.location.hash === '#offers') {
-                    this.activeSection = 'offers';
                 } else {
                     this.updateActiveSection();
                 }
@@ -127,16 +119,12 @@
                         class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-white rounded-full"></span>
                 @endif
             </a>
-            <a href="{{ $isHome ? '#offers' : route('home') . '#offers' }}"
-                @if ($isHome)
-                    @click="activeSection = 'offers'"
-                    :class="{ 'text-white font-semibold': activeSection === 'offers', 'text-white/90 hover:text-white': activeSection !== 'offers' }"
-                @endif
-                class="relative py-1 transition text-white/90 hover:text-white">
+            <a href="{{ route('offers.index') }}"
+                class="relative py-1 transition {{ $isOffers ? 'text-white font-semibold' : 'text-white/90 hover:text-white' }}">
                 <span>Offers</span>
-                @if ($isHome)
-                    <span x-show="activeSection === 'offers'" x-cloak
-                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-white rounded-full transition-all duration-200"></span>
+                @if ($isOffers)
+                    <span
+                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-white rounded-full"></span>
                 @endif
             </a>
             <a href="{{ route('contact') }}"
@@ -432,8 +420,8 @@
                 class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Categories</a>
             <a href="{{ route('shop.index') }}" @click="mobileOpen = false"
                 class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Shop</a>
-            <a href="{{ route('home') . '#offers' }}" @click="mobileOpen = false"
-                class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Offers</a>
+            <a href="{{ route('offers.index') }}" @click="mobileOpen = false"
+                class="block py-2 px-3 rounded-xl {{ $isOffers ? 'bg-pink-50 text-[#e1276f] font-semibold' : 'text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]' }}">Offers</a>
             <a href="{{ route('contact') }}" @click="mobileOpen = false"
                 class="block py-2 px-3 rounded-xl text-gray-700 hover:bg-pink-50 hover:text-[#e1276f]">Contact</a>
             <a href="{{ route('blog.index') }}" @click="mobileOpen = false"
@@ -524,14 +512,8 @@
                     <span>Shop</span>
                 </a>
 
-                <a href="{{ $isHome ? '#offers' : route('home') . '#offers' }}"
-                    @if ($isHome)
-                        @click="activeSection = 'offers'; mobileMoreOpen = false"
-                        :class="{ 'text-[#e1276f]': activeSection === 'offers', 'text-gray-500': activeSection !== 'offers' }"
-                    @else
-                        @click="mobileMoreOpen = false"
-                    @endif
-                    class="flex flex-col items-center justify-center gap-1 py-1 text-gray-500 transition">
+                <a href="{{ route('offers.index') }}" @click="mobileMoreOpen = false"
+                    class="flex flex-col items-center justify-center gap-1 py-1 transition {{ $isOffers ? 'text-[#e1276f]' : 'text-gray-500' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                     </svg>

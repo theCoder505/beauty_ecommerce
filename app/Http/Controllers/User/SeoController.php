@@ -20,7 +20,7 @@ class SeoController extends Controller
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
         // Static pages
-        $statics = [url('/'), url('/shop'), url('/blog')];
+        $statics = [url('/'), url('/shop'), url('/offers'), url('/blog')];
         foreach ($statics as $url) {
             $xml .= "<url><loc>{$url}</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>\n";
         }

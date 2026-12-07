@@ -42,9 +42,6 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        $brandname = Setting::where('key', 'site_name')->value('value');
-        view()->share('brandname', $brandname);
-
         // Keep session in cache on login for web users; keep for 6 months and renew daily on activity
         // Admin panel uses standard session login only, not cache-based login
         Event::listen(Login::class, function (Login $event): void {
@@ -73,6 +70,7 @@ class AppServiceProvider extends ServiceProvider
         try {
             if (Schema::hasTable('settings')) {
                 $settingService = $this->app->make(SettingService::class);
+                view()->share('brandname', $settingService->get('site_name'));
                 $settingService->configureTimezone();
                 $settingService->configureSocialite();
                 $settingService->configureStripe();

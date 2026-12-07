@@ -567,8 +567,7 @@
      ═══════════════════════════════════════════════════════════════════ --}}
     @include('users.partials.home-advertisement', [
         'slot' => 1,
-        'sectionId' => 'offers',
-        'defaultUrl' => route('shop.index'),
+        'defaultUrl' => route('offers.index'),
         'defaultText' => 'Our Special Deals',
     ])
 

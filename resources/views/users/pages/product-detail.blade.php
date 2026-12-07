@@ -121,6 +121,13 @@
             </div>
 
             {{-- Price --}}
+            @php $activeOffer = $product->active_offer; @endphp
+            @if($activeOffer)
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-pink-50 dark:bg-pink-950/40 border border-pink-200 dark:border-pink-800/60">
+                <span class="px-2 py-0.5 rounded-md bg-[#ff1475] text-white text-[11px] font-bold">{{ $activeOffer->display_badge }}</span>
+                <span class="text-xs font-semibold text-[#e1276f] dark:text-pink-300">{{ $activeOffer->title }}</span>
+            </div>
+            @endif
             <div class="flex items-baseline gap-3">
                 <span class="font-serif text-4xl font-bold text-[#e1276f] dark:text-pink-400">{{ $currency }}{{ number_format($product->current_price) }}</span>
                 @if($product->is_on_sale)

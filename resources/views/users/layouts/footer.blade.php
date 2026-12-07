@@ -63,7 +63,7 @@
                         Sellers</a></li>
                 <li><a href="{{ route('shop.index') }}?sort=newest" class="hover:text-pink-300 transition">New
                         Arrivals</a></li>
-                <li><a href="{{ route('shop.index') }}?sale=1" class="hover:text-pink-300 transition">On Sale</a></li>
+                <li><a href="{{ route('offers.index') }}" class="hover:text-pink-300 transition">Special Offers</a></li>
             </ul>
         </div>
 

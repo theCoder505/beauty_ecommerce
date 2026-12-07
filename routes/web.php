@@ -3,6 +3,7 @@
 use App\Http\Controllers\User\BlogController;
 use App\Http\Controllers\User\ContactController;
 use App\Http\Controllers\User\HomeController;
+use App\Http\Controllers\User\OfferController;
 use App\Http\Controllers\User\ProductController;
 use App\Http\Controllers\User\SeoController;
 use App\Http\Controllers\User\ShopController;
@@ -25,6 +26,9 @@ Route::post('/newsletter/subscribe', [HomeController::class, 'subscribe'])->name
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/shop/category/{category:slug}', [ShopController::class, 'category'])->name('shop.category');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+
+// Offers
+Route::get('/offers', [OfferController::class, 'index'])->name('offers.index');
 
 // Blog
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');

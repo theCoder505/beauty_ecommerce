@@ -69,6 +69,10 @@ Route::middleware('admin')->group(function () {
     Route::resource('promo-codes', Admin\PromoCodeController::class);
     Route::post('/promo-codes/{promo_code}/toggle', [Admin\PromoCodeController::class, 'toggle'])->name('promo-codes.toggle');
 
+    // Offers & Special Offers
+    Route::resource('offers', Admin\OfferController::class)->except(['show']);
+    Route::post('/offers/{offer}/toggle', [Admin\OfferController::class, 'toggle'])->name('offers.toggle');
+
     // Reviews
     Route::get('/reviews', [Admin\ReviewController::class, 'index'])->name('reviews.index');
     Route::post('/reviews/{review}/approve', [Admin\ReviewController::class, 'approve'])->name('reviews.approve');

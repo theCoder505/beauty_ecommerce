@@ -9,10 +9,20 @@
             <img src="{{ $product->thumbnail_url }}" alt="{{ $product->name }}"
                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
         </a>
-        {{-- Sale badge --}}
+        {{-- Sale / Offer badge --}}
+        @php $activeOffer = $product->active_offer; @endphp
         @if($product->is_on_sale)
         <span class="absolute top-3 left-3 bg-[#ff1475] text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow-xs">
             -{{ $product->discount_percent }}%
+        </span>
+        @elseif($activeOffer)
+        <span class="absolute top-3 left-3 bg-linear-to-r from-[#ff1475] to-[#b3145c] text-white text-[10px] font-bold px-2 py-1 rounded-lg shadow-xs">
+            {{ $activeOffer->display_badge }}
+        </span>
+        @endif
+        @if($activeOffer && $product->is_on_sale && $activeOffer->offer_type === 'special')
+        <span class="absolute bottom-3 left-3 bg-white/95 dark:bg-gray-900/95 text-[#e1276f] dark:text-pink-300 text-[10px] font-bold px-2 py-0.5 rounded-lg border border-pink-200 dark:border-pink-800 shadow-xs">
+            ✦ {{ $activeOffer->display_badge }}
         </span>
         @endif
         {{-- Featured badge --}}

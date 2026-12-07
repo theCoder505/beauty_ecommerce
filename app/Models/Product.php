@@ -71,6 +71,35 @@ class Product extends Model
         return $this->hasMany(DailyCost::class);
     }
 
+    public function offers()
+    {
+        return $this->belongsToMany(Offer::class, 'offer_product')->withTimestamps();
+    }
+
+    public function getMatchingActiveOffersAttribute()
+    {
+        return Offer::liveOffersForProduct((int) $this->id);
+    }
+
+    public function getActiveOfferAttribute(): ?Offer
+    {
+        $offers = $this->matching_active_offers;
+        if ($offers->isEmpty()) {
+            return null;
+        }
+
+        $regularPrice = (float) $this->price;
+
+        return $offers->sortBy(function (Offer $offer) use ($regularPrice) {
+            $discounted = $offer->calculateDiscountedPrice($regularPrice);
+            return [
+                $discounted !== null ? $discounted : $regularPrice + 1,
+                $offer->offer_type === 'special' ? 0 : 1,
+                $offer->sort_order,
+            ];
+        })->first();
+    }
+
     public function sizes()
     {
         return $this->hasMany(ProductOption::class)->where('type', 'size')->orderBy('sort_order')->orderBy('id');
@@ -123,18 +152,33 @@ class Product extends Model
 
     public function getCurrentPriceAttribute(): float
     {
-        return $this->sale_price ?? $this->price;
+        $regularPrice = (float) $this->price;
+        $effective = ($this->sale_price !== null && (float) $this->sale_price < $regularPrice)
+            ? (float) $this->sale_price
+            : $regularPrice;
+
+        foreach ($this->matching_active_offers as $offer) {
+            $offerPrice = $offer->calculateDiscountedPrice($regularPrice);
+            if ($offerPrice !== null && $offerPrice < $effective) {
+                $effective = $offerPrice;
+            }
+        }
+
+        return (float) $effective;
     }
 
     public function getIsOnSaleAttribute(): bool
     {
-        return $this->sale_price !== null && $this->sale_price < $this->price;
+        return $this->current_price < (float) $this->price;
     }
 
     public function getDiscountPercentAttribute(): int
     {
-        if (!$this->is_on_sale) return 0;
-        return (int) round((($this->price - $this->sale_price) / $this->price) * 100);
+        if (! $this->is_on_sale || (float) $this->price <= 0) {
+            return 0;
+        }
+
+        return (int) round((((float) $this->price - $this->current_price) / (float) $this->price) * 100);
     }
 
     public function getRouteKeyName(): string
