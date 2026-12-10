@@ -65,6 +65,9 @@
 @endphp
 <body class="font-sans bg-[#fcf9fa] text-gray-900 antialiased overflow-x-clip" x-data>
 
+    {{-- Preloader: storefront only (admin panel uses its own layout). Edit users/layouts/preloader.blade.php to change it. --}}
+    {{-- @include('users.layouts.preloader') --}}
+
     @include('users.layouts.header')
 
     <main>

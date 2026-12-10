@@ -118,7 +118,7 @@
         $heroBtn1Text = $heroSlide->primary_button_text ?? 'Shop Now';
         $heroBtn1Url = $heroSlide->primary_button_url ?? route('shop.index');
         $heroBtn2Text = $heroSlide->secondary_button_text ?? 'Explore Categories';
-        $heroBtn2Url = $heroSlide->secondary_button_url ?? '#categories';
+        $heroBtn2Url = $heroSlide->secondary_button_url ?? route('categories.index');
 
         $hasMultipleSlides = isset($heroSlides) && $heroSlides->count() > 1 && empty($settings['hero_image']);
         $slidesJson =
@@ -134,7 +134,7 @@
                             'primary_btn_text' => $slide->primary_button_text ?? 'Shop Now',
                             'primary_btn_url' => $slide->primary_button_url ?? route('shop.index'),
                             'secondary_btn_text' => $slide->secondary_button_text ?? 'Explore Categories',
-                            'secondary_btn_url' => $slide->secondary_button_url ?? '#categories',
+                            'secondary_btn_url' => $slide->secondary_button_url ?? route('categories.index'),
                             'image' => $slide->image_url,
                             'floating_badge' => $slide->floating_badge_text,
                         ];
@@ -504,7 +504,7 @@
                     Shop by Category
                 </h2>
             </div>
-            <a href="{{ route('shop.index') }}"
+            <a href="{{ route('categories.index') }}"
                 class="text-xs sm:text-sm font-semibold text-[#e1276f] hover:text-[#c2185b] flex items-center gap-1.5 group">
                 <span>View All Categories</span>
                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>

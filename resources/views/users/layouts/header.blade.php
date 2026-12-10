@@ -5,6 +5,7 @@
     $siteName = $settings['site_name'] ?? config('app.name');
 
     $isHome = request()->routeIs('home');
+    $isCategories = request()->routeIs('categories.index');
     $isShop = request()->routeIs('shop.*') || request()->routeIs('products.*');
     $isOffers = request()->routeIs('offers.*');
     $isBlog = request()->routeIs('blog.*');
@@ -99,16 +100,12 @@
                         class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-white rounded-full transition-all duration-200"></span>
                 @endif
             </a>
-            <a href="{{ $isHome ? '#categories' : route('home') . '#categories' }}"
-                @if ($isHome)
-                    @click="activeSection = 'categories'"
-                    :class="{ 'text-white font-semibold': activeSection === 'categories', 'text-white/90 hover:text-white': activeSection !== 'categories' }"
-                @endif
-                class="relative py-1 transition text-white/90 hover:text-white">
+            <a href="{{ route('categories.index') }}"
+                class="relative py-1 transition {{ $isCategories ? 'text-white font-semibold' : 'text-white/90 hover:text-white' }}">
                 <span>Categories</span>
-                @if ($isHome)
-                    <span x-show="activeSection === 'categories'" x-cloak
-                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-white rounded-full transition-all duration-200"></span>
+                @if ($isCategories)
+                    <span
+                        class="absolute -bottom-1.5 left-0 w-full h-0.5 bg-white rounded-full"></span>
                 @endif
             </a>
             <a href="{{ route('shop.index') }}"
@@ -331,24 +328,25 @@
                             class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-white/60 shadow-sm">
                     </button>
                     <div x-show="open" @click.away="open = false" x-cloak x-transition
-                        class="absolute right-0 mt-2 w-48 bg-white border border-pink-100 rounded-2xl shadow-xl py-1 z-50 text-gray-800">
-                        <div class="px-4 py-2 border-b border-pink-50 text-xs font-semibold text-gray-500">
-                            {{ auth()->user()->name }}
-                        </div>
+                        class="absolute right-0 mt-2 w-48 bg-white border border-pink-100 rounded-2xl shadow-xl py-1 z-50 text-gray-800 overflow-hidden">
                         <a href="{{ route('user.dashboard') }}"
-                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition">
+                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition {{ request()->routeIs('user.dashboard') ? 'bg-pink-50 text-[#e1276f]' : '' }}">
                             Dashboard
                         </a>
                         <a href="{{ route('user.orders') }}"
-                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition">
+                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition {{ request()->routeIs('user.orders') ? 'bg-pink-50 text-[#e1276f]' : '' }}">
                             Orders
                         </a>
+                        <a href="{{ route('user.profile') }}"
+                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition {{ request()->routeIs('user.profile') ? 'bg-pink-50 text-[#e1276f]' : '' }}">
+                            Profile
+                        </a>
                         <a href="{{ route('wishlist.index') }}"
-                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition">
+                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition {{ request()->routeIs('wishlist.index') ? 'bg-pink-50 text-[#e1276f]' : '' }}">
                             Wishlist
                         </a>
                         <a href="{{ route('user.notifications') }}"
-                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition">
+                            class="block px-4 py-2 text-sm hover:bg-pink-50 hover:text-[#e1276f] transition {{ request()->routeIs('user.notifications') ? 'bg-pink-50 text-[#e1276f]' : '' }}">
                             Notifications
                         </a>
                     </div>

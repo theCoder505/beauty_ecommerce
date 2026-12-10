@@ -82,6 +82,57 @@ class HomeController extends Controller
         ));
     }
 
+    public function categories(Request $request): View
+    {
+        $this->analyticsService->trackVisit();
+
+        $sort = $request->input('sort', 'featured');
+        $search = trim((string) $request->input('search', ''));
+
+        $baseQuery = Category::where('is_active', true)
+            ->withCount(['products' => function ($query) {
+                $query->where('is_active', true);
+            }]);
+
+        // Overall stats (unaffected by the current search filter)
+        $totals = (clone $baseQuery)->get();
+        $totalCategories = $totals->count();
+        $totalProducts = (int) $totals->sum('products_count');
+
+        $query = clone $baseQuery;
+
+        if ($search !== '') {
+            $term = '%' . $search . '%';
+            $query->where(function ($q) use ($term) {
+                $q->where('name', 'LIKE', $term)
+                    ->orWhere('description', 'LIKE', $term);
+            });
+        }
+
+        match ($sort) {
+            'name_asc' => $query->orderBy('name'),
+            'name_desc' => $query->orderByDesc('name'),
+            'products_desc' => $query->orderByDesc('products_count')->orderBy('sort_order')->orderBy('id'),
+            'products_asc' => $query->orderBy('products_count')->orderBy('sort_order')->orderBy('id'),
+            default => $query->orderBy('sort_order')->orderBy('id'),
+        };
+
+        $categories = $query->get();
+
+        $metaTitle = 'All Categories';
+        $metaDescription = 'Browse all beauty categories — skin care, hair care, body care, makeup and more.';
+
+        return view('users.pages.categories', compact(
+            'categories',
+            'totalCategories',
+            'totalProducts',
+            'sort',
+            'search',
+            'metaTitle',
+            'metaDescription',
+        ));
+    }
+
     public function subscribe(Request $request): JsonResponse|RedirectResponse
     {
         $data = $request->validate([
