@@ -672,4 +672,165 @@ class OrderReviewLegalReturnsAndPLTest extends TestCase
         $response->assertSee('resetZoom()', false);
         $response->assertSee('Verified Buyer');
     }
+
+    public function test_user_can_view_remove_and_add_review_images_when_editing_from_order_detail(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        Setting::updateOrCreate(['key' => 'allow_review_updates'], ['value' => '1', 'group' => 'policy']);
+        app(SettingService::class)->clearCache();
+
+        $order = Order::create([
+            'order_number'     => 'ORD-REV-IMG-01',
+            'user_id'          => $this->user->id,
+            'status'           => 'completed',
+            'subtotal'         => 1200.00,
+            'total'            => 1200.00,
+            'shipping_name'    => 'Alice Green',
+            'shipping_phone'   => '01711111111',
+            'shipping_email'   => 'alice@example.com',
+            'shipping_address' => '12 Gulshan Ave',
+            'shipping_city'    => 'Dhaka',
+        ]);
+
+        OrderItem::create([
+            'order_id'     => $order->id,
+            'product_id'   => $this->product->id,
+            'product_name' => $this->product->name,
+            'product_sku'  => $this->product->sku,
+            'quantity'     => 1,
+            'unit_price'   => 1200.00,
+            'total'        => 1200.00,
+        ]);
+
+        // 1. Submit initial review with 2 images
+        $img1 = \Illuminate\Http\UploadedFile::fake()->image('photo1.jpg', 200, 200);
+        $img2 = \Illuminate\Http\UploadedFile::fake()->image('photo2.jpg', 200, 200);
+
+        $createRes = $this->actingAs($this->user)->post(route('reviews.store'), [
+            'order_id'   => $order->id,
+            'product_id' => $this->product->id,
+            'rating'     => 4,
+            'body'       => 'Good product with two initial photos.',
+            'images'     => [$img1, $img2],
+        ]);
+        $createRes->assertSessionHas('success');
+
+        $review = Review::where('order_id', $order->id)
+            ->where('product_id', $this->product->id)
+            ->with('images')
+            ->firstOrFail();
+
+        $this->assertCount(2, $review->images);
+        $keptImage = $review->images[0];
+        $removedImage = $review->images[1];
+
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($keptImage->image);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($removedImage->image);
+
+        // 2. Order detail page exposes existing images to the edit modal & item summary
+        $detailRes = $this->actingAs($this->user)->get(route('user.orders.show', $order));
+        $detailRes->assertOk();
+        $detailRes->assertSee('existing_images[]', false);
+        $detailRes->assertSee($keptImage->image_url, false);
+        $detailRes->assertSee($removedImage->image_url, false);
+
+        // 3. Edit review: keep img1, remove img2, and upload img3
+        $img3 = \Illuminate\Http\UploadedFile::fake()->image('photo3.jpg', 200, 200);
+        $updateRes = $this->actingAs($this->user)->post(route('reviews.store'), [
+            'order_id'        => $order->id,
+            'product_id'      => $this->product->id,
+            'rating'          => 5,
+            'body'            => 'Updated review keeping 1 old photo and adding 1 new photo.',
+            'existing_images' => [$keptImage->id],
+            'images'          => [$img3],
+        ]);
+        $updateRes->assertSessionHas('success', 'Your review has been updated successfully!');
+
+        $review->refresh();
+        $review->load('images');
+
+        $this->assertEquals(5, $review->rating);
+        $this->assertCount(2, $review->images);
+        $this->assertTrue($review->images->contains('id', $keptImage->id));
+        $this->assertFalse($review->images->contains('id', $removedImage->id));
+
+        \Illuminate\Support\Facades\Storage::disk('public')->assertExists($keptImage->image);
+        \Illuminate\Support\Facades\Storage::disk('public')->assertMissing($removedImage->image);
+
+        // 4. Edit review again and remove all existing images
+        $clearRes = $this->actingAs($this->user)->post(route('reviews.store'), [
+            'order_id'   => $order->id,
+            'product_id' => $this->product->id,
+            'rating'     => 5,
+            'body'       => 'Removed all photos now.',
+        ]);
+        $clearRes->assertSessionHas('success', 'Your review has been updated successfully!');
+
+        $review->refresh();
+        $this->assertCount(0, $review->images);
+    }
+
+    public function test_editing_review_rejects_exceeding_five_total_images(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public');
+        Setting::updateOrCreate(['key' => 'allow_review_updates'], ['value' => '1', 'group' => 'policy']);
+        app(SettingService::class)->clearCache();
+
+        $order = Order::create([
+            'order_number'     => 'ORD-REV-IMG-MAX',
+            'user_id'          => $this->user->id,
+            'status'           => 'completed',
+            'subtotal'         => 1200.00,
+            'total'            => 1200.00,
+            'shipping_name'    => 'Alice Green',
+            'shipping_phone'   => '01711111111',
+            'shipping_email'   => 'alice@example.com',
+            'shipping_address' => '12 Gulshan Ave',
+            'shipping_city'    => 'Dhaka',
+        ]);
+
+        OrderItem::create([
+            'order_id'     => $order->id,
+            'product_id'   => $this->product->id,
+            'product_name' => $this->product->name,
+            'product_sku'  => $this->product->sku,
+            'quantity'     => 1,
+            'unit_price'   => 1200.00,
+            'total'        => 1200.00,
+        ]);
+
+        $review = Review::create([
+            'user_id'    => $this->user->id,
+            'product_id' => $this->product->id,
+            'order_id'   => $order->id,
+            'rating'     => 5,
+            'body'       => 'Four existing photos.',
+            'status'     => 'approved',
+        ]);
+
+        $existingIds = [];
+        for ($i = 0; $i < 4; $i++) {
+            $img = \App\Models\ReviewImage::create([
+                'review_id'  => $review->id,
+                'image'      => "reviews/existing-{$i}.webp",
+                'sort_order' => $i,
+            ]);
+            $existingIds[] = $img->id;
+        }
+
+        $res = $this->actingAs($this->user)->post(route('reviews.store'), [
+            'order_id'        => $order->id,
+            'product_id'      => $this->product->id,
+            'rating'          => 5,
+            'body'            => 'Trying to exceed 5 photos',
+            'existing_images' => $existingIds,
+            'images'          => [
+                \Illuminate\Http\UploadedFile::fake()->image('extra1.jpg', 100, 100),
+                \Illuminate\Http\UploadedFile::fake()->image('extra2.jpg', 100, 100),
+            ],
+        ]);
+
+        $res->assertSessionHasErrors('images');
+        $this->assertCount(4, $review->fresh()->images);
+    }
 }

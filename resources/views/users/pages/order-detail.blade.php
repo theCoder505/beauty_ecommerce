@@ -9,14 +9,98 @@
         reviewRating: 5,
         reviewBody: '',
         isEditReview: false,
-        openReviewModal(id, name, image, rating = 5, body = '', isEdit = false) {
+        existingReviewImages: [],
+        newReviewImages: [],
+        reviewPhotoError: '',
+        maxReviewPhotos: 5,
+        clearNewReviewImages() {
+            this.newReviewImages.forEach(item => {
+                if (item.url) URL.revokeObjectURL(item.url);
+            });
+            this.newReviewImages = [];
+            if (this.$refs.reviewImagesInput) {
+                this.$refs.reviewImagesInput.value = '';
+            }
+        },
+        syncReviewFileInput() {
+            if (!this.$refs.reviewImagesInput || typeof DataTransfer === 'undefined') return;
+            const dt = new DataTransfer();
+            this.newReviewImages.forEach(item => dt.items.add(item.file));
+            this.$refs.reviewImagesInput.files = dt.files;
+        },
+        openReviewModal(id, name, image, rating = 5, body = '', isEdit = false, existingImages = []) {
             this.reviewProductId = id;
             this.reviewProductName = name;
             this.reviewProductImage = image;
             this.reviewRating = rating || 5;
             this.reviewBody = body || '';
             this.isEditReview = isEdit;
+            this.existingReviewImages = Array.isArray(existingImages)
+                ? existingImages.map(img => ({ id: img.id, url: img.url }))
+                : [];
+            this.clearNewReviewImages();
+            this.reviewPhotoError = '';
             this.reviewModalOpen = true;
+        },
+        closeReviewModal() {
+            this.reviewModalOpen = false;
+            this.clearNewReviewImages();
+            this.reviewPhotoError = '';
+        },
+        removeExistingImage(index) {
+            this.existingReviewImages.splice(index, 1);
+            this.reviewPhotoError = '';
+        },
+        removeNewImage(index) {
+            const removed = this.newReviewImages.splice(index, 1)[0];
+            if (removed && removed.url) {
+                URL.revokeObjectURL(removed.url);
+            }
+            this.syncReviewFileInput();
+            this.reviewPhotoError = '';
+        },
+        handleReviewImagesChange(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) {
+                this.syncReviewFileInput();
+                return;
+            }
+            this.reviewPhotoError = '';
+            let skippedType = 0;
+            let skippedSize = 0;
+            let hitLimit = false;
+
+            for (const file of files) {
+                const isImage = file.type.startsWith('image/') || /\.(jpe?g|png|gif|webp|avif)$/i.test(file.name);
+                if (!isImage) {
+                    skippedType++;
+                    continue;
+                }
+                if (file.size > 2 * 1024 * 1024) {
+                    skippedSize++;
+                    continue;
+                }
+                if (this.existingReviewImages.length + this.newReviewImages.length >= this.maxReviewPhotos) {
+                    hitLimit = true;
+                    break;
+                }
+                this.newReviewImages.push({
+                    key: Date.now() + '-' + Math.random().toString(36).slice(2),
+                    file: file,
+                    url: URL.createObjectURL(file),
+                    name: file.name,
+                });
+            }
+
+            if (hitLimit) {
+                this.reviewPhotoError = `You can upload up to ${this.maxReviewPhotos} photos per review.`;
+            } else if (skippedSize > 0) {
+                this.reviewPhotoError = 'Some files were skipped because each photo must be 2MB or smaller.';
+            } else if (skippedType > 0) {
+                this.reviewPhotoError = 'Only image files (JPG, PNG, WEBP, GIF) are allowed.';
+            }
+
+            this.syncReviewFileInput();
         },
         returnModalOpen: false,
         returnType: 'refund',
@@ -62,6 +146,17 @@
                     @endif
                 </div>
             </div>
+
+            @if ($errors->any())
+                <div
+                    class="mb-6 p-4 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800/60 text-xs text-red-700 dark:text-red-300 shadow-xs">
+                    <ul class="list-disc pl-4 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             {{-- Order Cancellation Notice Alert (If Cancelled) --}}
             @if ($order->status === 'cancelled')
@@ -318,46 +413,64 @@
                                         @if ($order->status === 'completed' && $item->product)
                                             @php
                                                 $existingReview = ($userReviews ?? collect())->get($item->product_id);
+                                                $existingReviewImages = $existingReview
+                                                    ? $existingReview->images->map(fn ($img) => [
+                                                        'id'  => $img->id,
+                                                        'url' => $img->image_url,
+                                                    ])->values()->all()
+                                                    : [];
                                             @endphp
                                             <div
-                                                class="mt-3 pt-2.5 border-t border-pink-50 dark:border-gray-700/60 flex items-center justify-between gap-3 flex-wrap">
-                                                @if ($existingReview)
-                                                    <div class="flex items-center gap-2 flex-wrap">
-                                                        <span
-                                                            class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-900/50">
-                                                            ★ {{ $existingReview->rating }}/5 Reviewed
-                                                        </span>
-                                                        @if ($existingReview->body)
+                                                class="mt-3 pt-2.5 border-t border-pink-50 dark:border-gray-700/60 space-y-2">
+                                                <div class="flex items-center justify-between gap-3 flex-wrap">
+                                                    @if ($existingReview)
+                                                        <div class="flex items-center gap-2 flex-wrap">
                                                             <span
-                                                                class="text-xs text-gray-500 dark:text-gray-400 italic line-clamp-1">"{{ Str::limit($existingReview->body, 40) }}"</span>
-                                                        @endif
-                                                        @if ($allowReviewUpdates ?? true)
-                                                            <button type="button"
-                                                                @click="openReviewModal({{ $item->product_id }}, '{{ addslashes($item->product_name) }}', '{{ $item->product->thumbnail_url }}', {{ $existingReview->rating }}, '{{ addslashes($existingReview->body ?? '') }}', true)"
-                                                                class="inline-flex items-center gap-1 text-xs font-bold text-[#e1276f] dark:text-pink-400 hover:text-[#c2185b] bg-pink-50 hover:bg-pink-100 dark:bg-pink-950 dark:hover:bg-pink-900/50 px-2.5 py-1 rounded-lg border border-pink-200 dark:border-pink-800 transition">
-                                                                <svg class="w-3 h-3" fill="none" stroke="currentColor"
-                                                                    viewBox="0 0 24 24">
-                                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                                        stroke-width="2"
-                                                                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                                                </svg>
-                                                                <span>Edit Review</span>
-                                                            </button>
-                                                        @endif
+                                                                class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 px-2.5 py-1 rounded-lg border border-amber-200 dark:border-amber-900/50">
+                                                                ★ {{ $existingReview->rating }}/5 Reviewed
+                                                            </span>
+                                                            @if ($existingReview->body)
+                                                                <span
+                                                                    class="text-xs text-gray-500 dark:text-gray-400 italic line-clamp-1">"{{ Str::limit($existingReview->body, 40) }}"</span>
+                                                            @endif
+                                                            @if ($allowReviewUpdates ?? true)
+                                                                <button type="button"
+                                                                    @click="openReviewModal({{ $item->product_id }}, {{ json_encode($item->product_name) }}, {{ json_encode($item->product->thumbnail_url) }}, {{ (int) $existingReview->rating }}, {{ json_encode($existingReview->body ?? '') }}, true, {{ json_encode($existingReviewImages) }})"
+                                                                    class="inline-flex items-center gap-1 text-xs font-bold text-[#e1276f] dark:text-pink-400 hover:text-[#c2185b] bg-pink-50 hover:bg-pink-100 dark:bg-pink-950 dark:hover:bg-pink-900/50 px-2.5 py-1 rounded-lg border border-pink-200 dark:border-pink-800 transition">
+                                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor"
+                                                                        viewBox="0 0 24 24">
+                                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                                            stroke-width="2"
+                                                                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                                                    </svg>
+                                                                    <span>Edit Review</span>
+                                                                </button>
+                                                            @endif
+                                                        </div>
+                                                        <a href="{{ route('products.show', $item->product->slug) }}#reviews"
+                                                            class="text-xs font-semibold text-[#e1276f] dark:text-pink-400 hover:underline">
+                                                            View on Product Page →
+                                                        </a>
+                                                    @else
+                                                        <span class="text-xs text-gray-500 dark:text-gray-400">Order completed!
+                                                            How did you like this item?</span>
+                                                        <button type="button"
+                                                            @click="openReviewModal({{ $item->product_id }}, {{ json_encode($item->product_name) }}, {{ json_encode($item->product->thumbnail_url) }})"
+                                                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ff1475] hover:bg-[#e00062] text-white shadow-xs transition">
+                                                            <span class="text-amber-300">★</span>
+                                                            <span>Write Review</span>
+                                                        </button>
+                                                    @endif
+                                                </div>
+
+                                                @if ($existingReview && $existingReview->images->isNotEmpty())
+                                                    <div class="flex items-center gap-2 flex-wrap">
+                                                        @foreach ($existingReview->images as $revImg)
+                                                            <img src="{{ $revImg->image_url }}"
+                                                                alt="Your review photo"
+                                                                class="w-10 h-10 rounded-lg object-cover border border-pink-100 dark:border-gray-700 bg-pink-50">
+                                                        @endforeach
                                                     </div>
-                                                    <a href="{{ route('products.show', $item->product->slug) }}#reviews"
-                                                        class="text-xs font-semibold text-[#e1276f] dark:text-pink-400 hover:underline">
-                                                        View on Product Page →
-                                                    </a>
-                                                @else
-                                                    <span class="text-xs text-gray-500 dark:text-gray-400">Order completed!
-                                                        How did you like this item?</span>
-                                                    <button type="button"
-                                                        @click="openReviewModal({{ $item->product_id }}, '{{ addslashes($item->product_name) }}', '{{ $item->product->thumbnail_url }}')"
-                                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#ff1475] hover:bg-[#e00062] text-white shadow-xs transition">
-                                                        <span class="text-amber-300">★</span>
-                                                        <span>Write Review</span>
-                                                    </button>
                                                 @endif
                                             </div>
                                         @endif
@@ -588,7 +701,7 @@
                 <div x-show="reviewModalOpen" x-transition:enter="ease-out duration-300"
                     x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
                     x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100"
-                    x-transition:leave-end="opacity-0" @click="reviewModalOpen = false"
+                    x-transition:leave-end="opacity-0" @click="closeReviewModal()"
                     class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
 
                 <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
@@ -612,7 +725,7 @@
                                 <h3 class="font-serif text-lg font-bold text-gray-900 dark:text-white" id="modal-title"
                                     x-text="isEditReview ? 'Update Your Product Review' : 'Write a Product Review'">Write a
                                     Product Review</h3>
-                                <button type="button" @click="reviewModalOpen = false"
+                                <button type="button" @click="closeReviewModal()"
                                     class="p-1 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -663,16 +776,106 @@
 
                             {{-- Photos --}}
                             <div class="mb-4">
-                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Add Photos
-                                    (optional)</label>
-                                <input type="file" name="images[]" multiple accept="image/*"
-                                    class="text-xs text-gray-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-pink-50 file:text-[#e1276f] hover:file:bg-pink-100 dark:file:bg-pink-900/40 dark:file:text-pink-300">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label for="review-images-input"
+                                        class="block text-xs font-semibold text-gray-700 dark:text-gray-300">Add Photos
+                                        (optional)</label>
+                                    <span class="text-[11px] font-medium text-gray-400"
+                                        x-text="(existingReviewImages.length + newReviewImages.length) + ' / ' + maxReviewPhotos + ' photos'"></span>
+                                </div>
+
+                                {{-- Keep IDs of existing images that have not been removed --}}
+                                <template x-for="img in existingReviewImages" :key="'keep-input-' + img.id">
+                                    <input type="hidden" name="existing_images[]" :value="img.id">
+                                </template>
+
+                                {{-- Previously added (existing) review photos --}}
+                                <div x-show="existingReviewImages.length > 0" class="mb-3">
+                                    <p class="text-[11px] font-medium text-gray-500 dark:text-gray-400 mb-1.5">
+                                        Previously added photos <span class="text-gray-400">(click × to remove)</span>
+                                    </p>
+                                    <div class="flex flex-wrap gap-2.5">
+                                        <template x-for="(img, index) in existingReviewImages" :key="'existing-' + img.id">
+                                            <div
+                                                class="relative group w-20 h-20 rounded-xl overflow-hidden border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 shadow-xs">
+                                                <img :src="img.url" alt="Existing review photo"
+                                                    class="w-full h-full object-cover">
+                                                <span
+                                                    class="absolute bottom-0 left-0 bg-black/60 text-white text-[9px] font-medium px-1.5 py-0.5 rounded-tr-lg">Saved</span>
+                                                <button type="button" @click="removeExistingImage(index)"
+                                                    title="Remove photo" aria-label="Remove existing photo"
+                                                    class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-sm transition cursor-pointer">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor"
+                                                        viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                {{-- Newly selected photos preview --}}
+                                <div x-show="newReviewImages.length > 0" class="mb-3">
+                                    <p class="text-[11px] font-medium text-gray-500 dark:text-gray-400 mb-1.5">
+                                        New photos to add <span class="text-gray-400">(click × to remove)</span>
+                                    </p>
+                                    <div class="flex flex-wrap gap-2.5">
+                                        <template x-for="(img, index) in newReviewImages" :key="img.key">
+                                            <div
+                                                class="relative group w-20 h-20 rounded-xl overflow-hidden border border-pink-200 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 shadow-xs">
+                                                <img :src="img.url" :alt="img.name"
+                                                    class="w-full h-full object-cover">
+                                                <span
+                                                    class="absolute bottom-0 left-0 bg-[#e1276f]/90 text-white text-[9px] font-medium px-1.5 py-0.5 rounded-tr-lg">New</span>
+                                                <button type="button" @click="removeNewImage(index)"
+                                                    title="Remove photo" aria-label="Remove new photo"
+                                                    class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 hover:bg-red-700 text-white flex items-center justify-center shadow-sm transition cursor-pointer">
+                                                    <svg class="w-3 h-3" fill="none" stroke="currentColor"
+                                                        viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                            stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+
+                                {{-- File input (kept enabled so selected files always submit) --}}
+                                <input id="review-images-input" type="file" name="images[]" multiple accept="image/*"
+                                    x-ref="reviewImagesInput" data-preview-bound="true"
+                                    @change="handleReviewImagesChange($event)" class="sr-only">
+
+                                <div x-show="(existingReviewImages.length + newReviewImages.length) < maxReviewPhotos"
+                                    class="flex items-center gap-3 flex-wrap">
+                                    <label for="review-images-input"
+                                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-pink-50 text-[#e1276f] hover:bg-pink-100 dark:bg-pink-900/40 dark:text-pink-300 border border-pink-200 dark:border-pink-800 cursor-pointer transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                        <span
+                                            x-text="(existingReviewImages.length + newReviewImages.length) > 0 ? 'Add More Photos' : 'Choose Photos'">Choose
+                                            Photos</span>
+                                    </label>
+                                    <span class="text-[11px] text-gray-400">Up to 5 photos, max 2MB each</span>
+                                </div>
+
+                                <p x-show="(existingReviewImages.length + newReviewImages.length) >= maxReviewPhotos"
+                                    class="text-[11px] text-amber-600 dark:text-amber-400 font-medium">
+                                    Maximum of 5 photos reached. Remove a photo above to add another.
+                                </p>
+
+                                <p x-show="reviewPhotoError" x-text="reviewPhotoError"
+                                    class="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400"></p>
                             </div>
                         </div>
 
                         <div
                             class="bg-gray-50 dark:bg-gray-900/60 px-6 py-4 flex items-center justify-end gap-3 border-t border-pink-50 dark:border-gray-700">
-                            <button type="button" @click="reviewModalOpen = false"
+                            <button type="button" @click="closeReviewModal()"
                                 class="px-4 py-2 rounded-xl text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition">
                                 Cancel
                             </button>

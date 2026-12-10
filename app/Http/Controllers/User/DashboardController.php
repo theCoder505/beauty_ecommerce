@@ -207,6 +207,7 @@ class DashboardController extends Controller
 
         $userReviews = Review::where('user_id', auth()->id())
             ->where('order_id', $order->id)
+            ->with('images')
             ->get()
             ->keyBy('product_id');
 
