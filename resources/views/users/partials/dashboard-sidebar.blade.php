@@ -99,12 +99,6 @@
                 <span>🛍️</span><span>Browse Shop</span>
             </a>
         </div>
-        <form method="POST" action="{{ route('logout') }}" class="pt-1">@csrf
-            <button type="submit"
-                class="w-full py-2.5 rounded-2xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs transition border border-red-100">
-                Sign Out
-            </button>
-        </form>
     </div>
 
     {{-- Fixed Bottom App Menu Bar --}}
@@ -116,7 +110,7 @@
                 <span class="p-1 rounded-xl {{ $isDashboardActive ? 'bg-pink-50' : '' }}">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                 </span>
-                <span>Overview</span>
+                <span>Dashboard</span>
             </a>
 
             <a href="{{ route('user.orders') }}"

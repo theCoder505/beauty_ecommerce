@@ -25,6 +25,11 @@
                         class="w-full px-4 py-3 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
                 </div>
                 <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Phone Number</label>
+                    <input type="text" name="phone" value="{{ old('phone') }}" required placeholder="Your contact phone number" max="15"
+                        class="w-full px-4 py-3 rounded-xl border border-pink-100 dark:border-gray-600 bg-pink-50 dark:bg-gray-900 text-sm focus:outline-none focus:ring-2 focus:ring-pink-400">
+                </div>
+                <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">Password</label>
                     <div class="relative" x-data="{ show: false }">
                         <input :type="show ? 'text' : 'password'" type="password" name="password" required placeholder="Minimum 8 characters"

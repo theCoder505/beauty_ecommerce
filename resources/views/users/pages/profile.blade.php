@@ -83,12 +83,20 @@
                     </div>
                 </div>
 
-                <div class="pt-2">
-                    <button type="submit" class="bg-[#ff1475] text-white font-semibold text-sm px-6 py-3 rounded-xl hover:bg-[#e00062] active:scale-95 transition shadow-sm">
+                <div class="flex justify-between items-center gap-2 flex-wrap pt-2">
+                    <button type="submit" class="bg-[#ff1475] text-white font-semibold text-sm px-6 py-3 rounded-xl hover:bg-[#e00062] active:scale-95 transition shadow-sm w-full lg:w-auto">
                         Save Personal Changes
                     </button>
                 </div>
             </form>
+
+            <form method="POST" action="{{ route('logout') }}" class="pt-1">
+                        @csrf
+                        <button type="submit"
+                            class="bg-red-500 text-white font-semibold text-sm px-6 h-11 rounded-xl hover:bg-red-600 active:scale-95 transition shadow-sm w-full lg:w-auto lg:float-right lg:-mt-10">
+                            Sign Out
+                        </button>
+                    </form>
         </div>
 
         {{-- Section 2: Multiple Delivery Addresses & Google Map Picker --}}

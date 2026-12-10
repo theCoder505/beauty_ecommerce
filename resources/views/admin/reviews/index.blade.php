@@ -10,7 +10,7 @@
                 'productName' => $rev->product?->name ?? 'Deleted Product',
                 'userName' => $rev->user?->name ?? 'Guest User',
                 'userEmail' => $rev->user?->email ?? '',
-                'userAvatar' => $rev->user?->avatar_url ?? ('https://ui-avatars.com/api/?name=' . urlencode('Guest User') . '&background=15803d&color=fff'),
+                'userAvatar' => $rev->user?->avatar_url ?? ('https://ui-avatars.com/api/?name=' . urlencode('Guest User') . '&background=ff1475&color=fff'),
                 'rating' => (int) $rev->rating,
                 'status' => ucfirst($rev->status),
                 'date' => $rev->created_at?->format('M j, Y') ?? '',

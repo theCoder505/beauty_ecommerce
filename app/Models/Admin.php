@@ -40,7 +40,7 @@ class Admin extends Authenticatable
         if ($this->avatar) {
             return asset('storage/' . $this->avatar);
         }
-        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=15803d&color=fff';
+        return 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=ff1475&color=fff';
     }
 }
 

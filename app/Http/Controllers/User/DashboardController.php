@@ -170,7 +170,7 @@ class DashboardController extends Controller
         $user = auth()->user();
         $data = $request->validate([
             'name' => 'required|string|max:150',
-            'phone' => 'nullable|string|max:20',
+            'phone' => 'nullable|string|max:15|unique:users,phone,' . $user->id,
             'avatar' => 'nullable|image|max:2048',
         ]);
 

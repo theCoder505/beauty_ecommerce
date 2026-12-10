@@ -43,6 +43,7 @@ class AuthController extends Controller
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:15', 'unique:users,phone'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'password_confirmation' => ['required'],
@@ -62,6 +63,7 @@ class AuthController extends Controller
 
         $this->otpService->store('register', $otp, [
             'name' => $data['name'],
+            'phone' => $data['phone'],
             'email' => $data['email'],
             'password' => bcrypt($data['password']),
         ]);
@@ -96,6 +98,7 @@ class AuthController extends Controller
 
         $user = User::create([
             'name' => $sessionData['name'],
+            'phone' => $sessionData['phone'],
             'email' => $sessionData['email'],
             'password' => $sessionData['password'],
             'is_active' => true,
