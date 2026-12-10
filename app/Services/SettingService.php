@@ -171,6 +171,32 @@ class SettingService
         return $this->get('default_delivery_time_window', '9AM - 11:59AM');
     }
 
+    public function getWhatsAppNumber(): ?string
+    {
+        $raw = trim((string) $this->get('whatsapp_number', ''));
+        return $raw !== '' ? $raw : null;
+    }
+
+    public function getWhatsAppUrl(?string $message = null): ?string
+    {
+        $raw = $this->getWhatsAppNumber();
+        if (! $raw) {
+            return null;
+        }
+
+        $digits = preg_replace('/\D+/', '', $raw);
+        if (! $digits) {
+            return null;
+        }
+
+        $url = 'https://wa.me/' . $digits;
+        if ($message !== null && $message !== '') {
+            $url .= '?text=' . rawurlencode($message);
+        }
+
+        return $url;
+    }
+
     public static function getTimezonesGrouped(): array
     {
         $now = new \DateTime('now', new \DateTimeZone('UTC'));

@@ -160,7 +160,13 @@
                     <input type="text" name="contact_phone" value="{{ $settings['contact_phone']->value ?? '+1 (800) 456-7890' }}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
                 </div>
 
-                <div class="sm:col-span-2">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">WhatsApp Number</label>
+                    <input type="text" name="whatsapp_number" value="{{ $settings['whatsapp_number']->value ?? '' }}" placeholder="e.g. +8801711000000" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
+                    <p class="text-[11px] text-gray-400 mt-1">Include country code. Powers the floating WhatsApp contact icon and product page WhatsApp questions.</p>
+                </div>
+
+                <div>
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Boutique Address</label>
                     <input type="text" name="address" value="{{ $settings['address']->value ?? '742 Rue Saint-Honoré, 75001 Paris, France' }}" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-sm focus:ring-2 focus:ring-brand-600 focus:outline-none">
                 </div>

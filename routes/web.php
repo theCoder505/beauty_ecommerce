@@ -5,6 +5,7 @@ use App\Http\Controllers\User\ContactController;
 use App\Http\Controllers\User\HomeController;
 use App\Http\Controllers\User\OfferController;
 use App\Http\Controllers\User\ProductController;
+use App\Http\Controllers\User\ProductQuestionController;
 use App\Http\Controllers\User\SeoController;
 use App\Http\Controllers\User\ShopController;
 use Illuminate\Support\Facades\Artisan;
@@ -27,6 +28,7 @@ Route::get('/categories', [HomeController::class, 'categories'])->name('categori
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/shop/category/{category:slug}', [ShopController::class, 'category'])->name('shop.category');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+Route::post('/products/{product:slug}/questions', [ProductQuestionController::class, 'store'])->name('products.questions.store');
 
 // Offers
 Route::get('/offers', [OfferController::class, 'index'])->name('offers.index');

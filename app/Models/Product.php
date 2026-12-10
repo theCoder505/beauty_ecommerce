@@ -51,6 +51,16 @@ class Product extends Model
         return $this->hasMany(Review::class)->where('status', 'approved');
     }
 
+    public function questions()
+    {
+        return $this->hasMany(ProductQuestion::class)->latest();
+    }
+
+    public function visibleQuestions()
+    {
+        return $this->hasMany(ProductQuestion::class)->where('status', 'visible')->latest();
+    }
+
     public function wishlistedByUsers()
     {
         return $this->hasMany(Wishlist::class);

@@ -79,6 +79,13 @@ Route::middleware('admin')->group(function () {
     Route::post('/reviews/{review}/hide', [Admin\ReviewController::class, 'hide'])->name('reviews.hide');
     Route::delete('/reviews/{review}', [Admin\ReviewController::class, 'destroy'])->name('reviews.destroy');
 
+    // Product Questions (Q&A)
+    Route::get('/questions', [Admin\ProductQuestionController::class, 'index'])->name('questions.index');
+    Route::post('/questions/{question}/answer', [Admin\ProductQuestionController::class, 'answer'])->name('questions.answer');
+    Route::post('/questions/{question}/hide', [Admin\ProductQuestionController::class, 'hide'])->name('questions.hide');
+    Route::post('/questions/{question}/show', [Admin\ProductQuestionController::class, 'show'])->name('questions.show');
+    Route::delete('/questions/{question}', [Admin\ProductQuestionController::class, 'destroy'])->name('questions.destroy');
+
     // Blog
     Route::resource('blog-categories', Admin\BlogCategoryController::class);
     Route::resource('blog-posts', Admin\BlogPostController::class);

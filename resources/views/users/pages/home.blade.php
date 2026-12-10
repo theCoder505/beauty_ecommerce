@@ -146,7 +146,7 @@
     {{-- ═══════════════════════════════════════════════════════════════════
      1. HERO SECTION (Full-Screen Infinite Horizontal Sliding Carousel)
      ═══════════════════════════════════════════════════════════════════ --}}
-    <section class="relative overflow-hidden text-white -mt-16 sm:-mt-20 pt-16 sm:pt-20"
+    <section id="hero-section" class="relative overflow-hidden text-white -mt-16 sm:-mt-20 pt-16 sm:pt-20"
         style="background: linear-gradient(105deg, #fa7e8c 0%, #ee4680 25%, #e1276f 55%, #b3145c 80%, #7d0b48 100%);"
         @if ($hasMultipleSlides) x-data="{
             slidesCount: {{ count($slidesJson) }},

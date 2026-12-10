@@ -30,6 +30,8 @@ class ProductController extends Controller
             'options',
             'approvedReviews.user',
             'approvedReviews.images',
+            'visibleQuestions.user',
+            'visibleQuestions.answeredBy',
             'category',
         ]);
 

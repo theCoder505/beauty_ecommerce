@@ -93,6 +93,7 @@
                 <option value="">All Activity Types</option>
                 <option value="order" {{ request('type') === 'order' ? 'selected' : '' }}>Orders</option>
                 <option value="review" {{ request('type') === 'review' ? 'selected' : '' }}>Product Reviews</option>
+                <option value="question" {{ request('type') === 'question' ? 'selected' : '' }}>Product Questions</option>
                 <option value="comment" {{ request('type') === 'comment' ? 'selected' : '' }}>Comments & Replies</option>
                 <option value="like" {{ request('type') === 'like' ? 'selected' : '' }}>Likes</option>
                 <option value="subscriber" {{ request('type') === 'subscriber' ? 'selected' : '' }}>Newsletter Subscribers</option>
@@ -131,6 +132,8 @@
                     <span>📦</span>
                 @elseif(str_contains($type, 'review'))
                     <span>⭐</span>
+                @elseif(str_contains($type, 'question'))
+                    <span>❓</span>
                 @elseif(str_contains($type, 'like'))
                     <span>❤️</span>
                 @elseif(str_contains($type, 'reply') || str_contains($type, 'comment'))

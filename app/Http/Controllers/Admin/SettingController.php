@@ -84,6 +84,14 @@ class SettingController extends Controller
             ]);
         }
 
+        // Validate and handle WhatsApp Number (allow clearing to empty string)
+        if ($request->has('whatsapp_number')) {
+            $request->validate([
+                'whatsapp_number' => ['nullable', 'string', 'max:30'],
+            ]);
+            $this->settingService->set('whatsapp_number', trim((string) $request->input('whatsapp_number', '')), false, 'general');
+        }
+
         // Handle Delivery Charges
         if ($request->has('delivery_charges')) {
             $chargesInput = $request->input('delivery_charges', []);
@@ -110,7 +118,7 @@ class SettingController extends Controller
             $this->settingService->set('delivery_charges', json_encode($cleanCharges), false, 'shipping');
         }
 
-        $data = $request->except(['_token', '_method', 'site_logo', 'site_icon', 'remove_site_logo', 'remove_site_icon', 'hero_image', 'remove_hero_image', 'contact_bg_image', 'remove_contact_bg_image', 'delivery_charges']);
+        $data = $request->except(['_token', '_method', 'site_logo', 'site_icon', 'remove_site_logo', 'remove_site_icon', 'hero_image', 'remove_hero_image', 'contact_bg_image', 'remove_contact_bg_image', 'delivery_charges', 'whatsapp_number']);
 
         foreach ($data as $key => $value) {
             if ($value === null) continue;
