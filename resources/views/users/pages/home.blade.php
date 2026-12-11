@@ -593,7 +593,7 @@
                 @foreach ($bestSellers->take(10) as $prod)
                     @php
                         $avgRating = round($prod->approved_reviews_avg_rating ?? 5);
-                        $reviewCount = $prod->approved_reviews_count ?: 48;
+                        $reviewCount = $prod->approved_reviews_count ?: 0;
                         $isWish = auth()->check()
                             ? app(\App\Services\WishlistService::class)->isWishlisted($prod->id)
                             : false;
@@ -635,12 +635,19 @@
                                 {{-- Ratings --}}
                                 <div class="flex items-center gap-1 mt-1.5">
                                     <div class="flex text-amber-400 text-xs">
-                                        @for ($s = 1; $s <= 5; $s++)
-                                            <span>★</span>
-                                        @endfor
+                                            @if ($reviewCount > 0)
+                                            @for ($s = 1; $s <= 5; $s++)
+                                                <span>★</span>
+                                            @endfor
+                                            @else
+                                            @for ($s = 1; $s <= 5; $s++)
+                                                <span>☆</span>
+                                            @endfor
+                                            @endif
+                                        </div>
+                                        <span class="text-[11px] text-gray-400 font-medium">({{ $reviewCount }})</span>
                                     </div>
-                                    <span class="text-[11px] text-gray-400 font-medium">({{ $reviewCount }})</span>
-                                </div>
+
 
                                 {{-- Price with Strikethrough --}}
                                 <div class="flex flex-wrap items-baseline gap-2 mt-2">
@@ -778,7 +785,7 @@
                 @foreach ($latestProducts as $prod)
                     @php
                         $avgRating = round($prod->approved_reviews_avg_rating ?? 5);
-                        $reviewCount = $prod->approved_reviews_count ?: 48;
+                        $reviewCount = $prod->approved_reviews_count ?: 0;
                         $isWish = auth()->check()
                             ? app(\App\Services\WishlistService::class)->isWishlisted($prod->id)
                             : false;
@@ -829,12 +836,19 @@
                                 {{-- Rating stars --}}
                                 <div class="flex items-center gap-1 mt-1.5">
                                     <div class="flex text-amber-400 text-xs">
+                                        @if ($reviewCount > 0)
                                         @for ($s = 1; $s <= 5; $s++)
                                             <span>★</span>
                                         @endfor
+                                        @else
+                                        @for ($s = 1; $s <= 5; $s++)
+                                            <span>☆</span>
+                                        @endfor
+                                        @endif
                                     </div>
                                     <span class="text-[11px] text-gray-400 font-medium">({{ $reviewCount }})</span>
                                 </div>
+
 
                                 {{-- Price --}}
                                 <div class="flex flex-wrap items-baseline gap-2 mt-2">
